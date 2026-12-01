@@ -101,7 +101,7 @@ Which of $y=t^2$, $\;y=t^2+1$, $\;y=5t^2$ solve $ty^{\prime}-2y=0$? Which one al
 </details>
 
 <a name="b1"></a>
-#### B1 · Separable equations
+#### B1 (Priority 3) · Separable equations
 
 **Use this when** you can write $y'=f(t)h(y)$, with $f(t)$ containing only $t$ and $h(y)$ containing only $y$. Factor first if needed. Any first-order equation of the form $y'=h(y)$ has $f(t)=1$.
 
@@ -152,7 +152,7 @@ Solve $y'=8ty+3y$ with $y(0)=2$.
 </details>
 
 <a name="b2"></a>
-#### B2 · Linear first order with an integrating factor
+#### B2 (Priority 3) · Linear first order with an integrating factor
 
 **Use this when** you can write $y'+p(t)y=f(t)$. If a coefficient multiplies $y'$, divide the entire equation by it first.
 
@@ -301,7 +301,7 @@ Solve both IVPs. For each one, name the method before you start.
 </details>
 
 <a name="b3"></a>
-#### B3 · Exact equations
+#### B3 (Priority 4) · Exact equations
 
 **Use this when** the equation is in the form $M\,dt+N\,dy=0$ and $M_y=N_t$. A subscript means differentiate in that letter while treating the other letter as a constant.
 
@@ -386,7 +386,7 @@ Solve $2ty\,y^{\prime}=t^2-y^2$.
 </details>
 
 <a name="b4"></a>
-#### B4 · Make an equation exact with a multiplier
+#### B4 (Priority 4) · Make an equation exact with a multiplier
 
 **Use this when** $M_y\ne N_t$ and one of the ratios below reduces to a function of one variable.
 
@@ -483,7 +483,7 @@ Find the implicit solution of $y\,dt+(2t+y)\,dy=0$ through $(t,y)=(0,3)$. Work o
 </details>
 
 <a name="b5"></a>
-#### B5 · Second order, constant coefficients, right side zero
+#### B5 (Priority 1) · Second order, constant coefficients, right side zero
 
 **Use this when** $ay''+by'+cy=0$ with numbers $a,b,c$. Start with $ar^2+br+c=0$. Trying $y=e^{rt}$ gives this quadratic because each derivative brings down another $r$.
 
@@ -571,7 +571,7 @@ Solve $y^{\prime\prime}+9y=0$, $\;y(0)=2$, $y^{\prime}(0)=3$.
 </details>
 
 <a name="b6"></a>
-#### B6 · Second order with forcing
+#### B6 (Priority 2) · Second order with forcing
 
 **Use this when** $ay''+by'+cy=f(t)$ has constant coefficients and the question gives a simple forcing or asks for undetermined coefficients.
 
@@ -650,7 +650,7 @@ Solve $y''+4y=8\cos(2t)$ by undetermined coefficients, with $y(0)=1$ and $y(\pi/
 </details>
 
 <a name="b7"></a>
-#### B7 · Reduction of order
+#### B7 (Priority 5) · Reduction of order
 
 **Use this when** you are given one solution $y_1$ of a second-order homogeneous equation and asked for another.
 
