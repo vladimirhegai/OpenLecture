@@ -1,0 +1,957 @@
+{
+ "title": "Test 3 - Practice Sets",
+ "topic_keys": [
+  "joint_pmf",
+  "joint_pdf",
+  "marginal",
+  "independence",
+  "conditional_pmf",
+  "conditional_pdf",
+  "conditional_cdf",
+  "conditional_expectation"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "**Two practice sets for Test 3.** Each set has every question type the test asks: Question 1 (marginals, independence), Question 2 (discrete conditionals, conditional expectation), Question 3 (continuous conditionals).",
+   "citations": [],
+   "id": "06a08752-ecfb-5a1c-b798-4abdd22b6932"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Set 1 · Do it now** (8 questions). Extra Question 3 practice: bounds and conditional CDFs.",
+    "**Set 2 · Morning of the test** (6 questions). A shorter run through everything."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "18d7ee99-b525-50e6-922a-08760ca0988f"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "Every solution goes in the same order: **Formula** → **Integrate over** → **Bounds** → **Substitute** → **Integrate** → **Answer** (with where it is valid) → **Why this method**.",
+   "citations": [],
+   "id": "0342d1c1-0abb-5170-b480-8b2cc40ba2f2"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Before you start · Bounds in one place",
+   "citations": [],
+   "id": "e36d9cd9-3883-51c9-b42f-116829b7f9c3"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Rule for any single integral:** freeze the other variable as a number, then list every inequality on the variable you integrate.",
+   "citations": [],
+   "id": "2aa464a1-008d-5178-b5a5-90a763f1b109"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Lower bound** = the biggest of the lower limits.",
+    "**Upper bound** = the smallest of the upper limits.",
+    "If a limit contains the frozen variable (like $x$), that is fine: it is a number for now."
+   ],
+   "ordered": true,
+   "citations": [],
+   "id": "21077cb9-016e-56be-973c-91e54c2146aa"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Example:** the region $0<x<y<1$.",
+   "citations": [],
+   "id": "45a84349-d6d3-5c93-ba34-4e78b9c46e9d"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "You integrate",
+    "Freeze",
+    "Inequalities",
+    "Bounds"
+   ],
+   "rows": [
+    [
+     "$y$ (for $f_X$)",
+     "$x$",
+     "$y>x$, $y<1$",
+     "$\\int_x^1\\,dy$"
+    ],
+    [
+     "$x$ (for $f_Y$)",
+     "$y$",
+     "$x>0$, $x<y$",
+     "$\\int_0^y\\,dx$"
+    ]
+   ],
+   "citations": [],
+   "id": "49cf2091-98de-5a41-8d8f-2be9bc0dd407"
+  },
+  {
+   "type": "paragraph",
+   "text": "Why do $f_X$ and $f_Y$ have different bounds? Move the frozen value and watch both slices.\n\n```graph\ntitle \"Same region, two slices\"\nx -0.1 1.15 label=\"$x$\"\ny -0.1 1.15 label=\"$y$\"\nequal\nregion \"(x>0)*(y>x)*(y<1)\" color=1 label=\"where $f_{X,Y}\\ne0$\"\nslider s 0.05 0.95 0.4 label=\"frozen value\"\ncurve \"x\" from=0 to=1 color=0 dash label=\"$y=x$\"\nsegment \"s\" \"s\" \"s\" \"1\" color=2 label=\"freeze $x$: $y$ from $x$ to $1$\"\nsegment \"0\" \"s\" \"s\" \"s\" color=3 label=\"freeze $y$: $x$ from $0$ to $y$\"\n```",
+   "citations": [],
+   "id": "1d0b3f47-d32a-5df7-9924-5ef16ac3b8fb"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Which thing does the question want?**",
+   "citations": [],
+   "id": "3e0e01e7-bccf-523e-9161-bea0981e2cdd"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "The question says",
+    "You compute",
+    "Integrate over",
+    "Bounds"
+   ],
+   "rows": [
+    [
+     "$f_X(x)$, \"marginal of $X$\"",
+     "$\\int f_{X,Y}\\,dy$",
+     "$y$",
+     "all $y$ allowed at that $x$"
+    ],
+    [
+     "$f_{Y|X}(y\\mid x)$",
+     "$f_{X,Y}/f_X$",
+     "nothing",
+     "same $y$ range as $f_X$"
+    ],
+    [
+     "$F_{Y|X}(y\\mid x)$, $P(Y\\le a\\mid X=x)$",
+     "$\\int f_{Y|X}(t\\mid x)\\,dt$",
+     "$t$ (stands in for $y$)",
+     "smallest $y$ allowed given $x$ → $y$"
+    ],
+    [
+     "$P(Y>a\\mid X=x)$",
+     "$1-F_{Y|X}(a\\mid x)$",
+     "nothing new",
+     "—"
+    ],
+    [
+     "$E[Y\\mid X=x]$",
+     "$\\int y\\,f_{Y|X}\\,dy$",
+     "$y$",
+     "same as $f_X$"
+    ],
+    [
+     "$P(X<Y)$, no \"given\"",
+     "$\\iint f_{X,Y}$",
+     "both",
+     "outer: full range; inner: edge → line"
+    ]
+   ],
+   "citations": [],
+   "id": "a15e062b-2b45-5857-bc45-3cf5ac215ae7"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**PDF** = a height. You get a conditional PDF by dividing, no integral.",
+    "**CDF** = area up to a point. One case for each piece: $0$ below the support, the formula inside, $1$ above (if there is a top). An exponential has no top, so only two cases. A discrete CDF has one case per jump.",
+    "**\"Given $X=x$\"** means $x$ is a fixed number. Only $y$ moves."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "ada53656-676f-5f31-893a-398b3c5b1db8"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Set 1 · Do it now",
+   "citations": [],
+   "id": "878bd30b-39c1-50a6-9a95-a1cf325eea8d"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 1 type · Marginals and independence",
+   "citations": [],
+   "id": "53ae35a4-0750-5cd0-9544-c8535bcdcd25"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 1 · [10 marks] A table with $c$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$X\\in\\{1,2,3\\}$ and $Y\\in\\{1,2\\}$ have joint PMF $p_{X,Y}(x,y)=c\\,(x+y)$.\n\n**(a)** Write the joint PMF table and find $c$. (2 marks)\n\n**(b)** Find $p_X(x)$ and $p_Y(y)$. (3 marks)\n\n**(c)** Are $X$ and $Y$ independent? (2 marks)\n\n**(d)** Find $F_X(2)$. (1 mark)\n\n**(e)** Find $P(X\\ge2,\\ Y=2)$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Table:** put each pair into $c(x+y)$.",
+     "latex": "\\begin{array}{c|ccc}&x=1&x=2&x=3\\\\\\hline y=1&2c&3c&4c\\\\ y=2&3c&4c&5c\\end{array}"
+    },
+    {
+     "explanation": "**Formula:** all cells add to $1$.",
+     "latex": "2c+3c+4c+3c+4c+5c=21c=1\\quad\\Rightarrow\\quad c=\\frac1{21}"
+    },
+    {
+     "explanation": "(b) **Formula:** $p_X(x)=\\sum_y p_{X,Y}(x,y)$. Sum over $y$ = add down each column.",
+     "latex": "\\begin{gathered}p_X(1)=\\frac{2+3}{21}=\\frac5{21} \\\\ p_X(2)=\\frac{3+4}{21}=\\frac7{21}=\\frac13 \\\\ p_X(3)=\\frac{4+5}{21}=\\frac9{21}=\\frac37\\end{gathered}"
+    },
+    {
+     "explanation": "$p_Y(y)=\\sum_x p_{X,Y}(x,y)$. Sum over $x$ = add across each row.",
+     "latex": "\\begin{gathered}p_Y(1)=\\frac{2+3+4}{21}=\\frac9{21}=\\frac37 \\\\ p_Y(2)=\\frac{3+4+5}{21}=\\frac{12}{21}=\\frac47\\end{gathered}"
+    },
+    {
+     "explanation": "**Check:** each marginal adds to $1$.",
+     "latex": "\\frac{5+7+9}{21}=1,\\qquad\\frac{9+12}{21}=1"
+    },
+    {
+     "explanation": "(c) **Test:** is $p_{X,Y}(x,y)=p_X(x)\\,p_Y(y)$? Try the cell $(1,1)$.",
+     "latex": "\\begin{gathered}p_{X,Y}(1,1)=\\frac2{21}\\approx0.0952 \\\\ p_X(1)\\,p_Y(1)=\\frac5{21}\\cdot\\frac37=\\frac{15}{147}=\\frac5{49}\\approx0.1020\\end{gathered}"
+    },
+    {
+     "explanation": "Not equal → **dependent**. **Why:** independence needs equality in **every** cell, so one failing cell proves dependence.",
+     "latex": ""
+    },
+    {
+     "explanation": "(d) **Formula:** $F_X(x)=\\sum_{t\\le x}p_X(t)$. Add $p_X$ for $t=1,2$.",
+     "latex": "F_X(2)=\\frac5{21}+\\frac7{21}=\\frac{12}{21}=\\frac47"
+    },
+    {
+     "explanation": "(e) A **joint** probability: add the joint cells where both hold, $x\\ge2$ **and** $y=2$: cells $(2,2)$ and $(3,2)$.",
+     "latex": "P(X\\ge2,\\ Y=2)=\\frac4{21}+\\frac5{21}=\\frac9{21}=\\frac37"
+    },
+    {
+     "explanation": "**Why this method:** an \"and\" question about both variables uses the joint table directly, not the marginals.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $c=\\tfrac1{21}$\n\n**(b)** $p_X=\\tfrac5{21},\\tfrac13,\\tfrac37$; $p_Y=\\tfrac37,\\tfrac47$\n\n**(c)** dependent\n\n**(d)** $\\tfrac47$\n\n**(e)** $\\tfrac37$",
+   "citations": [],
+   "id": "f93f1ee6-599a-5ec7-95e7-42b688ae2d15"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 2 · [10 marks] A square, then $P(X<Y)$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=c\\,(x+2y)$ for $0<x<1,\\ 0<y<1$, and $0$ otherwise.\n\n**(a)** Find $c$. (2 marks)\n\n**(b)** Find $f_X(x)$ and $f_Y(y)$. (3 marks)\n\n**(c)** Are $X$ and $Y$ independent? (2 marks)\n\n**(d)** Find $P(X<Y)$. (3 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** total probability is $1$. **Bounds:** a square, so both run $0$ to $1$ (plain numbers).",
+     "latex": "\\int_0^1\\!\\!\\int_0^1 c\\,(x+2y)\\,dx\\,dy=1"
+    },
+    {
+     "explanation": "**Inner** (over $x$, $y$ frozen): $2y$ is a constant here.",
+     "latex": "\\int_0^1(x+2y)\\,dx=\\Big[\\frac{x^2}{2}+2xy\\Big]_0^1=\\Big(\\frac12+2y\\Big)-0=\\frac12+2y"
+    },
+    {
+     "explanation": "**Outer** (over $y$).",
+     "latex": "\\begin{gathered}\\int_0^1\\Big(\\frac12+2y\\Big)dy=\\Big[\\frac y2+y^2\\Big]_0^1=\\frac12+1=\\frac32 \\\\ c\\cdot\\frac32=1\\quad\\Rightarrow\\quad c=\\frac23\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Formula:** $f_X(x)=\\int f_{X,Y}\\,dy$. **Integrate over** $y$; $x$ is a constant. **Bounds:** freeze $x$; $y$ runs $0$ to $1$.",
+     "latex": "\\begin{gathered}f_X(x)=\\frac23\\int_0^1(x+2y)\\,dy=\\frac23\\Big[xy+y^2\\Big]_0^1 \\\\ =\\frac23(x+1),\\qquad0<x<1\\ (0\\text{ otherwise})\\end{gathered}"
+    },
+    {
+     "explanation": "$f_Y(y)=\\int f_{X,Y}\\,dx$. **Integrate over** $x$, bounds $0$ to $1$. The inner integral from (a) is reused.",
+     "latex": "f_Y(y)=\\frac23\\Big(\\frac12+2y\\Big)=\\frac13+\\frac43y=\\frac{1+4y}{3},\\qquad0<y<1"
+    },
+    {
+     "explanation": "(c) **Test:** $f_{X,Y}\\overset?=f_Xf_Y$. Multiply the marginals.",
+     "latex": "f_X(x)f_Y(y)=\\frac23(x+1)\\cdot\\frac{1+4y}3=\\frac29(x+1)(1+4y)"
+    },
+    {
+     "explanation": "The product has an $xy$ term, $f_{X,Y}$ does not. Confirm with a point, $(\\tfrac14,\\tfrac14)$:",
+     "latex": "f_{X,Y}\\big(\\frac14,\\frac14\\big)=\\frac23\\cdot\\frac34=\\frac12\\qquad f_X\\big(\\frac14\\big)f_Y\\big(\\frac14\\big)=\\frac56\\cdot\\frac23=\\frac59"
+    },
+    {
+     "explanation": "$\\tfrac12\\ne\\tfrac59$ → **dependent**. **Careful:** at $x=\\tfrac12$ (or $y=\\tfrac12$) the two sides happen to match. One matching point proves nothing; one failing point proves dependence.",
+     "latex": ""
+    },
+    {
+     "explanation": "(d) **Formula:** $P(X<Y)=\\iint_{x<y}f_{X,Y}\\,dx\\,dy$: the part of the square above the line $y=x$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Bounds:** outer $y$ from $0$ to $1$. Inner: freeze $y$; $x>0$ and $x<y$ → $x$ from $0$ to $y$.",
+     "latex": "P(X<Y)=\\frac23\\int_0^1\\!\\!\\int_0^y(x+2y)\\,dx\\,dy"
+    },
+    {
+     "explanation": "**Inner.**",
+     "latex": "\\int_0^y(x+2y)\\,dx=\\Big[\\frac{x^2}2+2xy\\Big]_0^y=\\frac{y^2}2+2y^2=\\frac52y^2"
+    },
+    {
+     "explanation": "**Outer.**",
+     "latex": "\\frac23\\int_0^1\\frac52y^2\\,dy=\\frac23\\cdot\\frac52\\cdot\\Big[\\frac{y^3}3\\Big]_0^1=\\frac53\\cdot\\frac13=\\frac59"
+    },
+    {
+     "explanation": "**Why this method:** $P(X<Y)$ has no \"given\", so it is a joint probability: a double integral of $f_{X,Y}$ over the part of the support where $x<y$.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $c=\\tfrac23$\n\n**(b)** $f_X=\\tfrac23(x+1)$, $f_Y=\\tfrac{1+4y}3$, both on $(0,1)$\n\n**(c)** dependent\n\n**(d)** $\\tfrac59$",
+   "citations": [],
+   "id": "0b5d5baf-edef-55b6-86f3-57782b887d45"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 3 · [10 marks] A triangle that goes to infinity",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=c\\,e^{-x-y}$ for $0<x<y$, and $0$ otherwise.\n\n**(a)** Find $c$. (3 marks)\n\n**(b)** Find $f_X(x)$ and $f_Y(y)$. (3 marks)\n\n**(c)** Are $X$ and $Y$ independent? (2 marks)\n\n**(d)** Find $P(Y<1)$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** total probability is $1$. **Bounds:** inner over $y$ with $x$ frozen: $y>x$, no upper limit → $x$ to $\\infty$. Outer: $x$ from $0$ to $\\infty$.",
+     "latex": "\\int_0^\\infty\\!\\!\\int_x^\\infty c\\,e^{-x}e^{-y}\\,dy\\,dx=1"
+    },
+    {
+     "explanation": "**Inner:** $e^{-x}$ is a constant, pull it out. $\\int e^{-y}dy=-e^{-y}$.",
+     "latex": "e^{-x}\\Big[-e^{-y}\\Big]_x^\\infty=e^{-x}\\big(0-(-e^{-x})\\big)=e^{-x}e^{-x}=e^{-2x}"
+    },
+    {
+     "explanation": "**Outer.** $\\int e^{-2x}dx=-\\tfrac12e^{-2x}$.",
+     "latex": "\\begin{gathered}c\\int_0^\\infty e^{-2x}\\,dx=c\\Big[-\\frac12e^{-2x}\\Big]_0^\\infty=c\\Big(0+\\frac12\\Big)=\\frac c2 \\\\ \\frac c2=1\\quad\\Rightarrow\\quad c=2\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **$f_X$:** integrate over $y$, bounds $x$ to $\\infty$. Same inner integral as (a), times $c=2$.",
+     "latex": "f_X(x)=2\\int_x^\\infty e^{-x}e^{-y}\\,dy=2e^{-2x},\\qquad x>0"
+    },
+    {
+     "explanation": "**$f_Y$:** integrate over $x$. **Bounds:** freeze $y$; $x>0$ and $x<y$ → $0$ to $y$. Now $e^{-y}$ is the constant.",
+     "latex": "\\begin{gathered}f_Y(y)=2e^{-y}\\int_0^ye^{-x}\\,dx=2e^{-y}\\Big[-e^{-x}\\Big]_0^y=2e^{-y}\\big(-e^{-y}+1\\big) \\\\ =2e^{-y}-2e^{-2y},\\qquad y>0\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Test** $f_{X,Y}\\overset?=f_Xf_Y$ at a point **outside** the triangle but inside both marginals, e.g. $(x,y)=(2,1)$ (there $x>y$).",
+     "latex": "f_{X,Y}(2,1)=0\\qquad f_X(2)\\,f_Y(1)=2e^{-4}\\cdot\\big(2e^{-1}-2e^{-2}\\big)>0"
+    },
+    {
+     "explanation": "$0\\ne$ positive → **dependent**. **Why:** a support that is not a rectangle always fails at such a point.",
+     "latex": ""
+    },
+    {
+     "explanation": "(d) **Formula:** $P(Y<1)=F_Y(1)=\\int_{-\\infty}^1f_Y(t)\\,dt$. **Bounds:** $Y>0$, so $0$ to $1$.",
+     "latex": "\\begin{gathered}\\int_0^1\\big(2e^{-y}-2e^{-2y}\\big)dy=\\Big[-2e^{-y}+e^{-2y}\\Big]_0^1 \\\\ =\\big(-2e^{-1}+e^{-2}\\big)-\\big(-2+1\\big)=1-2e^{-1}+e^{-2}\\approx0.400\\end{gathered}"
+    },
+    {
+     "explanation": "**Why this method:** $P(Y<1)$ is about $Y$ alone, so use the marginal $f_Y$ from (b) and a one-variable integral.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $c=2$\n\n**(b)** $f_X=2e^{-2x}$ ($x>0$), $f_Y=2e^{-y}-2e^{-2y}$ ($y>0$)\n\n**(c)** dependent\n\n**(d)** $1-2e^{-1}+e^{-2}\\approx0.400$",
+   "citations": [],
+   "id": "e0b4c203-ed7c-59fd-9715-8bfb4e448485"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 2 type · Discrete conditionals",
+   "citations": [],
+   "id": "1f881ea6-d340-56cc-b05f-0c02dece292f"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 4 · [10 marks] A table, given a row",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "The joint PMF of $X$ and $Y$ is:\n\n| | $X=0$ | $X=1$ | $X=2$ |\n|---|---|---|---|\n| $Y=1$ | 0.10 | 0.20 | 0.10 |\n| $Y=2$ | 0.05 | 0.15 | 0.20 |\n| $Y=3$ | 0.05 | 0.05 | 0.10 |\n\n**(a)** Find $p_{X|Y}(x\\mid 2)$. (2 marks)\n\n**(b)** Find $F_{X|Y}(x\\mid 2)$ and $P(X\\le1\\mid Y=2)$. (2 marks)\n\n**(c)** Find $E[X\\mid Y=2]$. (2 marks)\n\n**(d)** Find $E[X\\mid Y=1]$ and $E[X\\mid Y=3]$. What does this say about independence? (2 marks)\n\n**(e)** Find $E[X]$ from the conditional means. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $p_{X|Y}(x\\mid y)=\\dfrac{p_{X,Y}(x,y)}{p_Y(y)}$. First $p_Y(2)$ = the $Y=2$ row sum.",
+     "latex": "p_Y(2)=0.05+0.15+0.20=0.40"
+    },
+    {
+     "explanation": "**Divide** each cell of the row by $0.40$.",
+     "latex": "\\begin{gathered}p_{X|Y}(0\\mid2)=\\frac{0.05}{0.40}=\\frac18 \\\\ p_{X|Y}(1\\mid2)=\\frac{0.15}{0.40}=\\frac38 \\\\ p_{X|Y}(2\\mid2)=\\frac{0.20}{0.40}=\\frac12\\end{gathered}"
+    },
+    {
+     "explanation": "**Check:** $\\tfrac18+\\tfrac38+\\tfrac12=1$ ✓.",
+     "latex": ""
+    },
+    {
+     "explanation": "(b) **Formula:** $F_{X|Y}(x\\mid2)=\\sum_{t\\le x}p_{X|Y}(t\\mid2)$. Running total; one case per jump, so **four** cases here.",
+     "latex": "F_{X|Y}(x\\mid2)=\\begin{cases}0,&x<0\\\\ \\frac18,&0\\le x<1\\\\ \\frac12,&1\\le x<2\\\\1,&x\\ge2\\end{cases}"
+    },
+    {
+     "explanation": "**Plug in** $x=1$.",
+     "latex": "P(X\\le1\\mid Y=2)=F_{X|Y}(1\\mid2)=\\frac12"
+    },
+    {
+     "explanation": "(c) **Formula:** $E[X\\mid Y=2]=\\sum_x x\\,p_{X|Y}(x\\mid2)$.",
+     "latex": "0\\cdot\\frac18+1\\cdot\\frac38+2\\cdot\\frac12=\\frac38+1=\\frac{11}8"
+    },
+    {
+     "explanation": "(d) Same two steps for the other rows. $p_Y(1)=0.40=\\tfrac25$, $p_Y(3)=0.20=\\tfrac15$.",
+     "latex": "\\begin{gathered}p_{X|Y}(\\cdot\\mid1)=\\frac14,\\ \\frac12,\\ \\frac14 \\\\ E[X\\mid Y=1]=0\\cdot\\frac14+1\\cdot\\frac12+2\\cdot\\frac14=1 \\\\ p_{X|Y}(\\cdot\\mid3)=\\frac14,\\ \\frac14,\\ \\frac12 \\\\ E[X\\mid Y=3]=0\\cdot\\frac14+1\\cdot\\frac14+2\\cdot\\frac12=\\frac54\\end{gathered}"
+    },
+    {
+     "explanation": "The conditional mean **changes with $y$** ($1$, $\\tfrac{11}8$, $\\tfrac54$) → **dependent**. **Why:** if they were independent, every $E[X\\mid Y=y]$ would equal the same $E[X]$.",
+     "latex": ""
+    },
+    {
+     "explanation": "(e) **Total expectation:** weight each conditional mean by $p_Y(y)$.",
+     "latex": "\\begin{gathered}E[X]=\\sum_yE[X\\mid Y=y]\\,p_Y(y) \\\\ =1\\cdot\\frac25+\\frac{11}8\\cdot\\frac25+\\frac54\\cdot\\frac15 \\\\ =\\frac25+\\frac{11}{20}+\\frac14=\\frac{8+11+5}{20}=\\frac{24}{20}=\\frac65\\end{gathered}"
+    },
+    {
+     "explanation": "**Check** with $p_X$ (column sums $\\tfrac15,\\ \\tfrac25,\\ \\tfrac25$).",
+     "latex": "E[X]=0\\cdot\\frac15+1\\cdot\\frac25+2\\cdot\\frac25=\\frac65\\ \\checkmark"
+    },
+    {
+     "explanation": "**Why this method:** \"given $Y=2$\" fixes one row; dividing by the row sum makes that row a full PMF, and the formula sheet sums do the rest.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $\\tfrac18,\\ \\tfrac38,\\ \\tfrac12$\n\n**(b)** $0,\\ \\tfrac18,\\ \\tfrac12,\\ 1$; $\\tfrac12$\n\n**(c)** $\\tfrac{11}8$\n\n**(d)** $1$ and $\\tfrac54$; dependent\n\n**(e)** $\\tfrac65$",
+   "citations": [],
+   "id": "2aefe099-f258-5512-aab5-a8d0e7dfaea5"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 5 · [10 marks] Two four-sided dice, the maximum",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Roll a fair four-sided die (faces $1,2,3,4$) twice. Let $X$ = the first roll and $Y$ = the larger of the two rolls.\n\n**(a)** Find $p_{X,Y}(x,3)$ for every $x$, and $p_Y(3)$. (2 marks)\n\n**(b)** Find $p_{X|Y}(x\\mid3)$. (2 marks)\n\n**(c)** Find $F_{X|Y}(x\\mid3)$, then $P(X\\le2\\mid Y=3)$ and $P(X>1\\mid Y=3)$. (2 marks)\n\n**(d)** Find $E[X\\mid Y=3]$. (2 marks)\n\n**(e)** Find $\\operatorname{Var}(X\\mid Y=3)$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **List the outcomes:** 16 equally likely pairs, $\\tfrac1{16}$ each. $Y=3$ means the larger roll is $3$:",
+     "latex": "(1,3),\\ (2,3),\\ (3,1),\\ (3,2),\\ (3,3)"
+    },
+    {
+     "explanation": "**Sort them by the first roll $X$.**",
+     "latex": "\\begin{gathered}p_{X,Y}(1,3)=\\frac1{16},\\quad p_{X,Y}(2,3)=\\frac1{16} \\\\ p_{X,Y}(3,3)=\\frac3{16},\\quad p_{X,Y}(4,3)=0 \\\\ p_Y(3)=\\frac{1+1+3+0}{16}=\\frac5{16}\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Formula:** $p_{X|Y}(x\\mid3)=\\dfrac{p_{X,Y}(x,3)}{p_Y(3)}$. The $\\tfrac1{16}$’s cancel.",
+     "latex": "\\begin{gathered}p_{X|Y}(1\\mid3)=\\frac15,\\quad p_{X|Y}(2\\mid3)=\\frac15 \\\\ p_{X|Y}(3\\mid3)=\\frac35,\\quad p_{X|Y}(4\\mid3)=0\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Formula:** running total of (b).",
+     "latex": "F_{X|Y}(x\\mid3)=\\begin{cases}0,&x<1\\\\ \\frac15,&1\\le x<2\\\\ \\frac25,&2\\le x<3\\\\1,&x\\ge3\\end{cases}"
+    },
+    {
+     "explanation": "**$\\le$:** plug in. **$>$:** one minus the CDF.",
+     "latex": "\\begin{gathered}P(X\\le2\\mid Y=3)=F_{X|Y}(2\\mid3)=\\frac25 \\\\ P(X>1\\mid Y=3)=1-F_{X|Y}(1\\mid3)=1-\\frac15=\\frac45\\end{gathered}"
+    },
+    {
+     "explanation": "(d) **Formula:** $E[X\\mid Y=3]=\\sum_x x\\,p_{X|Y}(x\\mid3)$.",
+     "latex": "1\\cdot\\frac15+2\\cdot\\frac15+3\\cdot\\frac35=\\frac{1+2+9}5=\\frac{12}5=2.4"
+    },
+    {
+     "explanation": "(e) **$E[g(X)\\mid Y=3]$ with $g(x)=x^2$:** same sum, $x^2$ in front.",
+     "latex": "E[X^2\\mid Y=3]=1\\cdot\\frac15+4\\cdot\\frac15+9\\cdot\\frac35=\\frac{1+4+27}5=\\frac{32}5"
+    },
+    {
+     "explanation": "**Subtract** the mean squared.",
+     "latex": "\\operatorname{Var}(X\\mid Y=3)=\\frac{32}5-\\Big(\\frac{12}5\\Big)^2=\\frac{160}{25}-\\frac{144}{25}=\\frac{16}{25}=0.64"
+    },
+    {
+     "explanation": "**Why this method:** with an experiment, build only the joint cells you need (the $Y=3$ row) by listing outcomes, then use the same division and sums as with a table.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $\\tfrac1{16},\\tfrac1{16},\\tfrac3{16},0$; $p_Y(3)=\\tfrac5{16}$\n\n**(b)** $\\tfrac15,\\tfrac15,\\tfrac35,0$\n\n**(c)** $\\tfrac25$; $\\tfrac45$\n\n**(d)** $\\tfrac{12}5$\n\n**(e)** $\\tfrac{16}{25}$",
+   "citations": [],
+   "id": "e376ff59-5555-5851-ba3a-f45fac140c06"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 3 type · Continuous conditionals",
+   "citations": [],
+   "id": "55750495-2fc1-5d6a-8d20-13202374900a"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 6 · [10 marks] Both directions on one triangle",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=6x$ for $0<x<y<1$, and $0$ otherwise.\n\n**(a)** Find $f_Y(y)$ and $f_{X|Y}(x\\mid y)$. (2 marks)\n\n**(b)** Find $F_{X|Y}(x\\mid y)$ and $P(X>\\tfrac14\\mid Y=\\tfrac12)$. (3 marks)\n\n**(c)** Find $E[X\\mid Y=y]$. (2 marks)\n\n**(d)** Find $f_X(x)$, $f_{Y|X}(y\\mid x)$ and $F_{Y|X}(y\\mid x)$. (3 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $f_Y(y)=\\int f_{X,Y}\\,dx$. **Integrate over** $x$; $y$ is a constant.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Bounds:** freeze $y$. Inequalities on $x$: $x>0$ and $x<y$ → $0$ to $y$.",
+     "latex": "f_Y(y)=\\int_0^y6x\\,dx=\\Big[3x^2\\Big]_0^y=3y^2,\\qquad0<y<1"
+    },
+    {
+     "explanation": "**Divide** (formula sheet).",
+     "latex": "\\begin{gathered}f_{X|Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}=\\frac{6x}{3y^2}=\\frac{2x}{y^2} \\\\ 0<x<y\\quad(0<y<1)\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Formula:** $F_{X|Y}(x\\mid y)=\\int_{\\text{lowest}}^{x}f_{X|Y}(t\\mid y)\\,dt$. **Bounds:** given $Y=y$, the smallest $X$ can be is $0$; the top is the value tested, $x$.",
+     "latex": "\\int_0^x\\frac{2t}{y^2}\\,dt=\\frac1{y^2}\\Big[t^2\\Big]_0^x=\\frac{x^2}{y^2}"
+    },
+    {
+     "explanation": "**All cases:** $0$ below the slice, $1$ past its top ($x=y$).",
+     "latex": "F_{X|Y}(x\\mid y)=\\begin{cases}0,&x<0\\\\ \\dfrac{x^2}{y^2},&0\\le x<y\\\\1,&x\\ge y\\end{cases}\\qquad(0<y<1)"
+    },
+    {
+     "explanation": "**\"$>$\" → one minus the CDF.** Put $x=\\tfrac14$, $y=\\tfrac12$ ($\\tfrac14<\\tfrac12$, so the middle case).",
+     "latex": "\\begin{gathered}P\\big(X>\\frac14\\mid Y=\\frac12\\big)=1-F_{X|Y}\\big(\\frac14\\mid\\frac12\\big) \\\\ =1-\\frac{1/16}{1/4}=1-\\frac14=\\frac34\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Formula:** $E[X\\mid Y=y]=\\int x\\,f_{X|Y}(x\\mid y)\\,dx$. **Bounds:** same as $f_Y$, $0$ to $y$.",
+     "latex": "\\begin{gathered}E[X\\mid Y=y]=\\int_0^yx\\cdot\\frac{2x}{y^2}\\,dx=\\frac2{y^2}\\Big[\\frac{x^3}3\\Big]_0^y \\\\ =\\frac2{y^2}\\cdot\\frac{y^3}3=\\frac{2y}3,\\qquad0<y<1\\end{gathered}"
+    },
+    {
+     "explanation": "(d) **$f_X$:** integrate over $y$; $6x$ is a constant. **Bounds:** freeze $x$; $y>x$ and $y<1$ → $x$ to $1$.",
+     "latex": "f_X(x)=\\int_x^16x\\,dy=6x\\Big[y\\Big]_x^1=6x(1-x),\\qquad0<x<1"
+    },
+    {
+     "explanation": "**Divide.**",
+     "latex": "f_{Y|X}(y\\mid x)=\\frac{6x}{6x(1-x)}=\\frac1{1-x},\\qquad x<y<1"
+    },
+    {
+     "explanation": "**CDF bounds:** given $X=x$, the smallest $Y$ can be is $x$, **not $0$**.",
+     "latex": "\\int_x^y\\frac1{1-x}\\,dt=\\frac{y-x}{1-x}"
+    },
+    {
+     "explanation": "**All cases.**",
+     "latex": "F_{Y|X}(y\\mid x)=\\begin{cases}0,&y<x\\\\ \\dfrac{y-x}{1-x},&x\\le y<1\\\\1,&y\\ge1\\end{cases}\\qquad(0<x<1)"
+    },
+    {
+     "explanation": "**Why this method:** divide for the conditional PDF, then integrate it from the lowest allowed value to get the CDF. The lowest value comes from the slice, so it can contain the given variable.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $3y^2$; $\\tfrac{2x}{y^2}$ on $(0,y)$\n\n**(b)** $0,\\ \\tfrac{x^2}{y^2},\\ 1$; $\\tfrac34$\n\n**(c)** $\\tfrac{2y}3$\n\n**(d)** $6x(1-x)$; $\\tfrac1{1-x}$ on $(x,1)$; $0,\\ \\tfrac{y-x}{1-x},\\ 1$",
+   "citations": [],
+   "id": "114c3b7d-0c07-5e76-bdf2-82c629b5616a"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 7 · [10 marks] Exponentials with $x$ in the exponent",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=x\\,e^{-x(1+y)}$ for $x>0,\\ y>0$, and $0$ otherwise.\n\n**(a)** Find $f_X(x)$. (2 marks)\n\n**(b)** Find $f_{Y|X}(y\\mid x)$. (2 marks)\n\n**(c)** Find $F_{Y|X}(y\\mid x)$. (2 marks)\n\n**(d)** Find $P(Y>1\\mid X=2)$ and $P(Y\\le\\tfrac12\\mid X=2)$. (2 marks)\n\n**(e)** Find $E[Y\\mid X=x]$. Are $X$ and $Y$ independent? (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $f_X(x)=\\int f_{X,Y}\\,dy$. **Integrate over** $y$; $x$ is a constant.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Split the exponent** so the constant part comes out.",
+     "latex": "x\\,e^{-x(1+y)}=x\\,e^{-x}\\,e^{-xy}"
+    },
+    {
+     "explanation": "**Bounds:** freeze $x$; only $y>0$ → $0$ to $\\infty$. $\\int e^{-xy}dy=-\\tfrac1xe^{-xy}$.",
+     "latex": "\\begin{gathered}f_X(x)=x\\,e^{-x}\\int_0^\\infty e^{-xy}\\,dy=x\\,e^{-x}\\Big[-\\frac1xe^{-xy}\\Big]_0^\\infty=x\\,e^{-x}\\Big(0+\\frac1x\\Big) \\\\ =e^{-x},\\qquad x>0\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Divide.** $e^{-x}$ cancels.",
+     "latex": "f_{Y|X}(y\\mid x)=\\frac{x\\,e^{-x}e^{-xy}}{e^{-x}}=x\\,e^{-xy},\\qquad y>0\\quad(x>0)"
+    },
+    {
+     "explanation": "(c) **Formula:** $F_{Y|X}(y\\mid x)=\\int_{\\text{lowest}}^{y}f_{Y|X}(t\\mid x)\\,dt$. **Bounds:** lowest $Y$ is $0$; top is $y$.",
+     "latex": "\\int_0^yx\\,e^{-xt}\\,dt=x\\Big[-\\frac1xe^{-xt}\\Big]_0^y=-e^{-xy}-(-1)=1-e^{-xy}"
+    },
+    {
+     "explanation": "**Cases:** no top end (it goes to $\\infty$), so only **two** cases.",
+     "latex": "F_{Y|X}(y\\mid x)=\\begin{cases}0,&y<0\\\\1-e^{-xy},&y\\ge0\\end{cases}"
+    },
+    {
+     "explanation": "(d) **Put $x=2$.** \"$>$\" → one minus; \"$\\le$\" → plug in.",
+     "latex": "\\begin{gathered}P(Y>1\\mid X=2)=1-F_{Y|X}(1\\mid2) \\\\ =1-\\big(1-e^{-2\\cdot1}\\big)=e^{-2}\\approx0.135 \\\\ P\\big(Y\\le\\frac12\\mid X=2\\big)=F_{Y|X}\\big(\\frac12\\mid2\\big) \\\\ =1-e^{-2\\cdot\\frac12}=1-e^{-1}\\approx0.632\\end{gathered}"
+    },
+    {
+     "explanation": "(e) **Formula:** $E[Y\\mid X=x]=\\int y\\,f_{Y|X}(y\\mid x)\\,dy$. **Bounds:** same as $f_X$, $0$ to $\\infty$.",
+     "latex": "E[Y\\mid X=x]=\\int_0^\\infty y\\,x\\,e^{-xy}\\,dy"
+    },
+    {
+     "explanation": "**By parts:** $u=y$, $dv=x\\,e^{-xy}dy$, so $du=dy$, $v=-e^{-xy}$. The boundary term is $0$ at both ends.",
+     "latex": "\\Big[-y\\,e^{-xy}\\Big]_0^\\infty+\\int_0^\\infty e^{-xy}\\,dy=0+\\Big[-\\frac1xe^{-xy}\\Big]_0^\\infty=\\frac1x"
+    },
+    {
+     "explanation": "$E[Y\\mid X=x]=\\tfrac1x$ **changes with $x$** → **dependent**.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Why this method:** find the general CDF once, then every probability is a plug-in. Splitting $e^{-x(1+y)}$ into $e^{-x}e^{-xy}$ shows which part is constant.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $e^{-x}$, $x>0$\n\n**(b)** $x\\,e^{-xy}$, $y>0$\n\n**(c)** $0$; $1-e^{-xy}$ for $y\\ge0$\n\n**(d)** $e^{-2}$; $1-e^{-1}$\n\n**(e)** $\\tfrac1x$; dependent",
+   "citations": [],
+   "id": "bee36a43-45bf-5196-a68e-f6d5b95da75f"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 8 · [10 marks] The CDF that starts at $y$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=8xy$ for $0<y<x<1$, and $0$ otherwise.\n\n**(a)** Find $f_Y(y)$ and $f_{X|Y}(x\\mid y)$. (3 marks)\n\n**(b)** Find $F_{X|Y}(x\\mid y)$. (3 marks)\n\n**(c)** Find $P(X<\\tfrac34\\mid Y=\\tfrac12)$. (2 marks)\n\n**(d)** Find $E[X\\mid Y=y]$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $f_Y(y)=\\int f_{X,Y}\\,dx$. **Integrate over** $x$; $8y$ is a constant.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Bounds:** freeze $y$. Inequalities on $x$: $x>y$ and $x<1$ → $y$ to $1$.",
+     "latex": "\\begin{gathered}f_Y(y)=8y\\int_y^1x\\,dx=8y\\Big[\\frac{x^2}2\\Big]_y^1 \\\\ =8y\\Big(\\frac12-\\frac{y^2}2\\Big)=4y(1-y^2),\\qquad0<y<1\\end{gathered}"
+    },
+    {
+     "explanation": "**Divide.** $4y$ cancels.",
+     "latex": "f_{X|Y}(x\\mid y)=\\frac{8xy}{4y(1-y^2)}=\\frac{2x}{1-y^2},\\qquad y<x<1"
+    },
+    {
+     "explanation": "(b) **Bounds:** given $Y=y$, the smallest $X$ can be is $y$ (from $x>y$), **not $0$**. Top = $x$.",
+     "latex": "\\int_y^x\\frac{2t}{1-y^2}\\,dt=\\frac1{1-y^2}\\Big[t^2\\Big]_y^x=\\frac{x^2-y^2}{1-y^2}"
+    },
+    {
+     "explanation": "**All cases.**",
+     "latex": "F_{X|Y}(x\\mid y)=\\begin{cases}0,&x<y\\\\ \\dfrac{x^2-y^2}{1-y^2},&y\\le x<1\\\\1,&x\\ge1\\end{cases}\\qquad(0<y<1)"
+    },
+    {
+     "explanation": "**Check:** at $x=y$ it gives $0$, at $x=1$ it gives $1$ ✓.",
+     "latex": ""
+    },
+    {
+     "explanation": "(c) **\"$<$\" → plug in** $x=\\tfrac34$, $y=\\tfrac12$ (middle case).",
+     "latex": "F_{X|Y}\\big(\\frac34\\mid\\frac12\\big)=\\frac{\\frac9{16}-\\frac4{16}}{1-\\frac14}=\\frac{5/16}{3/4}=\\frac5{16}\\cdot\\frac43=\\frac5{12}"
+    },
+    {
+     "explanation": "(d) **Formula:** $E[X\\mid Y=y]=\\int x\\,f_{X|Y}\\,dx$. **Bounds:** same as $f_Y$, $y$ to $1$.",
+     "latex": "\\begin{gathered}E[X\\mid Y=y]=\\int_y^1x\\cdot\\frac{2x}{1-y^2}\\,dx=\\frac2{1-y^2}\\Big[\\frac{x^3}3\\Big]_y^1 \\\\ =\\frac{2(1-y^3)}{3(1-y^2)},\\qquad0<y<1\\end{gathered}"
+    },
+    {
+     "explanation": "**Why this method:** the conditional PDF lives on $y<x<1$, so every integral of it (CDF, mean) starts at $y$.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $4y(1-y^2)$; $\\tfrac{2x}{1-y^2}$ on $(y,1)$\n\n**(b)** $0,\\ \\tfrac{x^2-y^2}{1-y^2},\\ 1$\n\n**(c)** $\\tfrac5{12}$\n\n**(d)** $\\tfrac{2(1-y^3)}{3(1-y^2)}$ (same as $\\tfrac{2(1+y+y^2)}{3(1+y)}$)",
+   "citations": [],
+   "id": "9fc1868a-6098-5aaf-a69f-1ead763b3fe8"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Set 2 · Morning of the test",
+   "citations": [],
+   "id": "6c3cee60-8f25-5930-87fb-0f84e31cd3df"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 1 type",
+   "citations": [],
+   "id": "5305c425-f86c-527a-b217-540e51958e44"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 1 · [10 marks] An independent table",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "The joint PMF of $X$ and $Y$ is:\n\n| | $X=0$ | $X=1$ | $X=2$ |\n|---|---|---|---|\n| $Y=0$ | 0.08 | 0.20 | 0.12 |\n| $Y=1$ | 0.12 | 0.30 | 0.18 |\n\n**(a)** Find $p_X(x)$ and $p_Y(y)$. (2 marks)\n\n**(b)** Are $X$ and $Y$ independent? (3 marks)\n\n**(c)** Find $P(X+Y=2)$. (2 marks)\n\n**(d)** Find $F_X(1)$ and the joint CDF value $F_{X,Y}(1,0)$. (3 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $p_X$ = column sums (sum over $y$), $p_Y$ = row sums (sum over $x$).",
+     "latex": "\\begin{gathered}p_X(0)=0.20=\\frac15,\\quad p_X(1)=0.50=\\frac12,\\quad p_X(2)=0.30=\\frac3{10} \\\\ p_Y(0)=0.40=\\frac25,\\quad p_Y(1)=0.60=\\frac35\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Test** $p_{X,Y}(x,y)\\overset?=p_X(x)\\,p_Y(y)$ in **every** cell.",
+     "latex": "\\begin{gathered}0.20(0.40)=0.08,\\quad0.50(0.40)=0.20,\\quad0.30(0.40)=0.12 \\\\ 0.20(0.60)=0.12,\\quad0.50(0.60)=0.30,\\quad0.30(0.60)=0.18\\end{gathered}"
+    },
+    {
+     "explanation": "All six match → **independent**. **Why:** to prove independence you must check every cell; to prove dependence one failing cell is enough.",
+     "latex": ""
+    },
+    {
+     "explanation": "(c) **List the cells** with $x+y=2$: $(2,0)$ and $(1,1)$.",
+     "latex": "P(X+Y=2)=0.12+0.30=0.42=\\frac{21}{50}"
+    },
+    {
+     "explanation": "(d) **Marginal CDF:** $F_X(1)=\\sum_{t\\le1}p_X(t)$.",
+     "latex": "F_X(1)=0.20+0.50=0.70=\\frac7{10}"
+    },
+    {
+     "explanation": "**Joint CDF:** $F_{X,Y}(1,0)=P(X\\le1,\\ Y\\le0)$ = add the cells with $x\\le1$ **and** $y\\le0$.",
+     "latex": "F_{X,Y}(1,0)=0.08+0.20=0.28=\\frac7{25}"
+    },
+    {
+     "explanation": "**Check:** independent, so it should also equal $F_X(1)F_Y(0)=\\tfrac7{10}\\cdot\\tfrac25=\\tfrac7{25}$ ✓.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Why this method:** a marginal CDF uses one variable’s PMF; a joint CDF adds the joint cells in the lower-left corner.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $\\tfrac15,\\ \\tfrac12,\\ \\tfrac3{10}$; $\\tfrac25,\\ \\tfrac35$\n\n**(b)** independent\n\n**(c)** $\\tfrac{21}{50}$\n\n**(d)** $\\tfrac7{10}$; $\\tfrac7{25}$",
+   "citations": [],
+   "id": "b0d9bf2b-01a1-5f40-9500-85ec0ea0b5b6"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 2 · [10 marks] A rectangle, a joint CDF and $P(Y<X)$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=c\\,xy$ for $0<x<1,\\ 0<y<2$, and $0$ otherwise.\n\n**(a)** Find $c$. (2 marks)\n\n**(b)** Find $f_X(x)$ and $f_Y(y)$. (2 marks)\n\n**(c)** Are $X$ and $Y$ independent? (2 marks)\n\n**(d)** Find $F_{X,Y}(x,y)$ inside the rectangle, then $P(X\\le\\tfrac12,\\ Y\\le1)$. (2 marks)\n\n**(e)** Find $P(Y<X)$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Total = 1.** **Bounds:** $x$ from $0$ to $1$, $y$ from $0$ to $2$ (numbers: a rectangle).",
+     "latex": "\\begin{gathered}c\\int_0^1\\!\\!\\int_0^2xy\\,dy\\,dx=c\\int_0^1x\\Big[\\frac{y^2}2\\Big]_0^2dx=c\\int_0^12x\\,dx=c\\Big[x^2\\Big]_0^1=c \\\\ c=1\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **$f_X$:** integrate over $y$, $0$ to $2$. **$f_Y$:** integrate over $x$, $0$ to $1$.",
+     "latex": "\\begin{gathered}f_X(x)=x\\Big[\\frac{y^2}2\\Big]_0^2=2x,\\qquad0<x<1 \\\\ f_Y(y)=y\\Big[\\frac{x^2}2\\Big]_0^1=\\frac y2,\\qquad0<y<2\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Test** $f_{X,Y}\\overset?=f_Xf_Y$.",
+     "latex": "f_X(x)f_Y(y)=2x\\cdot\\frac y2=xy=f_{X,Y}(x,y)\\quad\\text{for every point}"
+    },
+    {
+     "explanation": "Equal everywhere (and the support is a rectangle) → **independent**.",
+     "latex": ""
+    },
+    {
+     "explanation": "(d) **Joint CDF:** $F_{X,Y}(x,y)=P(X\\le x,\\ Y\\le y)$. Integrate from the lowest values ($0$, $0$) up to $(x,y)$, with dummy letters $s,t$.",
+     "latex": "F_{X,Y}(x,y)=\\int_0^x\\!\\!\\int_0^y s\\,t\\,dt\\,ds=\\int_0^xs\\,\\frac{y^2}2\\,ds=\\frac{x^2}2\\cdot\\frac{y^2}2=\\frac{x^2y^2}4"
+    },
+    {
+     "explanation": "**Plug in** $x=\\tfrac12$, $y=1$.",
+     "latex": "F_{X,Y}\\big(\\frac12,1\\big)=\\frac{\\frac14\\cdot1}4=\\frac1{16}"
+    },
+    {
+     "explanation": "(e) **Joint probability, no \"given\"** → double integral over the part where $y<x$. **Bounds:** outer $x$ from $0$ to $1$. Inner: freeze $x$; $y>0$ and $y<x$ → $0$ to $x$ (and $x\\le1<2$, so the line stays inside the rectangle).",
+     "latex": "\\begin{gathered}P(Y<X)=\\int_0^1\\!\\!\\int_0^xxy\\,dy\\,dx=\\int_0^1x\\Big[\\frac{y^2}2\\Big]_0^x\\,dx=\\int_0^1\\frac{x^3}2\\,dx \\\\ =\\frac12\\Big[\\frac{x^4}4\\Big]_0^1=\\frac18\\end{gathered}"
+    },
+    {
+     "explanation": "**Why this method:** on a rectangle with a product formula, $f_Xf_Y$ matches everywhere; the joint CDF and $P(Y<X)$ are both double integrals of $f_{X,Y}$, just over different regions.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $c=1$\n\n**(b)** $2x$ on $(0,1)$; $\\tfrac y2$ on $(0,2)$\n\n**(c)** independent\n\n**(d)** $\\tfrac{x^2y^2}4$; $\\tfrac1{16}$\n\n**(e)** $\\tfrac18$",
+   "citations": [],
+   "id": "89569439-edf3-5ad3-9a70-8cdfb4b0e301"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 2 type",
+   "citations": [],
+   "id": "d48d1081-de29-5a35-97ea-e49b3b062d60"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 3 · [10 marks] Given a column, plus total expectation",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "The joint PMF of $X$ and $Y$ is:\n\n| | $X=1$ | $X=2$ | $X=3$ |\n|---|---|---|---|\n| $Y=0$ | 0.10 | 0.05 | 0.15 |\n| $Y=1$ | 0.10 | 0.20 | 0.10 |\n| $Y=2$ | 0.05 | 0.15 | 0.10 |\n\n**(a)** Find $p_{Y|X}(y\\mid2)$. (2 marks)\n\n**(b)** Find $F_{Y|X}(y\\mid2)$ and $P(Y\\ge1\\mid X=2)$. (2 marks)\n\n**(c)** Find $E[Y\\mid X=2]$ and $\\operatorname{Var}(Y\\mid X=2)$. (3 marks)\n\n**(d)** Find $E[Y\\mid X=1]$, $E[Y\\mid X=3]$, then $E[Y]$ by total expectation. (3 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $p_{Y|X}(y\\mid x)=\\dfrac{p_{X,Y}(x,y)}{p_X(x)}$. \"Given $X=2$\" = the $X=2$ **column**.",
+     "latex": "p_X(2)=0.05+0.20+0.15=0.40"
+    },
+    {
+     "explanation": "**Divide** the column by $0.40$.",
+     "latex": "\\begin{gathered}p_{Y|X}(0\\mid2)=\\frac{0.05}{0.40}=\\frac18 \\\\ p_{Y|X}(1\\mid2)=\\frac{0.20}{0.40}=\\frac12 \\\\ p_{Y|X}(2\\mid2)=\\frac{0.15}{0.40}=\\frac38\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Running total.**",
+     "latex": "F_{Y|X}(y\\mid2)=\\begin{cases}0,&y<0\\\\ \\frac18,&0\\le y<1\\\\ \\frac58,&1\\le y<2\\\\1,&y\\ge2\\end{cases}"
+    },
+    {
+     "explanation": "**$\\ge$ in a discrete question:** $Y\\ge1$ is the opposite of $Y\\le0$, so subtract $F$ at $0$.",
+     "latex": "P(Y\\ge1\\mid X=2)=1-F_{Y|X}(0\\mid2)=1-\\frac18=\\frac78"
+    },
+    {
+     "explanation": "(c) **Mean:** $\\sum_y y\\,p_{Y|X}(y\\mid2)$.",
+     "latex": "E[Y\\mid X=2]=0\\cdot\\frac18+1\\cdot\\frac12+2\\cdot\\frac38=\\frac12+\\frac34=\\frac54"
+    },
+    {
+     "explanation": "**$g(y)=y^2$, then subtract the mean squared.**",
+     "latex": "\\begin{gathered}E[Y^2\\mid X=2]=0+1\\cdot\\frac12+4\\cdot\\frac38=\\frac12+\\frac32=2 \\\\ \\operatorname{Var}(Y\\mid X=2)=2-\\Big(\\frac54\\Big)^2=\\frac{32}{16}-\\frac{25}{16}=\\frac7{16}\\end{gathered}"
+    },
+    {
+     "explanation": "(d) **Other columns.** $p_X(1)=0.25=\\tfrac14$, $p_X(3)=0.35=\\tfrac7{20}$.",
+     "latex": "\\begin{gathered}p_{Y|X}(\\cdot\\mid1)=\\frac25,\\ \\frac25,\\ \\frac15 \\\\ E[Y\\mid X=1]=0\\cdot\\frac25+1\\cdot\\frac25+2\\cdot\\frac15=\\frac45 \\\\ p_{Y|X}(\\cdot\\mid3)=\\frac37,\\ \\frac27,\\ \\frac27 \\\\ E[Y\\mid X=3]=0+1\\cdot\\frac27+2\\cdot\\frac27=\\frac67\\end{gathered}"
+    },
+    {
+     "explanation": "**Total expectation:** weight by $p_X(x)$ ($p_X(2)=\\tfrac25$).",
+     "latex": "\\begin{gathered}E[Y]=\\frac45\\cdot\\frac14+\\frac54\\cdot\\frac25+\\frac67\\cdot\\frac7{20} \\\\ =\\frac15+\\frac12+\\frac3{10}=\\frac{2+5+3}{10}=1\\end{gathered}"
+    },
+    {
+     "explanation": "**Check** with $p_Y$ (row sums $\\tfrac3{10},\\ \\tfrac25,\\ \\tfrac3{10}$).",
+     "latex": "E[Y]=0\\cdot\\frac3{10}+1\\cdot\\frac25+2\\cdot\\frac3{10}=\\frac25+\\frac35=1\\ \\checkmark"
+    },
+    {
+     "explanation": "**Why this method:** given $X$ means divide a column (not a row); total expectation rebuilds $E[Y]$ from the conditional means.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $\\tfrac18,\\ \\tfrac12,\\ \\tfrac38$\n\n**(b)** $0,\\ \\tfrac18,\\ \\tfrac58,\\ 1$; $\\tfrac78$\n\n**(c)** $\\tfrac54$; $\\tfrac7{16}$\n\n**(d)** $\\tfrac45$, $\\tfrac67$; $E[Y]=1$",
+   "citations": [],
+   "id": "a026f43c-f1d2-5afc-82c8-7a1e18185932"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 4 · [10 marks] Two draws from an urn",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "An urn has 3 red and 2 blue balls. Draw two without replacement. Let $X=1$ if the first ball is red ($0$ if not), and $Y$ = the total number of red balls drawn.\n\n**(a)** Find the joint PMF table of $X$ and $Y$. (3 marks)\n\n**(b)** Find $p_{Y|X}(y\\mid0)$ and $p_{Y|X}(y\\mid1)$. (2 marks)\n\n**(c)** Find $E[Y\\mid X=0]$ and $E[Y\\mid X=1]$. Are $X$ and $Y$ independent? (3 marks)\n\n**(d)** Find $E[Y]$ by total expectation. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Four possible orders.** Multiply the draw probabilities (one fewer ball after the first draw).",
+     "latex": "\\begin{gathered}BB:\\ \\frac25\\cdot\\frac14=\\frac1{10}\\quad(X=0,Y=0) \\\\ BR:\\ \\frac25\\cdot\\frac34=\\frac3{10}\\quad(X=0,Y=1) \\\\ RB:\\ \\frac35\\cdot\\frac12=\\frac3{10}\\quad(X=1,Y=1) \\\\ RR:\\ \\frac35\\cdot\\frac12=\\frac3{10}\\quad(X=1,Y=2)\\end{gathered}"
+    },
+    {
+     "explanation": "**Table** (every other cell is $0$). Total $=1$ ✓.",
+     "latex": "\\begin{array}{c|ccc}&y=0&y=1&y=2\\\\\\hline x=0&\\frac1{10}&\\frac3{10}&0\\\\ x=1&0&\\frac3{10}&\\frac3{10}\\end{array}"
+    },
+    {
+     "explanation": "(b) **Divide** each row by $p_X(x)$: $p_X(0)=\\tfrac25$, $p_X(1)=\\tfrac35$.",
+     "latex": "\\begin{gathered}p_{Y|X}(0\\mid0)=\\frac{1/10}{2/5}=\\frac14,\\qquad p_{Y|X}(1\\mid0)=\\frac{3/10}{2/5}=\\frac34 \\\\ p_{Y|X}(1\\mid1)=\\frac{3/10}{3/5}=\\frac12,\\qquad p_{Y|X}(2\\mid1)=\\frac{3/10}{3/5}=\\frac12\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Means.**",
+     "latex": "\\begin{gathered}E[Y\\mid X=0]=0\\cdot\\frac14+1\\cdot\\frac34=\\frac34 \\\\ E[Y\\mid X=1]=1\\cdot\\frac12+2\\cdot\\frac12=\\frac32\\end{gathered}"
+    },
+    {
+     "explanation": "The mean **changes with $x$** → **dependent**. (Also $p_{X,Y}(0,2)=0$ but $p_X(0)p_Y(2)>0$.)",
+     "latex": ""
+    },
+    {
+     "explanation": "(d) **Total expectation.**",
+     "latex": "E[Y]=\\frac34\\cdot\\frac25+\\frac32\\cdot\\frac35=\\frac3{10}+\\frac9{10}=\\frac65"
+    },
+    {
+     "explanation": "**Check** with $p_Y$: $\\tfrac1{10},\\tfrac35,\\tfrac3{10}$.",
+     "latex": "0\\cdot\\frac1{10}+1\\cdot\\frac35+2\\cdot\\frac3{10}=\\frac35+\\frac35=\\frac65\\ \\checkmark"
+    },
+    {
+     "explanation": "**Why this method:** build the joint table from the experiment first; then it is the same division, sum and weighting as any table.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $\\tfrac1{10},\\tfrac3{10},0$ / $0,\\tfrac3{10},\\tfrac3{10}$\n\n**(b)** $\\tfrac14,\\tfrac34$; $\\tfrac12,\\tfrac12$\n\n**(c)** $\\tfrac34$, $\\tfrac32$; dependent\n\n**(d)** $\\tfrac65$",
+   "citations": [],
+   "id": "707e00e3-05f7-5483-9446-8839293c52ac"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Question 3 type",
+   "citations": [],
+   "id": "9d8bfc7b-19cd-5ad1-8f13-020255bcf5a3"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 5 · [10 marks] Not flat, given $X$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=2(x+y)$ for $0<x<y<1$, and $0$ otherwise.\n\n**(a)** Find $f_X(x)$. (2 marks)\n\n**(b)** Find $f_{Y|X}(y\\mid x)$. (2 marks)\n\n**(c)** Find $F_{Y|X}(y\\mid x)$. (3 marks)\n\n**(d)** Find $P(Y>\\tfrac34\\mid X=\\tfrac12)$. (1 mark)\n\n**(e)** Find $E[Y\\mid X=\\tfrac12]$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **Formula:** $f_X(x)=\\int f_{X,Y}\\,dy$. **Integrate over** $y$; $x$ is a constant.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Bounds:** freeze $x$. $y>x$ and $y<1$ → $x$ to $1$.",
+     "latex": "\\begin{gathered}f_X(x)=\\int_x^12(x+y)\\,dy=\\Big[2xy+y^2\\Big]_x^1=(2x+1)-(2x^2+x^2) \\\\ =1+2x-3x^2,\\qquad0<x<1\\end{gathered}"
+    },
+    {
+     "explanation": "(b) **Divide.**",
+     "latex": "f_{Y|X}(y\\mid x)=\\frac{2(x+y)}{1+2x-3x^2},\\qquad x<y<1"
+    },
+    {
+     "explanation": "(c) **Bounds:** given $X=x$, the smallest $Y$ is $x$. Top = $y$. The bottom is a constant.",
+     "latex": "\\begin{gathered}\\int_x^y\\frac{2(x+t)}{1+2x-3x^2}\\,dt=\\frac{\\big[2xt+t^2\\big]_x^y}{1+2x-3x^2} \\\\ =\\frac{(2xy+y^2)-(2x^2+x^2)}{1+2x-3x^2}=\\frac{2xy+y^2-3x^2}{1+2x-3x^2}\\end{gathered}"
+    },
+    {
+     "explanation": "**All cases.** (Check: at $y=1$ the top equals the bottom, so $F=1$ ✓.)",
+     "latex": "F_{Y|X}(y\\mid x)=\\begin{cases}0,&y<x\\\\ \\dfrac{2xy+y^2-3x^2}{1+2x-3x^2},&x\\le y<1\\\\1,&y\\ge1\\end{cases}"
+    },
+    {
+     "explanation": "(d) **\"$>$\" → one minus.** Put $x=\\tfrac12$, $y=\\tfrac34$. Bottom: $1+1-\\tfrac34=\\tfrac54$. Top: $\\tfrac34+\\tfrac9{16}-\\tfrac34=\\tfrac9{16}$.",
+     "latex": "P\\big(Y>\\frac34\\mid X=\\frac12\\big)=1-\\frac{9/16}{5/4}=1-\\frac9{20}=\\frac{11}{20}"
+    },
+    {
+     "explanation": "(e) **Put $x=\\tfrac12$ first:** $f_{Y|X}(y\\mid\\tfrac12)=\\dfrac{2(\\frac12+y)}{5/4}=\\dfrac{4+8y}5$ on $\\tfrac12<y<1$. **Bounds:** same as $f_X$ at $x=\\tfrac12$.",
+     "latex": "\\begin{gathered}E\\big[Y\\mid X=\\frac12\\big]=\\int_{1/2}^1y\\cdot\\frac{4+8y}5\\,dy=\\frac15\\Big[2y^2+\\frac83y^3\\Big]_{1/2}^1 \\\\ =\\frac15\\Big[\\Big(2+\\frac83\\Big)-\\Big(\\frac12+\\frac13\\Big)\\Big]=\\frac15\\Big(\\frac{14}3-\\frac56\\Big) \\\\ =\\frac15\\Big(\\frac{28}6-\\frac56\\Big)=\\frac15\\cdot\\frac{23}6=\\frac{23}{30}\\end{gathered}"
+    },
+    {
+     "explanation": "**Why this method:** with a number given ($X=\\tfrac12$), substitute it into $f_{Y|X}$ before integrating; the integral is then in $y$ only.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $1+2x-3x^2$\n\n**(b)** $\\tfrac{2(x+y)}{1+2x-3x^2}$ on $(x,1)$\n\n**(c)** $0,\\ \\tfrac{2xy+y^2-3x^2}{1+2x-3x^2},\\ 1$\n\n**(d)** $\\tfrac{11}{20}$\n\n**(e)** $\\tfrac{23}{30}$",
+   "citations": [],
+   "id": "74fc9498-0dde-5696-924a-0ad0b28010f2"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Question 6 · [10 marks] Exponential, with $y=x+1$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f_{X,Y}(x,y)=4e^{-2y}$ for $0<x<y$, and $0$ otherwise.\n\n**(a)** Find $f_X(x)$ and $f_{Y|X}(y\\mid x)$. (3 marks)\n\n**(b)** Find $F_{Y|X}(y\\mid x)$ and $P(Y>x+1\\mid X=x)$. (3 marks)\n\n**(c)** Find $E[Y\\mid X=x]$. (2 marks)\n\n**(d)** Find $f_{X|Y}(x\\mid y)$ and $E[X^2\\mid Y=y]$. (2 marks)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "(a) **$f_X$:** integrate over $y$. **Bounds:** freeze $x$; $y>x$, no top → $x$ to $\\infty$. $\\int e^{-2y}dy=-\\tfrac12e^{-2y}$.",
+     "latex": "\\begin{gathered}f_X(x)=4\\int_x^\\infty e^{-2y}\\,dy=4\\Big[-\\frac12e^{-2y}\\Big]_x^\\infty \\\\ =4\\Big(0+\\frac12e^{-2x}\\Big)=2e^{-2x},\\qquad x>0\\end{gathered}"
+    },
+    {
+     "explanation": "**Divide.** Dividing exponentials subtracts the powers.",
+     "latex": "f_{Y|X}(y\\mid x)=\\frac{4e^{-2y}}{2e^{-2x}}=2e^{-2y+2x}=2e^{-2(y-x)},\\qquad y>x"
+    },
+    {
+     "explanation": "(b) **Bounds:** given $X=x$, the smallest $Y$ is $x$. Top = $y$.",
+     "latex": "\\begin{gathered}\\int_x^y2e^{-2(t-x)}\\,dt=\\Big[-e^{-2(t-x)}\\Big]_x^y \\\\ =-e^{-2(y-x)}-\\big(-e^{0}\\big)=1-e^{-2(y-x)}\\end{gathered}"
+    },
+    {
+     "explanation": "**Cases** (no top, so two).",
+     "latex": "F_{Y|X}(y\\mid x)=\\begin{cases}0,&y<x\\\\1-e^{-2(y-x)},&y\\ge x\\end{cases}"
+    },
+    {
+     "explanation": "**\"$>$\" → one minus.** Substitute $y=x+1$: then $y-x=1$.",
+     "latex": "\\begin{gathered}P(Y>x+1\\mid X=x)=1-F_{Y|X}(x+1\\mid x) \\\\ =1-\\big(1-e^{-2(x+1-x)}\\big)=1-\\big(1-e^{-2}\\big)=e^{-2}\\approx0.135\\end{gathered}"
+    },
+    {
+     "explanation": "(c) **Formula** $E[Y\\mid X=x]=\\int y\\,f_{Y|X}\\,dy$, bounds $x$ to $\\infty$ (same as $f_X$). **By parts:** $u=y$, $dv=2e^{-2(y-x)}dy$, $v=-e^{-2(y-x)}$.",
+     "latex": "\\begin{gathered}\\int_x^\\infty2y\\,e^{-2(y-x)}\\,dy=\\Big[-y\\,e^{-2(y-x)}\\Big]_x^\\infty+\\int_x^\\infty e^{-2(y-x)}\\,dy \\\\ =(0+x)+\\Big[-\\frac12e^{-2(y-x)}\\Big]_x^\\infty=x+\\frac12\\end{gathered}"
+    },
+    {
+     "explanation": "(d) **$f_Y$:** integrate over $x$; freeze $y$: $0$ to $y$. Then **divide**.",
+     "latex": "\\begin{gathered}f_Y(y)=\\int_0^y4e^{-2y}\\,dx=4y\\,e^{-2y},\\qquad y>0 \\\\ f_{X|Y}(x\\mid y)=\\frac{4e^{-2y}}{4y\\,e^{-2y}}=\\frac1y,\\qquad0<x<y\\end{gathered}"
+    },
+    {
+     "explanation": "**$E[g(X)\\mid Y=y]$ with $g(x)=x^2$**, bounds $0$ to $y$.",
+     "latex": "E[X^2\\mid Y=y]=\\int_0^yx^2\\cdot\\frac1y\\,dx=\\frac1y\\Big[\\frac{x^3}3\\Big]_0^y=\\frac{y^2}3"
+    },
+    {
+     "explanation": "**Why this method:** general CDF first, then substitute $y=x+1$; the $x$’s cancel inside $y-x$.",
+     "latex": ""
+    }
+   ],
+   "answer": "**(a)** $2e^{-2x}$; $2e^{-2(y-x)}$ on $y>x$\n\n**(b)** $0$; $1-e^{-2(y-x)}$ for $y\\ge x$; $e^{-2}$\n\n**(c)** $x+\\tfrac12$\n\n**(d)** $\\tfrac1y$ on $(0,y)$; $\\tfrac{y^2}3$",
+   "citations": [],
+   "id": "da53ddd4-50d9-5bd5-be73-b103ab3ea37f"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Test 3 formula sheet",
+   "citations": [],
+   "id": "91e4259e-e394-5217-9ce1-2e21906a1f39"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "text": "**Formula sheet (given with Test 3).** Learn to use these, not to memorise them:\n\n$$\nf_X(x)=\\int_{-\\infty}^{\\infty}f_{X,Y}(x,y)\\,dy\\qquad f_Y(y)=\\int_{-\\infty}^{\\infty}f_{X,Y}(x,y)\\,dx\n$$\n\n$$\np_{X|Y}(x\\mid y)=\\frac{p_{X,Y}(x,y)}{p_Y(y)}\\qquad f_{X|Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}\n$$\n\n$$\nF_X(x)=\\sum_{t\\le x}p_X(t)\\qquad F_X(x)=\\int_{-\\infty}^{x}f_X(t)\\,dt\n$$\n\n$$\nE[X\\mid Y=y]=\\sum_x x\\,p_{X|Y}(x\\mid y)\n$$\n\n$$\nE[X\\mid Y=y]=\\int_{-\\infty}^{\\infty}x\\,f_{X|Y}(x\\mid y)\\,dx\n$$",
+   "citations": [],
+   "id": "a6919b04-9ea5-5f4d-b800-c4b607cecbed"
+  }
+ ]
+}

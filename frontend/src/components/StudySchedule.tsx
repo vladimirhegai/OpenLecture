@@ -4,6 +4,7 @@ import { api, type Course } from "../api";
 import { courseMentions, PERIODS, type Exam, type Period, type Schedule, type ScheduleSlot } from "../schedule";
 import { Dialog, useToast } from "./ui";
 import { Toolbar } from "./Views";
+import { Markdown } from "./Markdown";
 
 function dateKey(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -123,7 +124,11 @@ export function StudySchedule({ courses, onCourse }: { courses: Course[]; onCour
                   const edit = () => { setEditing({ day: key, period }); setDraft(text); };
                   return <div className="schedule-slot" key={period}>
                     <button className="schedule-period" aria-label={`Edit ${key} ${period}`} onClick={edit}>{period}<Plus size={11} /></button>
-                    {text ? <div className="schedule-plan"><CourseText text={text} courses={courses} onCourse={onCourse} /></div> : <button className="schedule-add-plan" onClick={edit} aria-label={`Plan ${key} ${period}`}>Add a plan</button>}
+                    {text ? (
+                      <div className="schedule-plan">
+                        {text.includes("](") ? <Markdown text={text} inline /> : <CourseText text={text} courses={courses} onCourse={onCourse} />}
+                      </div>
+                    ) : <button className="schedule-add-plan" onClick={edit} aria-label={`Plan ${key} ${period}`}>Add a plan</button>}
                   </div>;
                 })}
               </section>;
@@ -136,8 +141,18 @@ export function StudySchedule({ courses, onCourse }: { courses: Course[]; onCour
       <form className="schedule-editor" onSubmit={(event) => { event.preventDefault(); save(); }}>
         <label htmlFor="study-plan">What will you study?</label>
         <textarea id="study-plan" rows={7} maxLength={10000} value={draft} disabled={busy} onChange={(event) => setDraft(event.target.value)} placeholder="Review 231 chain rule, then practise ELEC 221 circuits…" />
-        <p>Course numbers become links after saving. Clear the text to remove this plan.</p>
-        <div className="schedule-preview"><CourseText text={draft} courses={courses} onCourse={(id) => { if (!dirty) onCourse(id); else toast("Save your plan before opening a course"); }} /></div>
+        <p>Paste a Markdown link to jump to a lesson or problem after saving. Plain course numbers also link to courses. Clear the text to remove this plan.</p>
+        <div className="schedule-preview">
+          {draft.includes("](") ? <span onClickCapture={(event) => {
+            if (dirty && (event.target as HTMLElement).closest("a")) {
+              event.preventDefault();
+              event.stopPropagation();
+              toast("Save your plan before opening a link");
+            }
+          }}><Markdown text={draft} inline /></span> : (
+            <CourseText text={draft} courses={courses} onCourse={(id) => { if (!dirty) onCourse(id); else toast("Save your plan before opening a course"); }} />
+          )}
+        </div>
         <div className="schedule-editor-actions"><button type="button" className="btn" disabled={busy} onClick={closeEditor}>Cancel</button><button className="btn primary" disabled={busy}>{busy ? "Saving…" : "Save plan"}</button></div>
       </form>
     </Dialog>}

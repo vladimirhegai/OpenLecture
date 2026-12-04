@@ -175,7 +175,9 @@ class Doc:
         if not os.path.exists(idfile):
             body = {"title": self.title, "document_type": "study_notes", "academic_week": None,
                     "topic_keys": self.topic_keys, "blocks": self.B, "actor": "agent",
-                    "idempotency_key": f'elec221-mt2-{self.key}-v1'}
+                    "idempotency_key": f'elec221-mt2-{self.key}-v1',
+                    # same topics as an existing note (e.g. a second practice set) -> ask for a separate document
+                    **({"separate_copy": True} if getattr(self, 'separate_copy', False) else {})}
             _send(f'{API}/documents', body, 'POST')
             hits = [d for d in _get(f'{API}/documents?limit=100') if d['title'] == self.title]
             open(idfile, 'w').write(hits[0]['document_id'])

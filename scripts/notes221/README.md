@@ -3,7 +3,8 @@
 Three Open Lecture notes in the ELEC 221 course, one per chapter, written 2026-11-13 for Midterm 2 (Nov 20). No phasors (Ch 9) yet.
 
 Scope (prof's announcement, 2026-11-13): textbook 6.1-6.3, 7.1-7.5, 8.1-8.3 = parallel RLC only (series RLC removed
-2026-11-14). Formula sheet: posted on OnQ "early next week" (add it under the practice questions once we have it).
+2026-11-14). Formula sheet (received 2026-11-18): notes use its notation (Ch 7: x_f, x(t_0), t_0; Ch 8: X_f + primed
+A'/B'/D'); practice.py shows it as callouts above the RL/RC and RLC questions.
 
 | Note | Builder | Doc id file | Covers |
 |---|---|---|---|
@@ -11,8 +12,14 @@ Scope (prof's announcement, 2026-11-13): textbook 6.1-6.3, 7.1-7.5, 8.1-8.3 = pa
 | Midterm 2 · 2. RL and RC Circuits | `ch7.py` | `out/doc_ch7.txt` | start value, tau, natural response + energy %, step response (six steps), Thevenin/dependent sources, sequential switching |
 | Midterm 2 · 3. Parallel RLC Circuits | `ch8.py` | `out/doc_ch8.txt` | which damping, parallel natural, parallel step |
 | Midterm 2 Practice Questions | `practice.py` | `out/doc_practice.txt` | 12 questions, 4 per note (Q1-4 / 5-8 / 9-12), each answer ends with "Review: note X, section" |
+| Midterm 2 Practice Questions 2 (textbook) | `practice2.py` | `out/doc_practice2.txt` | 8 Nilsson end-of-chapter problems (P6.2, 7.1, 7.35, 7.52, 7.77, 8.5-8.7, 8.27, 8.34); every step starts from the formula-sheet line; cites the textbook page; `separate_copy` (same topics as practice) |
 
-Each topic note: what it is -> formula -> worked example -> Try it; ends with a "Formula summary" section.
+**2026-11-20 (exam day): `ch6/7/8.py` now build short exam versions** (about 1/3 the length: what the exam asks ->
+one section per question type with a formula-sheet recipe, one worked example and traps -> cheat card; no Try-its).
+The long versions are kept as `ch6_full.py`, `ch7_full.py`, `ch8_full.py` (Doc keys `*_full`, never published;
+to restore, copy one back over its short builder and run with `--publish`).
+
+Long-version layout: what it is -> formula -> worked example -> Try it; ends with a "Formula summary" section.
 
 Style: gradual Parts (memory `notes-gradual-parts`): plain-words intro → overview table → Parts → each topic is
 question → rule (display equation) → short example → one "why" line → Try it; ~4 practice questions at the end.

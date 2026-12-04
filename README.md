@@ -50,6 +50,19 @@ The API is single-user. Keep it on loopback unless you provide authentication an
 
 Install Python 3.12+ and Node.js once ([uv](https://docs.astral.sh/uv/) is optional), then double-click `Open-Lecture.bat`. It reuses the server if one is already running; otherwise it sets up `.venv` when it is missing or broken, rebuilds the interface when its sources changed, starts the server in the background (on the next free port if 8000 is taken by another program) and opens the browser. `Stop-Open-Lecture.bat` stops only Open Lecture. Both call `scripts\launcher.ps1` (`start`, `stop`, `status`). The server log is `.openlecture\server.log`, and a failed start prints its last lines.
 
+## Publish the notes reader
+
+The web reader is a read-only snapshot of the workspace’s current notes. It keeps course grouping, equations, and note diagrams. The deployment bundle contains the notes and pre-rendered diagrams. The local database, uploaded source files, and chat data stay outside the bundle.
+
+```sh
+uv sync --locked
+npm ci --prefix frontend
+uv run python scripts/build_notes_site.py
+npx vercel deploy --prod --cwd dist/vercel-notes --project openlecture-notes
+```
+
+Rebuild and redeploy to publish subsequent edits.
+
 ## Your data
 
 Notes, chats and settings live in `.openlecture/workspace.sqlite3`, and the uploaded PDFs in `.openlecture/sources/`. Both are committed (private repo), so cloning on another machine brings your notes along. Commit the database only while the server is stopped (`Stop-Open-Lecture.bat`). `uv run python scripts/export_notes.py` writes every note as Markdown to `notes/`, readable without the app.

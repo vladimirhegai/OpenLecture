@@ -6,12 +6,34 @@ question 10 is new (a parallel RLC whose starting values come from a DC circuit 
 Every number is computed and checked with near(); RLC answers are checked against their ODE.
 """
 import math
+import re
 
 from lib221 import Doc, S, cite, near, sch
 
 E, LN, SQ = math.exp, math.log, math.sqrt
+
+
+def parts(*items, lead=''):
+    """Question parts, one per line: parts('Find $v$.', 'Find $p$.') -> '**(a)** Find $v$.\n\n**(b)** Find $p$.'"""
+    lines = [f'**({chr(97 + k)})** {t}' for k, t in enumerate(items)]
+    return '\n\n'.join(([lead] if lead else []) + lines)
+
+
 D = Doc('practice', 'Midterm 2 Practice Questions', ['inductance', 'capacitance', 'rl_circuits', 'rc_circuits',
                                                      'rlc_circuits'])
+_Q = D.Q
+
+
+def _q_split_answer(title, prompt, steps_, answer, **kw):
+    """Answer '(a) x (b) y' -> one part per line, like the question."""
+    answer = re.sub(r'^\(([a-e])\) ', r'**(\1)** ', answer)
+    answer = re.sub(r' \(([a-e])\) ', r'\n\n**(\1)** ', answer)
+    return _Q(title, prompt, steps_, answer, **kw)
+
+
+D.Q = _q_split_answer
+
+
 
 # ------------------------------------------------------------------------------------------ numbers
 # Q1 = Tutorial 6 Q3 = AP 6.1: L = 50 uH, i = 18 t e^{-10t}
@@ -81,7 +103,7 @@ near(vE(1e-5), (50 - 2.2e6 * 1e-5) * E(-0.4), rel=1e-3)
 
 # ==================================================================================================== intro
 D.P(r'**Midterm 2 · 12 test-style questions.** Four per note, in the same order as the notes. ★ = a problem from your lectures, tutorials or Assessment Problems (the profs reuse these, so do those first).')
-D.P(r'Each answer ends with where to review if you got stuck. The real formula sheet gets posted on OnQ next week; until then use the **Formula summary** at the end of each note.')
+D.P(r'Each answer ends with where to review if you got stuck. The exam\'s **formula sheet** is shown above the questions that use it, so practise with it the way you will on the day.')
 D.P(r'**Name the question before you solve it.** It is almost always one of these:')
 D.T(['You see…', 'It is…', 'First move', 'Note'],
     [[r'$i(t)$ or $v(t)$ of one $L$/$C$', r'$v$–$i$, power, energy', r'differentiate / integrate + start value', '1 · A'],
@@ -96,7 +118,8 @@ D.H('Inductors and capacitors (note 1)')
 D.Q('★ Tutorial 6 Q3 = AP 6.1: inductor, all parts',
     r'''The current in a $50\,\mu\mathrm{H}$ inductor is $i=18te^{-10t}\ \mathrm{A}$ for $t\ge0$ (passive sign convention).
 
-(a) Find $v$ for $t>0$. (b) Find the power at $t=200\,\mathrm{ms}$. (c) Is the inductor absorbing or delivering then? (d) Find the stored energy at $200\,\mathrm{ms}$. (e) Find the maximum stored energy and when it happens.''',
+''' + parts(r'Find $v$ for $t>0$.', r'Find the power at $t=200\,\mathrm{ms}$.', 'Is the inductor absorbing or delivering then?',
+            r'Find the stored energy at $200\,\mathrm{ms}$.', 'Find the maximum stored energy and when it happens.'),
     [S(r'**Differentiate** (product rule), then multiply by $L$.',
        (r'\frac{di}{dt}=18e^{-10t}(1-10t)', r'v=50\times10^{-6}\cdot18e^{-10t}(1-10t)=0.9e^{-10t}(1-10t)\ \mathrm{mV}')),
      S(r'**Plug in** $t=0.2\,\mathrm{s}$, so $10t=2$.',
@@ -122,9 +145,8 @@ wire 3,0 -> 0,0
 gap 5,4 -> 5,0 v="$v$"
 wire 3,4 -> 5,4
 wire 3,0 -> 5,0
-''') + r'''
-
-Find (a) $C_{eq}$, (b) $v(0)$, (c) $v(t)$, (d) $v_1(t)$ and $v_2(t)$, (e) the energy left in the capacitors as $t\to\infty$.''',
+''') + '\n\n' + parts(r'Find $C_{eq}$.', r'Find $v(0)$.', r'Find $v(t)$.', r'Find $v_1(t)$ and $v_2(t)$.',
+                      r'Find the energy left in the capacitors as $t\to\infty$.'),
     [S(r'**Combine.**', r'C_{eq}=\frac{100\cdot25}{125}=20\,\mu\mathrm{F}'),
      S(r'**Start:** add the starting voltages.', r'v(0)=15+(-10)=5\,\mathrm{V}'),
      S(r'**Integrate** the current once.', r'\int_0^t0.05e^{-200\tau}\,d\tau=2.5\times10^{-4}\left(1-e^{-200t}\right)'),
@@ -136,7 +158,8 @@ Find (a) $C_{eq}$, (b) $v(0)$, (c) $v(t)$, (d) $v_1(t)$ and $v_2(t)$, (e) the en
     r'(a) $20\,\mu\mathrm{F}$ (b) $5\,\mathrm{V}$ (c) $17.5-12.5e^{-200t}\,\mathrm{V}$ (d) $v_1=17.5-2.5e^{-200t}$, $v_2=-10e^{-200t}\,\mathrm{V}$ (e) $15.31\,\mathrm{mJ}$',
     cites=cite('AP6', 2, 3))
 D.Q('Capacitor charged by a current pulse',
-    r'A $0.5\,\mu\mathrm{F}$ capacitor starts uncharged. The current into its $+$ end is $2\,\mathrm{mA}$ for $0<t<1\,\mathrm{ms}$, then $-1\,\mathrm{mA}$ for $1<t<3\,\mathrm{ms}$, then $0$. (a) Find $v$ at $1\,\mathrm{ms}$ and at $3\,\mathrm{ms}$. (b) What is the largest stored energy? (c) When is the capacitor delivering power?',
+    parts(r'Find $v$ at $1\,\mathrm{ms}$ and at $3\,\mathrm{ms}$.', 'What is the largest stored energy?', 'When is the capacitor delivering power?',
+          lead=r'A $0.5\,\mu\mathrm{F}$ capacitor starts uncharged. The current into its $+$ end is $2\,\mathrm{mA}$ for $0<t<1\,\mathrm{ms}$, then $-1\,\mathrm{mA}$ for $1<t<3\,\mathrm{ms}$, then $0$.'),
     [S(r'**First piece:** constant current, start at $0$.', r'v(1\,\mathrm{ms})=\frac{2\times10^{-3}\cdot10^{-3}}{0.5\times10^{-6}}+0=4\,\mathrm{V}'),
      S(r'**Second piece:** start from $4\,\mathrm{V}$, current now negative for $2\,\mathrm{ms}$.', r'v(3\,\mathrm{ms})=4+\frac{(-10^{-3})(2\times10^{-3})}{0.5\times10^{-6}}=0\,\mathrm{V}'),
      S(r'**Max energy** is at the largest $|v|$, which is $4\,\mathrm{V}$ at $1\,\mathrm{ms}$.', r'w_{\max}=\tfrac12(0.5\times10^{-6})(4)^2=4\,\mu\mathrm{J}'),
@@ -165,6 +188,13 @@ ground 0,0
 
 # ==================================================================================================== 2
 D.H('RL and RC circuits (note 2)')
+D.CO('reminder', r'''**Formula sheet: RL/RC circuits**
+
+$$
+x(t)=x_f+\big[x(t_0)-x_f\big]e^{-(t-t_0)/\tau}
+$$
+
+RL circuit: $\tau=L/R$. RC circuit: $\tau=RC$.''')
 D.Q('★ Week 8 Tutorial Q1: start value, choose $L$, energy %',
     r'''The switch has been closed for a long time and opens at $t=0$. After that, $L$ discharges into the $10\,\Omega$ alone.
 
@@ -179,9 +209,8 @@ wire 8,3 -> 11,3
 L1 11,3 -> 11,0 "$L$" i="$i_L$" v="$v_o$"
 wire 11,0 -> 0,0
 ground 0,0
-''') + r'''
-
-(a) Find $i_L(0^-)$. (b) Find $L$ so that $v_o(1\,\mathrm{ms})=0.5\,v_o(0^+)$. (c) What percentage of the stored energy has gone into the $10\,\Omega$ by $t=1\,\mathrm{ms}$?''',
+''') + '\n\n' + parts(r'Find $i_L(0^-)$.', r'Find $L$ so that $v_o(1\,\mathrm{ms})=0.5\,v_o(0^+)$.',
+                      r'What percentage of the stored energy has gone into the $10\,\Omega$ by $t=1\,\mathrm{ms}$?'),
     [S(r'**Before (a):** $L$ is a wire, so it shorts the $10\,\Omega$. The $30\,\mathrm{mA}$ splits between $1\,\mathrm{k}$ and the $9\,\mathrm{k}$ path.',
        r'i_L(0^-)=30\,\mathrm{mA}\cdot\frac{1\,\mathrm{k}}{1\,\mathrm{k}+9\,\mathrm{k}}=3\,\mathrm{mA}'),
      S(r'**Half after 1 ms (b):** $v_o$ decays as $e^{-t/\tau}$ with $\tau=\dfrac{L}{10}$.',
@@ -210,9 +239,7 @@ L1 6,3 -> 3,3 "$200\,\mathrm{mH}$" i="$i$"
 R2 9,3 -> 6,3 "$30\,\mathrm{k\Omega}$"
 V2 9,3 -> 9,0 "$30\,\mathrm{V}$"
 wire 9,0 -> 3,0
-''') + r'''
-
-Find (a) $i(0^+)$, (b) $i(\infty)$, (c) $\tau$, (d) $i(t)$.''',
+''') + '\n\n' + parts(r'Find $i(0^+)$.', r'Find $i(\infty)$.', r'Find $\tau$.', r'Find $i(t)$.'),
     [S(r'**Before:** $L$ is a wire. One loop; the $30\,\mathrm{V}$ pushes $i$ its way, the $250\,\mathrm{V}$ pushes against it.', r'i(0^-)=\frac{30-250}{25\,\mathrm{k}+30\,\mathrm{k}}=-4\,\mathrm{mA}'),
      S(r'**Jump.**', r'i(0^+)=-4\,\mathrm{mA}'),
      S(r'**After.**', r'i(\infty)=\frac{30}{30\,\mathrm{k}}=1\,\mathrm{mA}'),
@@ -237,9 +264,7 @@ S3 6,2 -> 4,2 "$t=0$" action=close
 L3 4,0 -> 4,2 "$6\,\mathrm{H}$" i="$i_o$"
 wire 8,0 -> 0,0
 ground 0,0
-''') + r'''
-
-Find (a) $v_o(t)$ and (b) $i_o(t)$ for $t\ge0$.''',
+''') + '\n\n' + parts(r'Find $v_o(t)$ for $t\ge0$.', r'Find $i_o(t)$ for $t\ge0$.'),
     [S(r'**Before:** inductors are wires, so they short the $10\,\Omega$. The whole $2\,\mathrm{A}$ runs up through the $10\,\mathrm{H}$ and $1.25\,\mathrm{H}$. The $6\,\mathrm{H}$ is disconnected.',
        (r'i_{1.25}(0)=2\,\mathrm{A}\ \text{(upward)}', r'i_o(0)=0')),
      S(r'**Combine** the inductors the resistor sees.', r'L_{eq}=1.25+10\parallel6=5\,\mathrm{H}'),
@@ -262,9 +287,9 @@ C1 6,3 -> 6,0 "$0.5\,\mu\mathrm{F}$" v="$v_C$"
 wire 6,3 -> 9,3
 R3 9,3 -> 9,0 "$20\,\mathrm{k\Omega}$"
 wire 9,0 -> 0,0
-''') + r'''
-
-For $0\le t\le20\,\mathrm{ms}$ the capacitor is connected only to the $20\,\mathrm{k\Omega}$. For $t\ge20\,\mathrm{ms}$ an $80\,\mathrm{k\Omega}$ resistor is added in parallel. Find (a) $v_C$ in the first window, (b) $v_C$ for $t\ge20\,\mathrm{ms}$, (c) the energy dissipated in the $20\,\mathrm{k}$ and (d) in the $80\,\mathrm{k}$.''',
+''') + '\n\n' + parts(r'Find $v_C$ in the first window.', r'Find $v_C$ for $t\ge20\,\mathrm{ms}$.',
+                      r'Find the energy dissipated in the $20\,\mathrm{k}$.', r'Find the energy dissipated in the $80\,\mathrm{k}$.',
+                      lead=r'For $0\le t\le20\,\mathrm{ms}$ the capacitor is connected only to the $20\,\mathrm{k\Omega}$. For $t\ge20\,\mathrm{ms}$ an $80\,\mathrm{k\Omega}$ resistor is added in parallel.'),
     [S(r'**Before:** divider, with $20\parallel60=15\,\mathrm{k}$ against $15\,\mathrm{k}$.', r'v_C(0)=80\cdot\frac{15}{15+15}=40\,\mathrm{V}'),
      S(r'**Window 1 (a).**', (r'\tau_1=(20\,\mathrm{k})(0.5\,\mu)=10\,\mathrm{ms}', r'v_C=40e^{-100t}\ \mathrm{V}')),
      S(r'**Hand-off** at $20\,\mathrm{ms}$.', r'v_C(0.02)=40e^{-2}=' + f'{v20:.3f}' + r'\,\mathrm{V}'),
@@ -280,8 +305,18 @@ For $0\le t\le20\,\mathrm{ms}$ the capacitor is connected only to the $20\,\math
 
 # ==================================================================================================== 3
 D.H('Parallel RLC circuits (note 3)')
+D.CO('reminder', r'''**Formula sheet: parallel RLC circuits**
+
+$$
+\begin{aligned}x(t)&=X_f+A_1^{\prime}e^{s_1t}+A_2^{\prime}e^{s_2t}&&\text{(overdamped)}\\x(t)&=X_f+B_1^{\prime}e^{-\alpha t}\cos\omega_dt+B_2^{\prime}e^{-\alpha t}\sin\omega_dt&&\text{(underdamped)}\\x(t)&=X_f+D_1^{\prime}te^{-\alpha t}+D_2^{\prime}e^{-\alpha t}&&\text{(critically damped)}\end{aligned}
+$$
+
+$$
+s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}\qquad\omega_d=\sqrt{\omega_0^2-\alpha^2}\qquad\alpha=\frac{1}{2RC},\ \ \omega_0=\frac{1}{\sqrt{LC}}
+$$''')
 D.Q('★ AP 8.4: work backwards from $v(t)$',
-    r'The natural response of a parallel RLC with $C=250\,\mu\mathrm{F}$ is $v(t)=e^{-400t}\left(120\cos300t+80\sin300t\right)\ \mathrm{V}$. Find (a) $L$, (b) $R$, (c) $V_0$, (d) $I_0$ (inductor current, down).',
+    parts(r'Find $L$.', r'Find $R$.', r'Find $V_0$.', r'Find $I_0$ (inductor current, down).',
+          lead=r'The natural response of a parallel RLC with $C=250\,\mu\mathrm{F}$ is $v(t)=e^{-400t}\left(120\cos300t+80\sin300t\right)\ \mathrm{V}$.'),
     [S(r'**Read** $\alpha=400$ and $\omega_d=300$ from the formula.'),
      S(r'**(a)** $\omega_0^2=\omega_d^2+\alpha^2$, then $L=\dfrac{1}{\omega_0^2C}$.', (r'\omega_0^2=300^2+400^2=250\,000', r'L=\frac{1}{250\,000(250\times10^{-6})}=16\,\mathrm{mH}')),
      S(r'**(b)** From $\alpha=\dfrac{1}{2RC}$.', r'R=\frac{1}{2(400)(250\times10^{-6})}=5\,\Omega'),
@@ -302,9 +337,8 @@ C1 3,3 -> 3,0 "$0.2\,\mu\mathrm{F}$" v="$v$"
 L1 6,3 -> 6,0 "$50\,\mathrm{mH}$" i="$i_L$"
 R1 9,3 -> 9,0 "$312.5\,\Omega$" i="$i_R$"
 wire 9,0 -> 0,0
-''') + r'''
-
-Find (a) $V_0$ and $I_0$, (b) the shape and the roots, (c) $\dfrac{dv}{dt}(0^+)$, (d) $v(t)$ and $i_R(t)$ for $t\ge0$.''',
+''') + '\n\n' + parts(r'Find $V_0$ and $I_0$.', 'Find the shape and the roots.', r'Find $\dfrac{dv}{dt}(0^+)$.',
+                      r'Find $v(t)$ and $i_R(t)$ for $t\ge0$.'),
     [S(r'**Before (a):** DC, so $L$ is a wire. It shorts $C$ and $R$: they get $0\,\mathrm{V}$, and the whole source current goes down the inductor.',
        r'V_0=v(0^-)=0,\qquad I_0=i_L(0^-)=30\,\mathrm{mA}'),
      S(r'**Shape (b).** $\alpha<\omega_0$: underdamped.',
@@ -317,7 +351,8 @@ Find (a) $V_0$ and $I_0$, (b) the shape and the roots, (c) $\dfrac{dv}{dt}(0^+)$
      S(r'**Review:** note 3, B; note 1, A4 for the DC step.')],
     r'(a) $V_0=0$, $I_0=30\,\mathrm{mA}$ (b) underdamped, $-8000\pm j6000\,\mathrm{rad/s}$ (c) $-150\,000\,\mathrm{V/s}$ (d) $v=-25e^{-8000t}\sin6000t\,\mathrm{V}$, $i_R=-80e^{-8000t}\sin6000t\,\mathrm{mA}$')
 D.Q('★ AP 8.3: branch currents',
-    r'A parallel RLC ($R=5\,\mathrm{k\Omega}$, $L=6.25\,\mathrm{H}$, $C=40\,\mathrm{nF}$) has the natural response $v=-63.33e^{-1000t}+53.33e^{-4000t}\ \mathrm{V}$ (this is AP 8.2, Try it in note 3). Find (a) $i_R(t)$, (b) $i_C(t)$, (c) $i_L(t)$, all pointing down.',
+    parts(r'Find $i_R(t)$.', r'Find $i_C(t)$.', r'Find $i_L(t)$.',
+          lead=r'A parallel RLC ($R=5\,\mathrm{k\Omega}$, $L=6.25\,\mathrm{H}$, $C=40\,\mathrm{nF}$) has the natural response $v=-63.33e^{-1000t}+53.33e^{-4000t}\ \mathrm{V}$ (this is AP 8.2, Try it in note 3). All currents point down.'),
     [S(r'**(a) Ohm\'s law.**', r'i_R=\frac{v}{5000}=-12.67e^{-1000t}+10.67e^{-4000t}\ \mathrm{mA}'),
      S(r'**(b)** $i_C=C\dfrac{dv}{dt}$.', (r'\frac{dv}{dt}=63\,330e^{-1000t}-213\,320e^{-4000t}', r'i_C=2.533e^{-1000t}-8.533e^{-4000t}\ \mathrm{mA}')),
      S(r'**(c) KCL:** $i_L=-i_R-i_C$.', r'i_L=10.13e^{-1000t}-2.133e^{-4000t}\ \mathrm{mA}'),
@@ -336,12 +371,10 @@ C1 4,3 -> 4,0 "$25\,\mathrm{nF}$" i="$i_C$" v="$v$"
 L1 7,3 -> 7,0 "$25\,\mathrm{mH}$" i="$i_L$"
 R1 10,3 -> 10,0 "$500\,\Omega$" i="$i_R$"
 wire 10,0 -> 0,0
-''') + r'''
-
-Find (a) $i_L(0^+)$, (b) $\dfrac{di_L}{dt}(0^+)$, (c) $i_L(t)$, (d) $v(t)$.''',
+''') + '\n\n' + parts(r'Find $i_L(0^+)$.', r'Find $\dfrac{di_L}{dt}(0^+)$.', r'Find $i_L(t)$.', r'Find $v(t)$.'),
     [S(r'**Shape.**', (r'\alpha=\frac{1}{2(500)(25\times10^{-9})}=40\,000,\qquad \omega_0=\frac{1}{\sqrt{(25\times10^{-3})(25\times10^{-9})}}=40\,000', r'\alpha=\omega_0\quad\text{(critically damped)}')),
      S(r'**Start (a, b).**', (r'i_L(0^+)=29\,\mathrm{mA}', r'\frac{di_L}{dt}(0^+)=\frac{V_0}{L}=\frac{50}{0.025}=2000\ \mathrm{A/s}')),
-     S(r'**Constants** (in amps). Final value $I=0.024\,\mathrm{A}$.', (r"D_2^{\prime}=0.029-0.024=0.005\,\mathrm{A}", r"D_1^{\prime}=2000+40\,000(0.005)=2200\ \mathrm{A/s}")),
+     S(r'**Constants** (in amps). Final value $X_f=I=0.024\,\mathrm{A}$.', (r"D_2^{\prime}=0.029-0.024=0.005\,\mathrm{A}", r"D_1^{\prime}=2000+40\,000(0.005)=2200\ \mathrm{A/s}")),
      S(r'**Plug in (c).**', r'i_L=24+2.2\times10^6\,te^{-40\,000t}+5e^{-40\,000t}\ \mathrm{mA}'),
      S(r'**(d)** $v=L\dfrac{di_L}{dt}$ with the product rule.',
        (r'\frac{di_L}{dt}=\left(2200-88\times10^6\,t-200\right)e^{-40\,000t}\ \mathrm{A/s}', r'v=0.025(\dots)=50e^{-40\,000t}-2.2\times10^6\,te^{-40\,000t}\ \mathrm{V}')),

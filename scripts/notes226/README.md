@@ -25,6 +25,7 @@ Write primes as `^{\prime}` (the 226 builder doesn't convert `\prime`).
 | Test 3 - Question 2 | `t3q2.py` | discrete only: conditional PMF (table/experiment), conditional CDF, E[X\|Y=y], E[g(X)\|Y], total expectation (L21-23) |
 | Test 3 - Question 3 | `t3q3.py` | continuous: conditional PDF, conditional CDF + probabilities, E[X\|Y=y], E[g(X)\|Y] (L21-23, T7-8) |
 | Test 3 - Extra (Covariance & Gaussian) | `t3x.py` | covariance, Gaussian pairs: not in the Test 3 announcement, kept for later review |
+| Test 3 - Practice Sets | `t3p.py` | bounds cheat table + Set 1 (8 Qs, night before) and Set 2 (6 Qs, morning of) covering Q1-Q3; solutions in the user's 7-step order |
 
 Layout (2026-11-15): one-line "what it is" + a tip callout with the **formula sheet lines** this question uses and the
 expected chain of parts → Parts → topics, each = 1-3 line rule + one worked example + one Try it → 6 practice

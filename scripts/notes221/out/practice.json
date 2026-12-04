@@ -16,7 +16,7 @@
   },
   {
    "type": "paragraph",
-   "text": "Each answer ends with where to review if you got stuck. The real formula sheet gets posted on OnQ next week; until then use the **Formula summary** at the end of each note.",
+   "text": "Each answer ends with where to review if you got stuck. The exam\\'s **formula sheet** is shown above the questions that use it, so practise with it the way you will on the day.",
    "citations": [],
    "id": "a2692c2f-df7c-52f5-8c4d-e084f76a6e41"
   },
@@ -87,7 +87,7 @@
    "title": "Question 1 · ★ Tutorial 6 Q3 = AP 6.1: inductor, all parts",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "The current in a $50\\,\\mu\\mathrm{H}$ inductor is $i=18te^{-10t}\\ \\mathrm{A}$ for $t\\ge0$ (passive sign convention).\n\n(a) Find $v$ for $t>0$. (b) Find the power at $t=200\\,\\mathrm{ms}$. (c) Is the inductor absorbing or delivering then? (d) Find the stored energy at $200\\,\\mathrm{ms}$. (e) Find the maximum stored energy and when it happens.",
+   "prompt": "The current in a $50\\,\\mu\\mathrm{H}$ inductor is $i=18te^{-10t}\\ \\mathrm{A}$ for $t\\ge0$ (passive sign convention).\n\n**(a)** Find $v$ for $t>0$.\n\n**(b)** Find the power at $t=200\\,\\mathrm{ms}$.\n\n**(c)** Is the inductor absorbing or delivering then?\n\n**(d)** Find the stored energy at $200\\,\\mathrm{ms}$.\n\n**(e)** Find the maximum stored energy and when it happens.",
    "solution": "",
    "steps": [
     {
@@ -115,7 +115,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $0.9e^{-10t}(1-10t)\\,\\mathrm{mV}$ (b) $-59.34\\,\\mu\\mathrm{W}$ (c) delivering (d) $5.93\\,\\mu\\mathrm{J}$ (e) $10.96\\,\\mu\\mathrm{J}$ at $100\\,\\mathrm{ms}$",
+   "answer": "**(a)** $0.9e^{-10t}(1-10t)\\,\\mathrm{mV}$\n\n**(b)** $-59.34\\,\\mu\\mathrm{W}$\n\n**(c)** delivering\n\n**(d)** $5.93\\,\\mu\\mathrm{J}$\n\n**(e)** $10.96\\,\\mu\\mathrm{J}$ at $100\\,\\mathrm{ms}$",
    "citations": [
     {
      "source_id": "32625862-f1b4-49dc-850e-01f5a083deac",
@@ -130,7 +130,7 @@
    "title": "Question 2 · ★ AP 6.5: two capacitors in series",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "A $100\\,\\mu\\mathrm{F}$ capacitor ($v_1(0)=15\\,\\mathrm{V}$) and a $25\\,\\mu\\mathrm{F}$ capacitor ($v_2(0)=-10\\,\\mathrm{V}$) are in series. For $t\\ge0$ the current $i=0.05e^{-200t}\\ \\mathrm{A}$ flows into the $+$ end of $v$.\n\n```schematic\nX1 0,4 -> 0,0 \"rest of circuit\" i=\"$i$\" i_rev\nwire 0,4 -> 3,4\nC1 3,4 -> 3,2 \"$100\\,\\mu\\mathrm{F}$\" v=\"$v_1$\"\nC2 3,2 -> 3,0 \"$25\\,\\mu\\mathrm{F}$\" v=\"$v_2$\"\nwire 3,0 -> 0,0\ngap 5,4 -> 5,0 v=\"$v$\"\nwire 3,4 -> 5,4\nwire 3,0 -> 5,0\n```\n\nFind (a) $C_{eq}$, (b) $v(0)$, (c) $v(t)$, (d) $v_1(t)$ and $v_2(t)$, (e) the energy left in the capacitors as $t\\to\\infty$.",
+   "prompt": "A $100\\,\\mu\\mathrm{F}$ capacitor ($v_1(0)=15\\,\\mathrm{V}$) and a $25\\,\\mu\\mathrm{F}$ capacitor ($v_2(0)=-10\\,\\mathrm{V}$) are in series. For $t\\ge0$ the current $i=0.05e^{-200t}\\ \\mathrm{A}$ flows into the $+$ end of $v$.\n\n```schematic\nX1 0,4 -> 0,0 \"rest of circuit\" i=\"$i$\" i_rev\nwire 0,4 -> 3,4\nC1 3,4 -> 3,2 \"$100\\,\\mu\\mathrm{F}$\" v=\"$v_1$\"\nC2 3,2 -> 3,0 \"$25\\,\\mu\\mathrm{F}$\" v=\"$v_2$\"\nwire 3,0 -> 0,0\ngap 5,4 -> 5,0 v=\"$v$\"\nwire 3,4 -> 5,4\nwire 3,0 -> 5,0\n```\n\n**(a)** Find $C_{eq}$.\n\n**(b)** Find $v(0)$.\n\n**(c)** Find $v(t)$.\n\n**(d)** Find $v_1(t)$ and $v_2(t)$.\n\n**(e)** Find the energy left in the capacitors as $t\\to\\infty$.",
    "solution": "",
    "steps": [
     {
@@ -162,7 +162,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $20\\,\\mu\\mathrm{F}$ (b) $5\\,\\mathrm{V}$ (c) $17.5-12.5e^{-200t}\\,\\mathrm{V}$ (d) $v_1=17.5-2.5e^{-200t}$, $v_2=-10e^{-200t}\\,\\mathrm{V}$ (e) $15.31\\,\\mathrm{mJ}$",
+   "answer": "**(a)** $20\\,\\mu\\mathrm{F}$\n\n**(b)** $5\\,\\mathrm{V}$\n\n**(c)** $17.5-12.5e^{-200t}\\,\\mathrm{V}$\n\n**(d)** $v_1=17.5-2.5e^{-200t}$, $v_2=-10e^{-200t}\\,\\mathrm{V}$\n\n**(e)** $15.31\\,\\mathrm{mJ}$",
    "citations": [
     {
      "source_id": "5821edf5-9d63-4d10-8e39-bd48ceb20a56",
@@ -182,7 +182,7 @@
    "title": "Question 3 · Capacitor charged by a current pulse",
    "difficulty": "introductory",
    "origin": "original",
-   "prompt": "A $0.5\\,\\mu\\mathrm{F}$ capacitor starts uncharged. The current into its $+$ end is $2\\,\\mathrm{mA}$ for $0<t<1\\,\\mathrm{ms}$, then $-1\\,\\mathrm{mA}$ for $1<t<3\\,\\mathrm{ms}$, then $0$. (a) Find $v$ at $1\\,\\mathrm{ms}$ and at $3\\,\\mathrm{ms}$. (b) What is the largest stored energy? (c) When is the capacitor delivering power?",
+   "prompt": "A $0.5\\,\\mu\\mathrm{F}$ capacitor starts uncharged. The current into its $+$ end is $2\\,\\mathrm{mA}$ for $0<t<1\\,\\mathrm{ms}$, then $-1\\,\\mathrm{mA}$ for $1<t<3\\,\\mathrm{ms}$, then $0$.\n\n**(a)** Find $v$ at $1\\,\\mathrm{ms}$ and at $3\\,\\mathrm{ms}$.\n\n**(b)** What is the largest stored energy?\n\n**(c)** When is the capacitor delivering power?",
    "solution": "",
    "steps": [
     {
@@ -206,7 +206,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $4\\,\\mathrm{V}$, $0\\,\\mathrm{V}$ (b) $4\\,\\mu\\mathrm{J}$ (c) for $1<t<3\\,\\mathrm{ms}$",
+   "answer": "**(a)** $4\\,\\mathrm{V}$, $0\\,\\mathrm{V}$\n\n**(b)** $4\\,\\mu\\mathrm{J}$\n\n**(c)** for $1<t<3\\,\\mathrm{ms}$",
    "citations": [],
    "id": "a7790aa2-1b7c-54dd-9b18-ec051c1524a9"
   },
@@ -251,11 +251,18 @@
    "id": "af6ae2d9-6986-5686-aabf-91bbd3df96f0"
   },
   {
+   "type": "callout",
+   "tone": "reminder",
+   "text": "**Formula sheet: RL/RC circuits**\n\n$$\nx(t)=x_f+\\big[x(t_0)-x_f\\big]e^{-(t-t_0)/\\tau}\n$$\n\nRL circuit: $\\tau=L/R$. RC circuit: $\\tau=RC$.",
+   "citations": [],
+   "id": "a3a5ae5c-d345-58a7-86b1-f76938c57390"
+  },
+  {
    "type": "practice_problem",
    "title": "Question 5 · ★ Week 8 Tutorial Q1: start value, choose $L$, energy %",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "The switch has been closed for a long time and opens at $t=0$. After that, $L$ discharges into the $10\\,\\Omega$ alone.\n\n```schematic\nI1 0,0 -> 0,3 \"$30\\,\\mathrm{mA}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$1\\,\\mathrm{k\\Omega}$\"\nS1 3,3 -> 5,3 \"$t=0$\" state=closed action=open\nR2 5,3 -> 8,3 \"$9\\,\\mathrm{k\\Omega}$\"\nR3 8,3 -> 8,0 \"$10\\,\\Omega$\"\nwire 8,3 -> 11,3\nL1 11,3 -> 11,0 \"$L$\" i=\"$i_L$\" v=\"$v_o$\"\nwire 11,0 -> 0,0\nground 0,0\n```\n\n(a) Find $i_L(0^-)$. (b) Find $L$ so that $v_o(1\\,\\mathrm{ms})=0.5\\,v_o(0^+)$. (c) What percentage of the stored energy has gone into the $10\\,\\Omega$ by $t=1\\,\\mathrm{ms}$?",
+   "prompt": "The switch has been closed for a long time and opens at $t=0$. After that, $L$ discharges into the $10\\,\\Omega$ alone.\n\n```schematic\nI1 0,0 -> 0,3 \"$30\\,\\mathrm{mA}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$1\\,\\mathrm{k\\Omega}$\"\nS1 3,3 -> 5,3 \"$t=0$\" state=closed action=open\nR2 5,3 -> 8,3 \"$9\\,\\mathrm{k\\Omega}$\"\nR3 8,3 -> 8,0 \"$10\\,\\Omega$\"\nwire 8,3 -> 11,3\nL1 11,3 -> 11,0 \"$L$\" i=\"$i_L$\" v=\"$v_o$\"\nwire 11,0 -> 0,0\nground 0,0\n```\n\n**(a)** Find $i_L(0^-)$.\n\n**(b)** Find $L$ so that $v_o(1\\,\\mathrm{ms})=0.5\\,v_o(0^+)$.\n\n**(c)** What percentage of the stored energy has gone into the $10\\,\\Omega$ by $t=1\\,\\mathrm{ms}$?",
    "solution": "",
    "steps": [
     {
@@ -275,7 +282,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $3\\,\\mathrm{mA}$ (b) $L=14.43\\,\\mathrm{mH}$ (c) $75\\%$",
+   "answer": "**(a)** $3\\,\\mathrm{mA}$\n\n**(b)** $L=14.43\\,\\mathrm{mH}$\n\n**(c)** $75\\%$",
    "citations": [
     {
      "source_id": "785da18b-a0b0-493b-9059-06e4e956871e",
@@ -293,14 +300,14 @@
      "chunk_id": "f2914016-eee5-4187-b041-bc9daa5b3ffe"
     }
    ],
-   "id": "cda9ab27-7daa-5b42-8cef-7138addfcc60"
+   "id": "f7754ccf-917f-5de2-8ed3-135b3acd5e0f"
   },
   {
    "type": "practice_problem",
    "title": "Question 6 · ★ AP 7.5: RL step",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "The circuits below are already simplified (source transformations done). Before $t=0$:\n\n```schematic\nV1 0,3 -> 0,0 \"$250\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$25\\,\\mathrm{k\\Omega}$\"\nL1 6,3 -> 3,3 \"$200\\,\\mathrm{mH}$\" i=\"$i$\"\nR2 9,3 -> 6,3 \"$30\\,\\mathrm{k\\Omega}$\"\nV2 9,3 -> 9,0 \"$30\\,\\mathrm{V}$\"\nwire 9,0 -> 0,0\n```\n\nAfter $t=0$ the left part is replaced by a wire:\n\n```schematic\nwire 3,3 -> 3,0\nL1 6,3 -> 3,3 \"$200\\,\\mathrm{mH}$\" i=\"$i$\"\nR2 9,3 -> 6,3 \"$30\\,\\mathrm{k\\Omega}$\"\nV2 9,3 -> 9,0 \"$30\\,\\mathrm{V}$\"\nwire 9,0 -> 3,0\n```\n\nFind (a) $i(0^+)$, (b) $i(\\infty)$, (c) $\\tau$, (d) $i(t)$.",
+   "prompt": "The circuits below are already simplified (source transformations done). Before $t=0$:\n\n```schematic\nV1 0,3 -> 0,0 \"$250\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$25\\,\\mathrm{k\\Omega}$\"\nL1 6,3 -> 3,3 \"$200\\,\\mathrm{mH}$\" i=\"$i$\"\nR2 9,3 -> 6,3 \"$30\\,\\mathrm{k\\Omega}$\"\nV2 9,3 -> 9,0 \"$30\\,\\mathrm{V}$\"\nwire 9,0 -> 0,0\n```\n\nAfter $t=0$ the left part is replaced by a wire:\n\n```schematic\nwire 3,3 -> 3,0\nL1 6,3 -> 3,3 \"$200\\,\\mathrm{mH}$\" i=\"$i$\"\nR2 9,3 -> 6,3 \"$30\\,\\mathrm{k\\Omega}$\"\nV2 9,3 -> 9,0 \"$30\\,\\mathrm{V}$\"\nwire 9,0 -> 3,0\n```\n\n**(a)** Find $i(0^+)$.\n\n**(b)** Find $i(\\infty)$.\n\n**(c)** Find $\\tau$.\n\n**(d)** Find $i(t)$.",
    "solution": "",
    "steps": [
     {
@@ -328,7 +335,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $-4\\,\\mathrm{mA}$ (b) $1\\,\\mathrm{mA}$ (c) $6.67\\,\\mu\\mathrm{s}$ (d) $1-5e^{-150\\,000t}\\,\\mathrm{mA}$",
+   "answer": "**(a)** $-4\\,\\mathrm{mA}$\n\n**(b)** $1\\,\\mathrm{mA}$\n\n**(c)** $6.67\\,\\mu\\mathrm{s}$\n\n**(d)** $1-5e^{-150\\,000t}\\,\\mathrm{mA}$",
    "citations": [
     {
      "source_id": "e96cd60a-ed25-4db9-83f9-f146af22f07b",
@@ -336,14 +343,14 @@
      "chunk_id": "62b386b6-b133-4ed5-9273-13f3bb0fc85e"
     }
    ],
-   "id": "6ec4d653-7252-5be6-b5ff-d8ad637c829f"
+   "id": "a040d3c6-7981-554c-823b-b7be00413dea"
   },
   {
    "type": "practice_problem",
    "title": "Question 7 · ★ Week 8 Tutorial Q3: two switches, three inductors",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "Both switches have been in place for a long time and move together at $t=0$: the top switch moves from $a$ to $b$, and the bottom one closes.\n\n```schematic\nR1 0,4 -> 0,0 \"$10\\,\\Omega$\"\nwire 0,4 -> 2,4\nI1 2,4 -> 2,0 \"$2\\,\\mathrm{A}$\"\nwire 2,4 -> 4,4\nS1 4,4 -> 6,4 \"$a$\" state=closed action=open\nS2 8,4 -> 6,4 \"$b$\" action=close\nR2 8,4 -> 8,0 \"$7.5\\,\\mathrm{k\\Omega}$\"\nL1 6,4 -> 6,2 \"$1.25\\,\\mathrm{H}$\"\nL2 6,2 -> 6,0 \"$10\\,\\mathrm{H}$\" v=\"$v_o$\"\nS3 6,2 -> 4,2 \"$t=0$\" action=close\nL3 4,0 -> 4,2 \"$6\\,\\mathrm{H}$\" i=\"$i_o$\"\nwire 8,0 -> 0,0\nground 0,0\n```\n\nFind (a) $v_o(t)$ and (b) $i_o(t)$ for $t\\ge0$.",
+   "prompt": "Both switches have been in place for a long time and move together at $t=0$: the top switch moves from $a$ to $b$, and the bottom one closes.\n\n```schematic\nR1 0,4 -> 0,0 \"$10\\,\\Omega$\"\nwire 0,4 -> 2,4\nI1 2,4 -> 2,0 \"$2\\,\\mathrm{A}$\"\nwire 2,4 -> 4,4\nS1 4,4 -> 6,4 \"$a$\" state=closed action=open\nS2 8,4 -> 6,4 \"$b$\" action=close\nR2 8,4 -> 8,0 \"$7.5\\,\\mathrm{k\\Omega}$\"\nL1 6,4 -> 6,2 \"$1.25\\,\\mathrm{H}$\"\nL2 6,2 -> 6,0 \"$10\\,\\mathrm{H}$\" v=\"$v_o$\"\nS3 6,2 -> 4,2 \"$t=0$\" action=close\nL3 4,0 -> 4,2 \"$6\\,\\mathrm{H}$\" i=\"$i_o$\"\nwire 8,0 -> 0,0\nground 0,0\n```\n\n**(a)** Find $v_o(t)$ for $t\\ge0$.\n\n**(b)** Find $i_o(t)$ for $t\\ge0$.",
    "solution": "",
    "steps": [
     {
@@ -371,7 +378,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $v_o=11250e^{-1500t}\\,\\mathrm{V}$ (b) $i_o=1.25e^{-1500t}-1.25\\,\\mathrm{A}$",
+   "answer": "**(a)** $v_o=11250e^{-1500t}\\,\\mathrm{V}$\n\n**(b)** $i_o=1.25e^{-1500t}-1.25\\,\\mathrm{A}$",
    "citations": [
     {
      "source_id": "785da18b-a0b0-493b-9059-06e4e956871e",
@@ -389,14 +396,14 @@
      "chunk_id": "2e890683-493c-4ed8-9a7b-85179cc23f04"
     }
    ],
-   "id": "01fb5599-04cf-5625-97c1-1fdf2261f586"
+   "id": "f890d2b3-84b9-5dfd-9311-d0d480bb7289"
   },
   {
    "type": "practice_problem",
    "title": "Question 8 · ★ AP 7.9: sequential RC with energy",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "Before $t=0$ (long time) the $0.5\\,\\mu\\mathrm{F}$ capacitor is across $20\\,\\mathrm{k}\\parallel60\\,\\mathrm{k}$, fed from $80\\,\\mathrm{V}$ through $15\\,\\mathrm{k}$:\n\n```schematic\nV1 0,3 -> 0,0 \"$80\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$15\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$60\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$0.5\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$20\\,\\mathrm{k\\Omega}$\"\nwire 9,0 -> 0,0\n```\n\nFor $0\\le t\\le20\\,\\mathrm{ms}$ the capacitor is connected only to the $20\\,\\mathrm{k\\Omega}$. For $t\\ge20\\,\\mathrm{ms}$ an $80\\,\\mathrm{k\\Omega}$ resistor is added in parallel. Find (a) $v_C$ in the first window, (b) $v_C$ for $t\\ge20\\,\\mathrm{ms}$, (c) the energy dissipated in the $20\\,\\mathrm{k}$ and (d) in the $80\\,\\mathrm{k}$.",
+   "prompt": "Before $t=0$ (long time) the $0.5\\,\\mu\\mathrm{F}$ capacitor is across $20\\,\\mathrm{k}\\parallel60\\,\\mathrm{k}$, fed from $80\\,\\mathrm{V}$ through $15\\,\\mathrm{k}$:\n\n```schematic\nV1 0,3 -> 0,0 \"$80\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$15\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$60\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$0.5\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$20\\,\\mathrm{k\\Omega}$\"\nwire 9,0 -> 0,0\n```\n\nFor $0\\le t\\le20\\,\\mathrm{ms}$ the capacitor is connected only to the $20\\,\\mathrm{k\\Omega}$. For $t\\ge20\\,\\mathrm{ms}$ an $80\\,\\mathrm{k\\Omega}$ resistor is added in parallel.\n\n**(a)** Find $v_C$ in the first window.\n\n**(b)** Find $v_C$ for $t\\ge20\\,\\mathrm{ms}$.\n\n**(c)** Find the energy dissipated in the $20\\,\\mathrm{k}$.\n\n**(d)** Find the energy dissipated in the $80\\,\\mathrm{k}$.",
    "solution": "",
    "steps": [
     {
@@ -432,7 +439,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $40e^{-100t}\\,\\mathrm{V}$ (b) $5.413\\,e^{-125(t-0.02)}\\,\\mathrm{V}$ (c) $398.5\\,\\mu\\mathrm{J}$ (d) $1.5\\,\\mu\\mathrm{J}$",
+   "answer": "**(a)** $40e^{-100t}\\,\\mathrm{V}$\n\n**(b)** $5.413\\,e^{-125(t-0.02)}\\,\\mathrm{V}$\n\n**(c)** $398.5\\,\\mu\\mathrm{J}$\n\n**(d)** $1.5\\,\\mu\\mathrm{J}$",
    "citations": [
     {
      "source_id": "e96cd60a-ed25-4db9-83f9-f146af22f07b",
@@ -445,21 +452,28 @@
      "chunk_id": "88787e92-da59-427c-a654-fc48aeb05e74"
     }
    ],
-   "id": "36befa26-409c-5507-8f26-3ad8efa1aacf"
+   "id": "f692bfb3-0829-5d27-b9a1-3d53923f2289"
   },
   {
    "type": "heading",
    "level": 1,
    "text": "Parallel RLC circuits (note 3)",
    "citations": [],
-   "id": "85fb6a2e-2cbd-5ec4-8fdb-860e5463a647"
+   "id": "19e2efa9-d45a-5c0f-8a94-797d3813a68a"
+  },
+  {
+   "type": "callout",
+   "tone": "reminder",
+   "text": "**Formula sheet: parallel RLC circuits**\n\n$$\n\\begin{aligned}x(t)&=X_f+A_1^{\\prime}e^{s_1t}+A_2^{\\prime}e^{s_2t}&&\\text{(overdamped)}\\\\x(t)&=X_f+B_1^{\\prime}e^{-\\alpha t}\\cos\\omega_dt+B_2^{\\prime}e^{-\\alpha t}\\sin\\omega_dt&&\\text{(underdamped)}\\\\x(t)&=X_f+D_1^{\\prime}te^{-\\alpha t}+D_2^{\\prime}e^{-\\alpha t}&&\\text{(critically damped)}\\end{aligned}\n$$\n\n$$\ns_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}\\qquad\\omega_d=\\sqrt{\\omega_0^2-\\alpha^2}\\qquad\\alpha=\\frac{1}{2RC},\\ \\ \\omega_0=\\frac{1}{\\sqrt{LC}}\n$$",
+   "citations": [],
+   "id": "7ff7a6cd-3e82-5f0b-8c2b-3d81828c82fd"
   },
   {
    "type": "practice_problem",
    "title": "Question 9 · ★ AP 8.4: work backwards from $v(t)$",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "The natural response of a parallel RLC with $C=250\\,\\mu\\mathrm{F}$ is $v(t)=e^{-400t}\\left(120\\cos300t+80\\sin300t\\right)\\ \\mathrm{V}$. Find (a) $L$, (b) $R$, (c) $V_0$, (d) $I_0$ (inductor current, down).",
+   "prompt": "The natural response of a parallel RLC with $C=250\\,\\mu\\mathrm{F}$ is $v(t)=e^{-400t}\\left(120\\cos300t+80\\sin300t\\right)\\ \\mathrm{V}$.\n\n**(a)** Find $L$.\n\n**(b)** Find $R$.\n\n**(c)** Find $V_0$.\n\n**(d)** Find $I_0$ (inductor current, down).",
    "solution": "",
    "steps": [
     {
@@ -487,7 +501,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $16\\,\\mathrm{mH}$ (b) $5\\,\\Omega$ (c) $120\\,\\mathrm{V}$ (d) $-18\\,\\mathrm{A}$",
+   "answer": "**(a)** $16\\,\\mathrm{mH}$\n\n**(b)** $5\\,\\Omega$\n\n**(c)** $120\\,\\mathrm{V}$\n\n**(d)** $-18\\,\\mathrm{A}$",
    "citations": [
     {
      "source_id": "fac249fc-9f9d-4aef-9d15-3a9cdec0cb3c",
@@ -495,14 +509,14 @@
      "chunk_id": "52baf06f-2c0f-4ace-b7dd-0d03feb9fe33"
     }
    ],
-   "id": "ec6c198a-9c78-5112-898d-4d7dd7d38a0e"
+   "id": "7be8b156-5796-5afc-902d-1d036d33fbe7"
   },
   {
    "type": "practice_problem",
    "title": "Question 10 · Starting values from the circuit before the switch",
    "difficulty": "intermediate",
    "origin": "original",
-   "prompt": "The switch has been closed for a long time. At $t=0$ it opens and disconnects the source.\n\n```schematic\nI1 0,0 -> 0,3 \"$30\\,\\mathrm{mA}$\"\nS1 0,3 -> 3,3 \"$t=0$\" state=closed action=open\nwire 3,3 -> 6,3 -> 9,3\nC1 3,3 -> 3,0 \"$0.2\\,\\mu\\mathrm{F}$\" v=\"$v$\"\nL1 6,3 -> 6,0 \"$50\\,\\mathrm{mH}$\" i=\"$i_L$\"\nR1 9,3 -> 9,0 \"$312.5\\,\\Omega$\" i=\"$i_R$\"\nwire 9,0 -> 0,0\n```\n\nFind (a) $V_0$ and $I_0$, (b) the shape and the roots, (c) $\\dfrac{dv}{dt}(0^+)$, (d) $v(t)$ and $i_R(t)$ for $t\\ge0$.",
+   "prompt": "The switch has been closed for a long time. At $t=0$ it opens and disconnects the source.\n\n```schematic\nI1 0,0 -> 0,3 \"$30\\,\\mathrm{mA}$\"\nS1 0,3 -> 3,3 \"$t=0$\" state=closed action=open\nwire 3,3 -> 6,3 -> 9,3\nC1 3,3 -> 3,0 \"$0.2\\,\\mu\\mathrm{F}$\" v=\"$v$\"\nL1 6,3 -> 6,0 \"$50\\,\\mathrm{mH}$\" i=\"$i_L$\"\nR1 9,3 -> 9,0 \"$312.5\\,\\Omega$\" i=\"$i_R$\"\nwire 9,0 -> 0,0\n```\n\n**(a)** Find $V_0$ and $I_0$.\n\n**(b)** Find the shape and the roots.\n\n**(c)** Find $\\dfrac{dv}{dt}(0^+)$.\n\n**(d)** Find $v(t)$ and $i_R(t)$ for $t\\ge0$.",
    "solution": "",
    "steps": [
     {
@@ -530,16 +544,16 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $V_0=0$, $I_0=30\\,\\mathrm{mA}$ (b) underdamped, $-8000\\pm j6000\\,\\mathrm{rad/s}$ (c) $-150\\,000\\,\\mathrm{V/s}$ (d) $v=-25e^{-8000t}\\sin6000t\\,\\mathrm{V}$, $i_R=-80e^{-8000t}\\sin6000t\\,\\mathrm{mA}$",
+   "answer": "**(a)** $V_0=0$, $I_0=30\\,\\mathrm{mA}$\n\n**(b)** underdamped, $-8000\\pm j6000\\,\\mathrm{rad/s}$\n\n**(c)** $-150\\,000\\,\\mathrm{V/s}$\n\n**(d)** $v=-25e^{-8000t}\\sin6000t\\,\\mathrm{V}$, $i_R=-80e^{-8000t}\\sin6000t\\,\\mathrm{mA}$",
    "citations": [],
-   "id": "f3756805-dcde-5cd8-be57-1016cf23e24a"
+   "id": "8a333b7c-14a1-5782-8574-77ac81b1d227"
   },
   {
    "type": "practice_problem",
    "title": "Question 11 · ★ AP 8.3: branch currents",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "A parallel RLC ($R=5\\,\\mathrm{k\\Omega}$, $L=6.25\\,\\mathrm{H}$, $C=40\\,\\mathrm{nF}$) has the natural response $v=-63.33e^{-1000t}+53.33e^{-4000t}\\ \\mathrm{V}$ (this is AP 8.2, Try it in note 3). Find (a) $i_R(t)$, (b) $i_C(t)$, (c) $i_L(t)$, all pointing down.",
+   "prompt": "A parallel RLC ($R=5\\,\\mathrm{k\\Omega}$, $L=6.25\\,\\mathrm{H}$, $C=40\\,\\mathrm{nF}$) has the natural response $v=-63.33e^{-1000t}+53.33e^{-4000t}\\ \\mathrm{V}$ (this is AP 8.2, Try it in note 3). All currents point down.\n\n**(a)** Find $i_R(t)$.\n\n**(b)** Find $i_C(t)$.\n\n**(c)** Find $i_L(t)$.",
    "solution": "",
    "steps": [
     {
@@ -563,7 +577,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $-12.67e^{-1000t}+10.67e^{-4000t}$ (b) $2.533e^{-1000t}-8.533e^{-4000t}$ (c) $10.13e^{-1000t}-2.133e^{-4000t}$, all in mA",
+   "answer": "**(a)** $-12.67e^{-1000t}+10.67e^{-4000t}$\n\n**(b)** $2.533e^{-1000t}-8.533e^{-4000t}$\n\n**(c)** $10.13e^{-1000t}-2.133e^{-4000t}$, all in mA",
    "citations": [
     {
      "source_id": "fac249fc-9f9d-4aef-9d15-3a9cdec0cb3c",
@@ -571,14 +585,14 @@
      "chunk_id": "52baf06f-2c0f-4ace-b7dd-0d03feb9fe33"
     }
    ],
-   "id": "9520244b-b1bf-5c94-adb9-02f1613efdf1"
+   "id": "ec5a2cf4-375c-5f9e-8da2-b28aeadd3db3"
   },
   {
    "type": "practice_problem",
    "title": "Question 12 · ★ Lecture example: step response with stored energy",
    "difficulty": "intermediate",
    "origin": "source",
-   "prompt": "A $24\\,\\mathrm{mA}$ DC source is switched in at $t=0$ (the switch across it opens). At that instant the inductor carries $I_0=29\\,\\mathrm{mA}$ (down) and the capacitor has $V_0=50\\,\\mathrm{V}$.\n\n```schematic\nI1 0,0 -> 0,3 \"$24\\,\\mathrm{mA}$\"\nS1 2,3 -> 2,0 \"$t=0$\" state=closed action=open\nwire 0,3 -> 2,3 -> 4,3 -> 7,3 -> 10,3\nC1 4,3 -> 4,0 \"$25\\,\\mathrm{nF}$\" i=\"$i_C$\" v=\"$v$\"\nL1 7,3 -> 7,0 \"$25\\,\\mathrm{mH}$\" i=\"$i_L$\"\nR1 10,3 -> 10,0 \"$500\\,\\Omega$\" i=\"$i_R$\"\nwire 10,0 -> 0,0\n```\n\nFind (a) $i_L(0^+)$, (b) $\\dfrac{di_L}{dt}(0^+)$, (c) $i_L(t)$, (d) $v(t)$.",
+   "prompt": "A $24\\,\\mathrm{mA}$ DC source is switched in at $t=0$ (the switch across it opens). At that instant the inductor carries $I_0=29\\,\\mathrm{mA}$ (down) and the capacitor has $V_0=50\\,\\mathrm{V}$.\n\n```schematic\nI1 0,0 -> 0,3 \"$24\\,\\mathrm{mA}$\"\nS1 2,3 -> 2,0 \"$t=0$\" state=closed action=open\nwire 0,3 -> 2,3 -> 4,3 -> 7,3 -> 10,3\nC1 4,3 -> 4,0 \"$25\\,\\mathrm{nF}$\" i=\"$i_C$\" v=\"$v$\"\nL1 7,3 -> 7,0 \"$25\\,\\mathrm{mH}$\" i=\"$i_L$\"\nR1 10,3 -> 10,0 \"$500\\,\\Omega$\" i=\"$i_R$\"\nwire 10,0 -> 0,0\n```\n\n**(a)** Find $i_L(0^+)$.\n\n**(b)** Find $\\dfrac{di_L}{dt}(0^+)$.\n\n**(c)** Find $i_L(t)$.\n\n**(d)** Find $v(t)$.",
    "solution": "",
    "steps": [
     {
@@ -590,7 +604,7 @@
      "latex": "\\begin{gathered}i_L(0^+)=29\\,\\mathrm{mA} \\\\ \\frac{di_L}{dt}(0^+)=\\frac{V_0}{L}=\\frac{50}{0.025}=2000\\ \\mathrm{A/s}\\end{gathered}"
     },
     {
-     "explanation": "**Constants** (in amps). Final value $I=0.024\\,\\mathrm{A}$.",
+     "explanation": "**Constants** (in amps). Final value $X_f=I=0.024\\,\\mathrm{A}$.",
      "latex": "\\begin{gathered}D_2^{\\prime}=0.029-0.024=0.005\\,\\mathrm{A} \\\\ D_1^{\\prime}=2000+40\\,000(0.005)=2200\\ \\mathrm{A/s}\\end{gathered}"
     },
     {
@@ -606,7 +620,7 @@
      "latex": ""
     }
    ],
-   "answer": "(a) $29\\,\\mathrm{mA}$ (b) $2000\\,\\mathrm{A/s}$ (c) $i_L=24+2.2\\times10^6te^{-40000t}+5e^{-40000t}\\,\\mathrm{mA}$ (d) $v=50e^{-40000t}-2.2\\times10^6te^{-40000t}\\,\\mathrm{V}$",
+   "answer": "**(a)** $29\\,\\mathrm{mA}$\n\n**(b)** $2000\\,\\mathrm{A/s}$\n\n**(c)** $i_L=24+2.2\\times10^6te^{-40000t}+5e^{-40000t}\\,\\mathrm{mA}$\n\n**(d)** $v=50e^{-40000t}-2.2\\times10^6te^{-40000t}\\,\\mathrm{V}$",
    "citations": [
     {
      "source_id": "d28cd690-29f8-4513-9501-34d2958f3a98",
@@ -614,7 +628,7 @@
      "chunk_id": "2f32c6a1-cb7c-4f4b-bf29-6d6d0bb218a7"
     }
    ],
-   "id": "f98273cc-0067-5df0-aecf-f873e249a483"
+   "id": "556f2fbe-057c-5aab-ac7d-fc680bb53291"
   }
  ]
 }

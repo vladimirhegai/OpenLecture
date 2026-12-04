@@ -1,0 +1,3855 @@
+{
+ "title": "Laplace Transforms: Learn It in One Day",
+ "week": "laplace",
+ "topic_keys": [
+  "laplace_transform",
+  "laplace_ivp",
+  "convolution"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Start here",
+   "citations": [],
+   "id": "5d7fc76f-0286-5999-aa44-1f2e2eb0181d"
+  },
+  {
+   "type": "paragraph",
+   "text": "Laplace is a **translator**. It turns a calculus problem into an algebra problem. You solve the algebra, then translate back.",
+   "citations": [],
+   "id": "8057bf9d-aa90-5ada-92aa-0773f11fd0dc"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 1 · The whole idea in three lines",
+   "prompt": "Solve $y^\\prime+2y=0$ with $y(0)=3$.",
+   "steps": [
+    {
+     "explanation": "**Translate.** $y$ becomes $Y$, and $y^\\prime$ becomes $sY-3$. The $3$ is the starting value.",
+     "latex": "sY-3+2Y=0"
+    },
+    {
+     "explanation": "**Solve the algebra.** No calculus, just move terms.",
+     "latex": "Y=\\frac{3}{s+2}"
+    },
+    {
+     "explanation": "**Translate back.** The table (Part A) says $\\frac{1}{s+2}$ comes from $e^{-2t}$.",
+     "latex": "y=3e^{-2t}"
+    }
+   ],
+   "answer": "$\\displaystyle y=3e^{-2t}$",
+   "citations": [],
+   "id": "4497112f-eb08-5b05-ab71-2f79eed4ed36"
+  },
+  {
+   "type": "paragraph",
+   "text": "Every Laplace ODE question works like this. The note teaches the three skills it needs: the **table** (translating), **partial fractions** (getting $Y$ into table shapes), and **switches** (steps and kicks).",
+   "citations": [],
+   "id": "ec9d0014-79b9-5581-aa8c-f39e01a5de28"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Understand, memorize, drill, or skip",
+   "citations": [],
+   "id": "3bf2fd81-c5bf-5eb9-97f9-8c82b656c593"
+  },
+  {
+   "type": "paragraph",
+   "text": "You do not need to understand everything. Here is what each piece needs from you.",
+   "citations": [],
+   "id": "facc8361-6cf7-5ca6-9e5c-9b0d90b1336b"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Kind",
+    "What",
+    "How to study it"
+   ],
+   "rows": [
+    [
+     "**Understand**",
+     "The big idea above. A step $u(t-a)$ is a switch. $e^{-as}$ means \"starts $a$ seconds late\". $\\delta$ is a kick.",
+     "Read once, follow the examples"
+    ],
+    [
+     "**Memorize**",
+     "The table (Part A) and the rules (Parts B, D, E, H). The final is closed book.",
+     "Write them on blank paper from memory until perfect"
+    ],
+    [
+     "**Drill**",
+     "Partial fractions, completing the square, writing inputs with steps, the 5-step ODE recipe.",
+     "Do the Try-its until you stop peeking"
+    ],
+    [
+     "**Skip**",
+     "Deriving pairs from the integral, the inverse integral, time scaling, proofs, the polar $2\\lvert K\\rvert$ method.",
+     "Never needed to solve a question"
+    ]
+   ],
+   "citations": [],
+   "id": "4b7b1a0c-1bd4-56a4-9309-62de197b0c29"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Plan for today",
+   "citations": [],
+   "id": "6d21fa1f-810f-5c5d-9dac-ff2627ea0a3b"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Part",
+    "You learn",
+    "Kind",
+    "Time"
+   ],
+   "rows": [
+    [
+     "[A](#a)",
+     "The table",
+     "Memorize",
+     "40 min"
+    ],
+    [
+     "[B](#b)",
+     "Multiply by $e^{-at}$ = shift $s$",
+     "Memorize + drill",
+     "25 min"
+    ],
+    [
+     "[C](#c)",
+     "Partial fractions",
+     "Drill",
+     "50 min"
+    ],
+    [
+     "[D](#d)",
+     "Solve an ODE (main exam question)",
+     "Drill",
+     "60 min"
+    ],
+    [
+     "[E](#e)",
+     "Steps and delays",
+     "Understand + drill",
+     "45 min"
+    ],
+    [
+     "[F](#f)",
+     "Impulses",
+     "Understand",
+     "15 min"
+    ],
+    [
+     "[G](#g)",
+     "ODEs with switches and kicks",
+     "Drill",
+     "45 min"
+    ],
+    [
+     "[H](#h)",
+     "Four more rules + a circuit",
+     "Memorize",
+     "30 min"
+    ],
+    [
+     "[I](#i)",
+     "Convolution",
+     "Understand + drill",
+     "45 min"
+    ],
+    [
+     "[J](#j)",
+     "Final run (exam conditions)",
+     "Practice",
+     "60 min"
+    ]
+   ],
+   "citations": [],
+   "id": "f8ddbd07-f82c-582b-9a6c-f9783259887d"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "text": "**★ = your prof’s own problem** (lecture example or pre-tutorial). He reuses these. Do every ★ one. Practice-sheet problems are labelled \"W8 Practice 3\" and so on.",
+   "citations": [],
+   "id": "e4acb9c6-269f-5371-9bcf-774bfcf9ebdb"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "A · The table",
+   "citations": [],
+   "id": "b301df64-1d0c-50f9-999e-d34310e4c62f"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Memorize** · 40 min. The final is closed book, so this table has to live in your head.",
+   "citations": [],
+   "id": "84790822-3072-541f-b095-c176f2635dfb"
+  },
+  {
+   "type": "paragraph",
+   "text": "Read it left to right to **transform** (time → $s$). Read it right to left to **invert** ($s$ → time).",
+   "citations": [],
+   "id": "7a10018a-fa2d-5eda-80a8-6651bc7687aa"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Time $f(t)$",
+    "Laplace $F(s)$"
+   ],
+   "rows": [
+    [
+     "$1$ (or $u(t)$)",
+     "$\\dfrac1s$"
+    ],
+    [
+     "$t$",
+     "$\\dfrac1{s^2}$"
+    ],
+    [
+     "$t^n$",
+     "$\\dfrac{n!}{s^{n+1}}$"
+    ],
+    [
+     "$e^{-at}$",
+     "$\\dfrac1{s+a}$"
+    ],
+    [
+     "$\\cos\\omega t$",
+     "$\\dfrac{s}{s^2+\\omega^2}$"
+    ],
+    [
+     "$\\sin\\omega t$",
+     "$\\dfrac{\\omega}{s^2+\\omega^2}$"
+    ],
+    [
+     "$\\cosh\\beta t$",
+     "$\\dfrac{s}{s^2-\\beta^2}$"
+    ],
+    [
+     "$\\sinh\\beta t$",
+     "$\\dfrac{\\beta}{s^2-\\beta^2}$"
+    ],
+    [
+     "$\\delta(t)$",
+     "$1$"
+    ]
+   ],
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "94966e04-b342-4bc8-92ef-ccd43178db30"
+    }
+   ],
+   "id": "88181efb-c165-5c9a-9dd8-bc1fbb16119a"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Memory hooks:**",
+   "citations": [],
+   "id": "6a164ca6-52ea-5728-a350-6dac74affe92"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**cos** has $s$ on top. **sin** has the number $\\omega$ on top.",
+    "**cosh, sinh** are cos, sin with a **minus** in the bottom.",
+    "**Exponentials flip the sign:** $e^{-2t}\\to\\frac1{s+2}$ and $e^{3t}\\to\\frac1{s-3}$.",
+    "**Powers of $t$:** $n!$ on top, one extra power of $s$ below. $t^2\\to\\frac{2}{s^3}$, $t^3\\to\\frac{6}{s^4}$."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "d9a03157-6924-54ab-90c0-36bffdf51577"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Linearity:** numbers come along, and sums split into pieces.",
+   "citations": [],
+   "id": "6f792ce0-3bd4-5bc6-803c-05c8c45ccd0e"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{3f+5g\\}=3F(s)+5G(s)",
+   "display": true,
+   "citations": [],
+   "id": "d464cfd9-4558-5e12-abae-9a7332d7161d"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 2 · Transform a sum, piece by piece",
+   "prompt": "Find $\\mathcal L\\{5-3e^{2t}+4\\sin3t\\}$.",
+   "steps": [
+    {
+     "explanation": "**Split** into pieces and keep each number.",
+     "latex": "5\\,\\mathcal L\\{1\\}-3\\,\\mathcal L\\{e^{2t}\\}+4\\,\\mathcal L\\{\\sin3t\\}"
+    },
+    {
+     "explanation": "**Use the table** on each piece. Here $e^{2t}$ means $a=-2$, and $\\omega=3$.",
+     "latex": "\\frac5s-\\frac{3}{s-2}+4\\cdot\\frac{3}{s^2+9}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac5s-\\frac{3}{s-2}+\\frac{12}{s^2+9}$",
+   "citations": [],
+   "id": "d1ecfdd9-1db0-5c9c-89f1-8ffa186dbeff"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "A · Going backward: fix the number on top",
+   "citations": [],
+   "id": "37564e83-1a0f-5dbc-89ff-fda0d91761c5"
+  },
+  {
+   "type": "paragraph",
+   "text": "To invert, make each piece look **exactly** like a table row. Usually only the number on top is off. Multiply and divide to fix it.",
+   "citations": [],
+   "id": "1f97c449-6983-5e6a-9812-77371addfb7c"
+  },
+  {
+   "type": "equation",
+   "latex": "\\frac{6}{s^2+9}=2\\cdot\\frac{3}{s^2+9}\\ \\to\\ 2\\sin3t",
+   "display": true,
+   "citations": [],
+   "id": "91368ebc-1d3d-5818-a8e4-1e97d3e37245"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 3 · Invert piece by piece",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac4{s^3}+\\dfrac6{s^2+9}-\\dfrac{2s}{s^2+9}+\\dfrac5{s+1}\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "$\\frac4{s^3}$: the table has $\\frac{2}{s^3}\\to t^2$, and $4$ is twice $2$.",
+     "latex": "\\frac4{s^3}=2\\cdot\\frac2{s^3}\\to2t^2"
+    },
+    {
+     "explanation": "$\\frac6{s^2+9}$: $\\omega=3$, and sin needs a $3$ on top.",
+     "latex": "2\\cdot\\frac3{s^2+9}\\to2\\sin3t"
+    },
+    {
+     "explanation": "$\\frac{-2s}{s^2+9}$: an $s$ on top means cos.",
+     "latex": "-2\\cdot\\frac{s}{s^2+9}\\to-2\\cos3t"
+    },
+    {
+     "explanation": "$\\frac5{s+1}$: this is $e^{-t}$.",
+     "latex": "5\\cdot\\frac1{s+1}\\to5e^{-t}"
+    }
+   ],
+   "answer": "$\\displaystyle 2t^2+2\\sin3t-2\\cos3t+5e^{-t}$",
+   "citations": [],
+   "id": "692a5418-0a58-5e62-9fe2-cd394f693383"
+  },
+  {
+   "type": "callout",
+   "tone": "warning",
+   "text": "**Split a mixed top first.** $\\dfrac{3s+8}{s^2+4}=3\\cdot\\dfrac{s}{s^2+4}+4\\cdot\\dfrac{2}{s^2+4}$. The $s$ part is cos, the number part is sin.",
+   "citations": [],
+   "id": "1971bc82-fa9a-5384-9c94-26c86726d592"
+  },
+  {
+   "type": "solution",
+   "title": "Where does the table come from? (optional)",
+   "text": "Every row comes from one integral, $F(s)=\\int_0^\\infty f(t)e^{-st}\\,dt$. For $f=1$ it gives $\\int_0^\\infty e^{-st}\\,dt=\\frac1s$. You never do these integrals on the exam: use the table.",
+   "collapsed": true,
+   "id": "b49df661-f380-5b0f-962c-d95fda3b2ba4",
+   "citations": []
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "A · Practice",
+   "citations": [],
+   "id": "53614311-4d2b-5be1-a123-f601a94e50e2"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 1 · Transform $3t^2-4\\cos5t$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{3t^2-4\\cos5t\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$t^2\\to\\frac{2}{s^3}$, so $3t^2\\to\\frac{6}{s^3}$.",
+     "latex": "\\frac{6}{s^3}"
+    },
+    {
+     "explanation": "$\\cos5t\\to\\frac{s}{s^2+25}$.",
+     "latex": "-\\frac{4s}{s^2+25}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{6}{s^3}-\\frac{4s}{s^2+25}$",
+   "citations": [],
+   "id": "0e3cafad-08b9-5ff7-a0bc-92600c0ed491"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 2 · Transform $7-e^{-4t}+2\\sinh3t$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{7-e^{-4t}+2\\sinh3t\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$7\\to\\frac7s$ and $e^{-4t}\\to\\frac1{s+4}$.",
+     "latex": "\\frac7s-\\frac1{s+4}"
+    },
+    {
+     "explanation": "$\\sinh3t\\to\\frac{3}{s^2-9}$, times $2$.",
+     "latex": "\\frac{6}{s^2-9}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac7s-\\frac1{s+4}+\\frac{6}{s^2-9}$",
+   "citations": [],
+   "id": "87a5801b-1b2d-52de-bf54-ac9e56896130"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 3 · Invert $\\frac{10}{s^2+25}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{10}{s^2+25}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\omega=5$, so sin needs a $5$ on top. $10=2\\cdot5$.",
+     "latex": "2\\cdot\\frac5{s^2+25}\\to2\\sin5t"
+    }
+   ],
+   "answer": "$\\displaystyle 2\\sin5t$",
+   "citations": [],
+   "id": "e102d72f-7427-5a87-b359-b8fe6da47958"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 4 · Invert $\\frac{3s+8}{s^2+4}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{3s+8}{s^2+4}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Split** the top into an $s$ part and a number part.",
+     "latex": "3\\cdot\\frac{s}{s^2+4}+4\\cdot\\frac{2}{s^2+4}"
+    },
+    {
+     "explanation": "**Read off:** cos from the $s$ part, sin from the number part.",
+     "latex": "3\\cos2t+4\\sin2t"
+    }
+   ],
+   "answer": "$\\displaystyle 3\\cos2t+4\\sin2t$",
+   "citations": [],
+   "id": "bc8b85ab-ae53-5383-97f9-5d26cb043b06"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 5 · Invert three pieces",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac6{s^4}+\\dfrac1{s-5}+\\dfrac2{s^2}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\frac{6}{s^4}=\\frac{3!}{s^4}\\to t^3$.",
+     "latex": "t^3"
+    },
+    {
+     "explanation": "$\\frac1{s-5}\\to e^{5t}$ and $\\frac2{s^2}\\to2t$.",
+     "latex": "e^{5t}+2t"
+    }
+   ],
+   "answer": "$\\displaystyle t^3+e^{5t}+2t$",
+   "citations": [],
+   "id": "1fa17ed6-f950-540d-90b5-48fbfb963865"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 6 · Invert a hyperbolic pair",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{s+8}{s^2-16}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Split.** A minus in the bottom means cosh and sinh, with $\\beta=4$.",
+     "latex": "\\frac{s}{s^2-16}+2\\cdot\\frac{4}{s^2-16}"
+    },
+    {
+     "explanation": "**Read off.**",
+     "latex": "\\cosh4t+2\\sinh4t"
+    }
+   ],
+   "answer": "$\\displaystyle \\cosh4t+2\\sinh4t$",
+   "citations": [],
+   "id": "80762232-1268-51c7-b2a1-b7f2bd6adbdb"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "B · Shift in s: multiplying by an exponential",
+   "citations": [],
+   "id": "19c6417d-babf-53db-b076-b779409f8716"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Memorize the rule, then drill** · 25 min.",
+   "citations": [],
+   "id": "a8b05ab9-5ca4-5605-9cfb-a6869246c534"
+  },
+  {
+   "type": "paragraph",
+   "text": "Multiplying by $e^{-at}$ in time replaces every $s$ by $s+a$.",
+   "citations": [],
+   "id": "a5aa641c-5a8f-5e4d-b422-1f64f75ccacd"
+  },
+  {
+   "type": "equation",
+   "latex": "e^{-at}f(t)\\ \\longleftrightarrow\\ F(s+a)",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "84118f95-007b-42d9-8b9c-35daaea080c1"
+    }
+   ],
+   "id": "1ef88e73-cfda-547c-a464-5092960a4176"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Short example:** $\\cos3t\\to\\dfrac{s}{s^2+9}$, so",
+   "citations": [],
+   "id": "eda1f317-16e0-59c3-bd99-2d2c16c66d87"
+  },
+  {
+   "type": "equation",
+   "latex": "e^{-2t}\\cos3t\\ \\to\\ \\frac{s+2}{(s+2)^2+9}",
+   "display": true,
+   "citations": [],
+   "id": "0070eafb-9deb-57dc-affc-de56ae29224f"
+  },
+  {
+   "type": "paragraph",
+   "text": "It also gives the two pairs you need for repeated factors:",
+   "citations": [],
+   "id": "679cb2be-20b5-5f3d-9fb4-800f50259d69"
+  },
+  {
+   "type": "equation",
+   "latex": "te^{-at}\\to\\frac1{(s+a)^2}",
+   "display": true,
+   "citations": [],
+   "id": "fc19cad9-6727-59c4-b26f-d4c6ae2c9b46"
+  },
+  {
+   "type": "equation",
+   "latex": "t^ne^{-at}\\to\\frac{n!}{(s+a)^{n+1}}",
+   "display": true,
+   "citations": [],
+   "id": "d4c1d5fc-2f05-5fd3-8881-437dc02ab0bc"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 4 · ★ Lecture Example 9.4 · $\\mathcal L\\{t^2e^{-at}\\}$",
+   "prompt": "Find $\\mathcal L\\{t^2e^{-at}\\}$.",
+   "steps": [
+    {
+     "explanation": "**Start** from the table without the exponential.",
+     "latex": "t^2\\to\\frac{2}{s^3}"
+    },
+    {
+     "explanation": "**Shift:** replace $s$ by $s+a$.",
+     "latex": "t^2e^{-at}\\to\\frac{2}{(s+a)^3}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{2}{(s+a)^3}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "343bd22e-012c-4152-b4f2-93483d2b5f23"
+    }
+   ],
+   "id": "a564c906-618a-5e82-9959-29228736693e"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "B · Backward: complete the square",
+   "citations": [],
+   "id": "f34e0cda-5b5a-58b9-963d-a77770dc2fc1"
+  },
+  {
+   "type": "paragraph",
+   "text": "If the bottom is a quadratic that won’t factor, like $s^2+4s+13$, complete the square. It becomes a shifted cos and sin.",
+   "citations": [],
+   "id": "11aa8490-678f-5708-a0ef-f9e47e9e6575"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Square:** half the middle number goes in the bracket. $s^2+4s+13=(s+2)^2+9$.",
+    "**Rewrite the top** using the same bracket. $2s+7=2(s+2)+3$.",
+    "**Read off:** $(s+a)$ on top gives $e^{-at}\\cos$, a number on top gives $e^{-at}\\sin$."
+   ],
+   "ordered": true,
+   "citations": [],
+   "id": "38f01d0a-9b9f-52b6-852a-88862456bbb7"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 5 · Invert $\\frac{2s+7}{s^2+4s+13}$",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{2s+7}{s^2+4s+13}\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "**Square** the bottom. Half of $4$ is $2$, and $13-2^2=9$.",
+     "latex": "s^2+4s+13=(s+2)^2+9"
+    },
+    {
+     "explanation": "**Rewrite the top** with $s+2$.",
+     "latex": "2s+7=2(s+2)+3"
+    },
+    {
+     "explanation": "**Split** into a cos piece and a sin piece. sin needs $\\omega=3$ on top: it’s there.",
+     "latex": "2\\cdot\\frac{s+2}{(s+2)^2+9}+\\frac{3}{(s+2)^2+9}"
+    },
+    {
+     "explanation": "**Read off** with $a=2$, $\\omega=3$.",
+     "latex": "2e^{-2t}\\cos3t+e^{-2t}\\sin3t"
+    }
+   ],
+   "answer": "$\\displaystyle 2e^{-2t}\\cos3t+e^{-2t}\\sin3t$",
+   "citations": [],
+   "id": "9ae966e0-566e-5a5f-b045-cd565886e20f"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "B · Practice",
+   "citations": [],
+   "id": "ba794215-88b8-50dc-8ecb-9651f1e291c5"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 7 · Transform $e^{-t}\\sin4t$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{e^{-t}\\sin4t\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\sin4t\\to\\frac{4}{s^2+16}$.",
+     "latex": "\\frac{4}{s^2+16}"
+    },
+    {
+     "explanation": "**Shift** $s\\to s+1$.",
+     "latex": "\\frac{4}{(s+1)^2+16}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{4}{(s+1)^2+16}$",
+   "citations": [],
+   "id": "0ad8ae5c-cd4b-5b4f-be55-227f1bbfc646"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 8 · Transform $t^3e^{2t}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{t^3e^{2t}\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$t^3\\to\\frac{6}{s^4}$.",
+     "latex": "\\frac6{s^4}"
+    },
+    {
+     "explanation": "$e^{2t}$ means $a=-2$: **shift** $s\\to s-2$.",
+     "latex": "\\frac{6}{(s-2)^4}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{6}{(s-2)^4}$",
+   "citations": [],
+   "id": "86b29aff-ca30-5813-829a-e1ac07ccf2db"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 9 · Invert $\\frac{3}{(s+2)^2}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{3}{(s+2)^2}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\frac1{(s+2)^2}\\to te^{-2t}$.",
+     "latex": "3te^{-2t}"
+    }
+   ],
+   "answer": "$\\displaystyle 3te^{-2t}$",
+   "citations": [],
+   "id": "12339cab-38a8-5a96-a21a-116e809620a4"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 10 · Invert $\\frac{s+3}{s^2+6s+13}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{s+3}{s^2+6s+13}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Square:** half of $6$ is $3$, and $13-9=4$.",
+     "latex": "s^2+6s+13=(s+3)^2+4"
+    },
+    {
+     "explanation": "**Read off.** The top is already $s+3$.",
+     "latex": "e^{-3t}\\cos2t"
+    }
+   ],
+   "answer": "$\\displaystyle e^{-3t}\\cos2t$",
+   "citations": [],
+   "id": "d926e646-245e-570a-972d-c8c38a58ce0b"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 11 · Invert $\\frac{s+5}{s^2+2s+10}$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{s+5}{s^2+2s+10}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Square** the bottom.",
+     "latex": "s^2+2s+10=(s+1)^2+9"
+    },
+    {
+     "explanation": "**Rewrite the top:** $s+5=(s+1)+4$. sin needs a $3$, so write $4=\\frac43\\cdot3$.",
+     "latex": "\\frac{s+1}{(s+1)^2+9}+\\frac43\\cdot\\frac{3}{(s+1)^2+9}"
+    },
+    {
+     "explanation": "**Read off.**",
+     "latex": "e^{-t}\\cos3t+\\tfrac43e^{-t}\\sin3t"
+    }
+   ],
+   "answer": "$\\displaystyle e^{-t}\\cos3t+\\tfrac43e^{-t}\\sin3t$",
+   "citations": [],
+   "id": "d6990a70-00fc-52f0-a0c7-217160257c52"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 12 · ★ From Lecture Example 9.5 · Transform $e^{-at}\\cosh\\beta t$",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Find $\\mathcal L\\{e^{-at}\\cosh\\beta t\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\cosh\\beta t\\to\\frac{s}{s^2-\\beta^2}$.",
+     "latex": "\\frac{s}{s^2-\\beta^2}"
+    },
+    {
+     "explanation": "**Shift** $s\\to s+a$ everywhere, top included.",
+     "latex": "\\frac{s+a}{(s+a)^2-\\beta^2}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{s+a}{(s+a)^2-\\beta^2}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "11ef82a7-ccd1-48a2-b177-65575c438e5f"
+    }
+   ],
+   "id": "dd606507-30ca-537a-a90e-324ed6d8740a"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "C · Partial fractions",
+   "citations": [],
+   "id": "39ac932a-9a87-5c5f-9882-1b5ecee9c82f"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Drill** · 50 min. Most marks are won or lost here. It’s pure algebra: practise until it’s automatic.",
+   "citations": [],
+   "id": "3d64a41f-4494-522d-8872-0e324ad1de77"
+  },
+  {
+   "type": "paragraph",
+   "text": "After you solve for $Y$, you get one big fraction. Partial fractions break it into small table-shaped pieces.",
+   "citations": [],
+   "id": "e6013659-dfc8-5b9b-8d12-fca255980f0d"
+  },
+  {
+   "type": "equation",
+   "latex": "\\frac{s+7}{(s-1)(s+3)}=\\frac{2}{s-1}-\\frac{1}{s+3}",
+   "display": true,
+   "citations": [],
+   "id": "0010f476-7c9f-545d-9292-ed23c9662fb7"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Which pieces to write** depends on the factors in the bottom:",
+   "citations": [],
+   "id": "d007903b-d607-5f62-b1bf-5f2745a5c97e"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Factor in the bottom",
+    "Pieces you write",
+    "They invert to"
+   ],
+   "rows": [
+    [
+     "$(s+a)$",
+     "$\\dfrac{A}{s+a}$",
+     "$e^{-at}$"
+    ],
+    [
+     "$(s+a)^2$",
+     "$\\dfrac{A}{s+a}+\\dfrac{B}{(s+a)^2}$",
+     "$e^{-at}$ and $te^{-at}$"
+    ],
+    [
+     "$s^2+bs+c$ that won’t factor",
+     "$\\dfrac{Bs+C}{s^2+bs+c}$",
+     "$e^{-at}\\cos$ and $e^{-at}\\sin$ (Part B)"
+    ]
+   ],
+   "citations": [],
+   "id": "c3cde1c8-f888-5daa-8882-637e28e1d34e"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C1 · Different linear factors: cover-up",
+   "citations": [],
+   "id": "5299faa3-99f4-507a-9923-dd70dd740537"
+  },
+  {
+   "type": "paragraph",
+   "text": "For the number over $(s+a)$: **cover** that factor, then plug $s=-a$ into what’s left.",
+   "citations": [],
+   "id": "d025c8f6-df60-57b8-b57e-69652be11d30"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 6 · Cover-up on $\\frac{s+7}{(s-1)(s+3)}$",
+   "prompt": "Invert $\\dfrac{s+7}{(s-1)(s+3)}$.",
+   "steps": [
+    {
+     "explanation": "**Write** the pieces.",
+     "latex": "\\frac{s+7}{(s-1)(s+3)}=\\frac{A}{s-1}+\\frac{B}{s+3}"
+    },
+    {
+     "explanation": "**A:** cover $(s-1)$, plug $s=1$.",
+     "latex": "A=\\frac{1+7}{1+3}=2"
+    },
+    {
+     "explanation": "**B:** cover $(s+3)$, plug $s=-3$.",
+     "latex": "B=\\frac{-3+7}{-3-1}=-1"
+    },
+    {
+     "explanation": "**Invert** each piece.",
+     "latex": "2e^{t}-e^{-3t}"
+    }
+   ],
+   "answer": "$\\displaystyle 2e^{t}-e^{-3t}$",
+   "citations": [],
+   "id": "70922dfd-bd59-55e5-b548-5b72adb5189e"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 7 · ★ Lecture Example 9.8 · Three real poles",
+   "prompt": "Invert $F(s)=\\dfrac{2s+12}{(s+1)(s^2+5s+6)}$.",
+   "steps": [
+    {
+     "explanation": "**Factor** the quadratic first.",
+     "latex": "s^2+5s+6=(s+2)(s+3)"
+    },
+    {
+     "explanation": "**Cover-up** at $s=-1$.",
+     "latex": "K_1=\\frac{2(-1)+12}{(1)(2)}=5"
+    },
+    {
+     "explanation": "**Cover-up** at $s=-2$.",
+     "latex": "K_2=\\frac{2(-2)+12}{(-1)(1)}=-8"
+    },
+    {
+     "explanation": "**Cover-up** at $s=-3$.",
+     "latex": "K_3=\\frac{2(-3)+12}{(-2)(-1)}=3"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "5e^{-t}-8e^{-2t}+3e^{-3t}"
+    }
+   ],
+   "answer": "$\\displaystyle f(t)=5e^{-t}-8e^{-2t}+3e^{-3t}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "b3a220ff-307f-44d3-a617-18f36513e18f"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "bfe167f2-f7fb-42af-ad6e-70ae7d706aaf"
+    }
+   ],
+   "id": "7287748c-28a2-58c9-bd43-37fb8a072349"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C2 · A repeated factor",
+   "citations": [],
+   "id": "347fff7f-1528-5a15-8d75-b4367e20e689"
+  },
+  {
+   "type": "paragraph",
+   "text": "A squared factor needs **both** powers. Cover-up finds the top power. Find the rest by matching the highest power of $s$, or by plugging in an easy $s$.",
+   "citations": [],
+   "id": "b5dc70d3-e2af-5a60-bec2-b6570c031087"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 8 · Repeated factor: $\\frac{4}{s^2(s+2)}$",
+   "prompt": "Invert $\\dfrac{4}{s^2(s+2)}$.",
+   "steps": [
+    {
+     "explanation": "**Write** all pieces. $s^2$ is the factor $s$ twice.",
+     "latex": "\\frac{4}{s^2(s+2)}=\\frac As+\\frac B{s^2}+\\frac C{s+2}"
+    },
+    {
+     "explanation": "**B:** cover $s^2$, plug $s=0$.",
+     "latex": "B=\\frac{4}{0+2}=2"
+    },
+    {
+     "explanation": "**C:** cover $(s+2)$, plug $s=-2$.",
+     "latex": "C=\\frac{4}{(-2)^2}=1"
+    },
+    {
+     "explanation": "**A:** multiply out, $4=As(s+2)+B(s+2)+Cs^2$. The left has no $s^2$, so the $s^2$ terms cancel.",
+     "latex": "0=A+C\\ \\Rightarrow\\ A=-1"
+    },
+    {
+     "explanation": "**Invert.** $\\frac1{s^2}\\to t$.",
+     "latex": "-1+2t+e^{-2t}"
+    }
+   ],
+   "answer": "$\\displaystyle -1+2t+e^{-2t}$",
+   "citations": [],
+   "id": "f1b4a458-984f-5610-a81a-a73baa255ee8"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Shortcut when the top is simple:** rewrite the top around the factor. $\\dfrac{2s+3}{(s+1)^2}=\\dfrac{2(s+1)+1}{(s+1)^2}=\\dfrac2{s+1}+\\dfrac1{(s+1)^2}\\to2e^{-t}+te^{-t}$.",
+   "citations": [],
+   "id": "6694eda5-5a02-547e-9f9e-503cb0e9b367"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C3 · A quadratic that won’t factor",
+   "citations": [],
+   "id": "fac81ee6-51c1-5596-8e26-db4a50cb4077"
+  },
+  {
+   "type": "paragraph",
+   "text": "Give the quadratic the piece $\\frac{Bs+C}{\\text{quadratic}}$. Find linear pieces by cover-up, then match powers of $s$.",
+   "citations": [],
+   "id": "a0a17695-f0a0-5e4f-a1f6-c812c72cadcd"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 9 · ★ From Lecture Example 8.2 · $\\frac{1}{s(s^2+4)}$",
+   "prompt": "Invert $P(s)=\\dfrac{1}{s(s^2+4)}$.",
+   "steps": [
+    {
+     "explanation": "**Write** the pieces.",
+     "latex": "\\frac{1}{s(s^2+4)}=\\frac As+\\frac{Bs+C}{s^2+4}"
+    },
+    {
+     "explanation": "**A:** cover $s$, plug $s=0$.",
+     "latex": "A=\\frac14"
+    },
+    {
+     "explanation": "**Multiply out** by the bottom.",
+     "latex": "1=A(s^2+4)+(Bs+C)s"
+    },
+    {
+     "explanation": "**Match powers.** $s^2$: $0=A+B$. $s^1$: $0=C$.",
+     "latex": "B=-\\tfrac14,\\quad C=0"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "p(t)=\\tfrac14-\\tfrac14\\cos2t"
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac14-\\tfrac14\\cos2t$",
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "cdefacb7-2f8f-4512-a4b3-5930ec596c30"
+    }
+   ],
+   "id": "9753dc19-57ef-5024-b1bc-7f22b8367966"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C · Practice",
+   "citations": [],
+   "id": "ce69085f-0c98-5789-b493-7ce3cf4e659c"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 13 · Invert $\\frac{5s-1}{(s+1)(s-2)}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{5s-1}{(s+1)(s-2)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Cover-up** at $s=-1$: $\\frac{-6}{-3}=2$. At $s=2$: $\\frac{9}{3}=3$.",
+     "latex": "\\frac2{s+1}+\\frac3{s-2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "2e^{-t}+3e^{2t}"
+    }
+   ],
+   "answer": "$\\displaystyle 2e^{-t}+3e^{2t}$",
+   "citations": [],
+   "id": "614950ae-68ce-5b2e-abc6-ac7533f46d2e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 14 · Invert $\\frac{1}{s(s+1)(s+2)}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{1}{s(s+1)(s+2)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Cover-up:** $s=0$ gives $\\frac1{2}$, $s=-1$ gives $\\frac1{(-1)(1)}=-1$, $s=-2$ gives $\\frac1{(-2)(-1)}=\\frac12$.",
+     "latex": "\\frac{1/2}{s}-\\frac1{s+1}+\\frac{1/2}{s+2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "\\tfrac12-e^{-t}+\\tfrac12e^{-2t}"
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac12-e^{-t}+\\tfrac12e^{-2t}$",
+   "citations": [],
+   "id": "1d36dc51-a7f3-5eda-947b-1362b253cac2"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 15 · Invert $\\frac{s+3}{(s+1)^2}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{s+3}{(s+1)^2}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Rewrite the top:** $s+3=(s+1)+2$.",
+     "latex": "\\frac1{s+1}+\\frac2{(s+1)^2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "e^{-t}+2te^{-t}"
+    }
+   ],
+   "answer": "$\\displaystyle e^{-t}+2te^{-t}$",
+   "citations": [],
+   "id": "0372ee0e-b0ac-51da-8ea1-71a112a53e25"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 16 · Invert $\\frac{s+1}{s^2(s+2)}$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{s+1}{s^2(s+2)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Write** the pieces.",
+     "latex": "\\frac As+\\frac B{s^2}+\\frac C{s+2}"
+    },
+    {
+     "explanation": "**Cover-up:** $s=0$ gives $B=\\frac12$. $s=-2$ gives $C=\\frac{-1}{4}$.",
+     "latex": "B=\\tfrac12,\\quad C=-\\tfrac14"
+    },
+    {
+     "explanation": "**Match $s^2$:** the top has no $s^2$, so $A+C=0$.",
+     "latex": "A=\\tfrac14"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "\\tfrac14+\\tfrac12t-\\tfrac14e^{-2t}"
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac14+\\tfrac12t-\\tfrac14e^{-2t}$",
+   "citations": [],
+   "id": "8bfa7ab6-ee8d-54e3-b870-f057d070b1ad"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 17 · Invert $\\frac{8}{s(s^2+4)}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{8}{s(s^2+4)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "It’s $8$ times the C3 example.",
+     "latex": "8\\cdot\\left(\\frac{1/4}{s}-\\frac{1}{4}\\cdot\\frac{s}{s^2+4}\\right)"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "2-2\\cos2t"
+    }
+   ],
+   "answer": "$\\displaystyle 2-2\\cos2t$",
+   "citations": [],
+   "id": "88a7102e-2320-5236-af8d-4c32185b99cc"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 18 · Invert $\\frac{10}{(s+1)(s^2+2s+5)}$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{10}{(s+1)(s^2+2s+5)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**A:** cover $(s+1)$, plug $s=-1$: $\\frac{10}{1-2+5}=\\frac52$.",
+     "latex": "\\frac{A}{s+1}+\\frac{Bs+C}{s^2+2s+5},\\quad A=\\tfrac52"
+    },
+    {
+     "explanation": "**Multiply out:** $10=A(s^2+2s+5)+(Bs+C)(s+1)$. Match $s^2$: $0=A+B$. Plug $s=0$: $10=5A+C$.",
+     "latex": "B=-\\tfrac52,\\quad C=-\\tfrac52"
+    },
+    {
+     "explanation": "**Square** the bottom: $(s+1)^2+4$. The top is $-\\frac52(s+1)$.",
+     "latex": "\\frac{5/2}{s+1}-\\frac52\\cdot\\frac{s+1}{(s+1)^2+4}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "\\tfrac52e^{-t}-\\tfrac52e^{-t}\\cos2t"
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac52e^{-t}-\\tfrac52e^{-t}\\cos2t$",
+   "citations": [],
+   "id": "ab9c18f4-98ed-5fd6-8fba-c470626774eb"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "D · Solve an ODE with Laplace",
+   "citations": [],
+   "id": "21045f54-0b15-5c09-a26c-5eb886ea0e9f"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Drill** · 60 min. This is the main exam question. The recipe never changes.",
+   "citations": [],
+   "id": "0980c61e-073f-59b4-9757-ec2012706990"
+  },
+  {
+   "type": "paragraph",
+   "text": "**The one new rule:** a derivative becomes $s$ times $Y$, minus the starting values.",
+   "citations": [],
+   "id": "b31c3309-f29e-5589-baea-676403506d04"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{y^\\prime\\}=sY-y(0)",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "0cdca10e-0bfc-45d7-9d19-5474ed453acf"
+    },
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "84118f95-007b-42d9-8b9c-35daaea080c1"
+    }
+   ],
+   "id": "ffb2fa6e-87e4-5772-a1b6-5779b1310de5"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{y^{\\prime\\prime}\\}=s^2Y-s\\,y(0)-y^\\prime(0)",
+   "display": true,
+   "citations": [],
+   "id": "760f43dc-3e48-504b-8355-c3b0d47b7b83"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Memory hook:** the powers of $s$ go down ($s^2$, $s$, $1$) while the derivatives go up ($Y$, $y(0)$, $y^\\prime(0)$).",
+   "citations": [],
+   "id": "e928f7b7-2fa9-5554-b1dc-8084d3962e5c"
+  },
+  {
+   "type": "solution",
+   "title": "Why does a derivative turn into sY? (optional)",
+   "text": "Integrate $\\int_0^\\infty y^\\prime e^{-st}\\,dt$ by parts. You get $-y(0)+s\\int_0^\\infty ye^{-st}\\,dt=sY-y(0)$. That’s where the starting value comes from. Not needed on the exam.",
+   "collapsed": true,
+   "id": "42fa39a1-fb7e-53ed-ad29-67d79963de59",
+   "citations": []
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "D · The recipe",
+   "citations": [],
+   "id": "809cf42f-9f9b-562c-a8ce-f2fdf5522afa"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Transform** every term. Plug in the starting values right away.",
+    "**Solve for Y.** Group the $Y$ terms on the left, move everything else right.",
+    "**Split** with partial fractions (Part C).",
+    "**Invert** each piece with the table (Parts A and B).",
+    "**Check** $y(0)$ and $y^\\prime(0)$ in your answer."
+   ],
+   "ordered": true,
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "d1518a05-8bdb-4269-95b5-ba4cf90ce477"
+    }
+   ],
+   "id": "0d6563ad-66ac-5d52-ba35-1908d19e5ff8"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 10 · First order: $y^\\prime+3y=6$, $y(0)=1$",
+   "prompt": "Solve $y^\\prime+3y=6$ with $y(0)=1$.",
+   "steps": [
+    {
+     "explanation": "**Transform.** The constant $6$ becomes $\\frac6s$.",
+     "latex": "sY-1+3Y=\\frac6s"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "\\begin{gathered}(s+3)Y=1+\\frac6s=\\frac{s+6}{s} \\\\ Y=\\frac{s+6}{s(s+3)}\\end{gathered}"
+    },
+    {
+     "explanation": "**Split** by cover-up: $s=0$ gives $\\frac63=2$, $s=-3$ gives $\\frac{3}{-3}=-1$.",
+     "latex": "Y=\\frac2s-\\frac1{s+3}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2-e^{-3t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=2-1=1$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2-e^{-3t}$",
+   "citations": [],
+   "id": "e3a7fc34-bcc6-54b8-a628-0b3ce7e54a28"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 11 · Second order: $y^{\\prime\\prime}+3y^\\prime+2y=0$",
+   "prompt": "Solve $y^{\\prime\\prime}+3y^\\prime+2y=0$ with $y(0)=3$, $y^\\prime(0)=-4$.",
+   "steps": [
+    {
+     "explanation": "**Transform.** Watch the sign: $-y^\\prime(0)=-(-4)=+4$.",
+     "latex": "(s^2Y-3s+4)+3(sY-3)+2Y=0"
+    },
+    {
+     "explanation": "**Solve for Y.** The $Y$ terms give $(s^2+3s+2)Y$. Move $-3s+4-9$ to the right.",
+     "latex": "Y=\\frac{3s+5}{(s+1)(s+2)}"
+    },
+    {
+     "explanation": "**Split** by cover-up: $s=-1$ gives $\\frac21=2$, $s=-2$ gives $\\frac{-1}{-1}=1$.",
+     "latex": "Y=\\frac2{s+1}+\\frac1{s+2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2e^{-t}+e^{-2t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=2+1=3$ ✓ and $y^\\prime(0)=-2-2=-4$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2e^{-t}+e^{-2t}$",
+   "citations": [],
+   "id": "07c62393-753e-5a31-90f3-9afa423b4399"
+  },
+  {
+   "type": "callout",
+   "tone": "warning",
+   "text": "**The most common mistake:** losing a starting value or its sign. Write $s^2Y-s\\,y(0)-y^\\prime(0)$ with the numbers plugged in **before** anything else.",
+   "citations": [],
+   "id": "b014a270-eeb4-5303-a687-71f16b127983"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 12 · ★ Pre-tutorial 7 · $y^{\\prime\\prime}+y=3\\cos2t+3$",
+   "prompt": "Solve $y^{\\prime\\prime}+y=3\\cos2t+3$ with $y(0)=0$, $y^\\prime(0)=-4$.",
+   "steps": [
+    {
+     "explanation": "**Transform.** $y(0)=0$ and $-y^\\prime(0)=+4$. The right side uses the cos and constant rows.",
+     "latex": "s^2Y+4+Y=\\frac{3s}{s^2+4}+\\frac3s"
+    },
+    {
+     "explanation": "**Solve for Y.** Move the $4$ right and divide by $s^2+1$.",
+     "latex": "Y=\\frac{3s}{(s^2+1)(s^2+4)}+\\frac{3}{s(s^2+1)}-\\frac{4}{s^2+1}"
+    },
+    {
+     "explanation": "**Split** the first piece. Cover-up works with $s^2$ as one letter: $\\frac{3}{(s^2+1)(s^2+4)}=\\frac1{s^2+1}-\\frac1{s^2+4}$. Then multiply by $s$.",
+     "latex": "\\frac{3s}{(s^2+1)(s^2+4)}=\\frac{s}{s^2+1}-\\frac{s}{s^2+4}"
+    },
+    {
+     "explanation": "**Split** the second piece, like C3.",
+     "latex": "\\frac{3}{s(s^2+1)}=\\frac3s-\\frac{3s}{s^2+1}"
+    },
+    {
+     "explanation": "**Collect** the pieces.",
+     "latex": "Y=\\frac3s-\\frac{2s}{s^2+1}-\\frac{s}{s^2+4}-\\frac{4}{s^2+1}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=3-2\\cos t-\\cos2t-4\\sin t"
+    },
+    {
+     "explanation": "**Check:** $y(0)=3-2-1=0$ ✓. Only $-4\\sin t$ has a slope at $0$: $y^\\prime(0)=-4$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=3-2\\cos t-\\cos2t-4\\sin t$",
+   "citations": [
+    {
+     "source_id": "0e5cd9c3-f298-4cd4-9359-8595a1451401",
+     "version": 1,
+     "chunk_id": "1ff3bcae-3b2c-43ac-ab22-d5ba54c64f53"
+    }
+   ],
+   "id": "287c0c5a-a28b-55a6-8e5b-01bcfd3d33b5"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "D · Practice",
+   "citations": [],
+   "id": "1bc39883-f9b3-5f8c-9197-c1b4dfb32519"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 19 · First order: $y^\\prime-2y=4$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y^\\prime-2y=4$ with $y(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "sY-0-2Y=\\frac4s"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{4}{s(s-2)}"
+    },
+    {
+     "explanation": "**Split:** $s=0$ gives $\\frac{4}{-2}=-2$, $s=2$ gives $\\frac42=2$.",
+     "latex": "Y=-\\frac2s+\\frac2{s-2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2e^{2t}-2"
+    },
+    {
+     "explanation": "**Check:** $y(0)=2-2=0$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2e^{2t}-2$",
+   "citations": [],
+   "id": "893a4e84-3184-5c6a-8454-0463218a61ff"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 20 · First order: $y^\\prime+y=2$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y^\\prime+y=2$ with $y(0)=5$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "sY-5+Y=\\frac2s"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{5s+2}{s(s+1)}"
+    },
+    {
+     "explanation": "**Split:** $s=0$ gives $2$, $s=-1$ gives $\\frac{-3}{-1}=3$.",
+     "latex": "Y=\\frac2s+\\frac3{s+1}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2+3e^{-t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=5$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2+3e^{-t}$",
+   "citations": [],
+   "id": "6671f6d0-bfee-5495-bd99-fbe34f9f4609"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 21 · W8 Practice 1 · Two real roots",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Solve $y^{\\prime\\prime}-4y^\\prime+3y=0$ with $y(0)=3$, $y^\\prime(0)=5$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-3s-5)-4(sY-3)+3Y=0"
+    },
+    {
+     "explanation": "**Solve for Y.** $(s^2-4s+3)Y=3s+5-12$.",
+     "latex": "Y=\\frac{3s-7}{(s-1)(s-3)}"
+    },
+    {
+     "explanation": "**Split:** $s=1$ gives $\\frac{-4}{-2}=2$, $s=3$ gives $\\frac22=1$.",
+     "latex": "Y=\\frac2{s-1}+\\frac1{s-3}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2e^t+e^{3t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=3$ ✓, $y^\\prime(0)=2+3=5$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2e^t+e^{3t}$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "97794352-8d09-4a7e-9685-620cbad3db54"
+    }
+   ],
+   "id": "2fa9e8fd-5b76-529e-b494-4fee62d92fe7"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 22 · Second order: $y^{\\prime\\prime}+5y^\\prime+6y=0$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+5y^\\prime+6y=0$ with $y(0)=1$, $y^\\prime(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-s-0)+5(sY-1)+6Y=0"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{s+5}{(s+2)(s+3)}"
+    },
+    {
+     "explanation": "**Split:** $s=-2$ gives $\\frac31=3$, $s=-3$ gives $\\frac2{-1}=-2$.",
+     "latex": "Y=\\frac3{s+2}-\\frac2{s+3}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=3e^{-2t}-2e^{-3t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=1$ ✓, $y^\\prime(0)=-6+6=0$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=3e^{-2t}-2e^{-3t}$",
+   "citations": [],
+   "id": "8b549a5c-cd69-549c-9d19-39b52006af9c"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 23 · Complex roots: $y^{\\prime\\prime}+2y^\\prime+5y=0$",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+2y^\\prime+5y=0$ with $y(0)=1$, $y^\\prime(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-s-1)+2(sY-1)+5Y=0"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{s+3}{s^2+2s+5}"
+    },
+    {
+     "explanation": "**Complete the square:** $(s+1)^2+4$. Rewrite the top: $s+3=(s+1)+2$.",
+     "latex": "\\frac{s+1}{(s+1)^2+4}+\\frac{2}{(s+1)^2+4}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=e^{-t}\\cos2t+e^{-t}\\sin2t"
+    },
+    {
+     "explanation": "**Check:** $y(0)=1$ ✓, $y^\\prime(0)=-1+2=1$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=e^{-t}\\cos2t+e^{-t}\\sin2t$",
+   "citations": [],
+   "id": "94c520a6-88a1-5220-ac5a-2a7839f5cb1f"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 24 · ★ Pre-tutorial 6 · A particular solution with Laplace",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Use the Laplace transform to find a particular solution to $y^{\\prime\\prime}+y=3\\cos2t+3$. No starting values are given.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Pick starting values.** Any particular solution is fine, so choose $y(0)=y^\\prime(0)=0$: the algebra is shortest.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2+1)Y=\\frac{3s}{s^2+4}+\\frac3s"
+    },
+    {
+     "explanation": "**Split** with the same two pieces as Pre-tutorial 7 (above).",
+     "latex": "Y=\\frac{s}{s^2+1}-\\frac{s}{s^2+4}+\\frac3s-\\frac{3s}{s^2+1}"
+    },
+    {
+     "explanation": "**Collect and invert.**",
+     "latex": "y_p=3-2\\cos t-\\cos2t"
+    }
+   ],
+   "answer": "$\\displaystyle y_p=3-2\\cos t-\\cos2t$",
+   "citations": [
+    {
+     "source_id": "b82ad48d-a639-46db-8215-1414c4267062",
+     "version": 1,
+     "chunk_id": "6b33065c-dbdc-4c8b-ade7-3e802442225a"
+    }
+   ],
+   "id": "12863e64-c9b6-552b-8c2f-09c23ac71909"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 25 · W8 Practice 2 · Exponential right side",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Solve $y^{\\prime\\prime}+9y=20e^{-t}$ with $y(0)=0$, $y^\\prime(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "s^2Y-1+9Y=\\frac{20}{s+1}"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{1}{s^2+9}+\\frac{20}{(s+1)(s^2+9)}"
+    },
+    {
+     "explanation": "**Split** the second piece: $A=\\frac{20}{10}=2$. Match $s^2$: $0=A+B$, so $B=-2$. Plug $s=0$: $20=9A+C$, so $C=2$.",
+     "latex": "\\frac{2}{s+1}+\\frac{-2s+2}{s^2+9}"
+    },
+    {
+     "explanation": "**Collect:** $\\frac{1}{s^2+9}+\\frac{2}{s^2+9}=\\frac{3}{s^2+9}$.",
+     "latex": "Y=\\frac2{s+1}-\\frac{2s}{s^2+9}+\\frac{3}{s^2+9}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=2e^{-t}-2\\cos3t+\\sin3t"
+    },
+    {
+     "explanation": "**Check:** $y(0)=2-2=0$ ✓, $y^\\prime(0)=-2+3=1$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=2e^{-t}-2\\cos3t+\\sin3t$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "97794352-8d09-4a7e-9685-620cbad3db54"
+    }
+   ],
+   "id": "b4c3b99a-3fae-5d87-9e9d-d719ffcaab32"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 26 · W8 Practice 3 · Constant right side",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Solve $y^{\\prime\\prime}+8y^\\prime+25y=100$ with $y(0)=2$, $y^\\prime(0)=20$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-2s-20)+8(sY-2)+25Y=\\frac{100}s"
+    },
+    {
+     "explanation": "**Solve for Y.** $(s^2+8s+25)Y=2s+36+\\frac{100}{s}$.",
+     "latex": "Y=\\frac{2s^2+36s+100}{s(s^2+8s+25)}"
+    },
+    {
+     "explanation": "**Split:** $A=\\frac{100}{25}=4$. Match $s^2$: $2=A+B$, so $B=-2$. Match $s$: $36=8A+C$, so $C=4$.",
+     "latex": "Y=\\frac4s+\\frac{-2s+4}{s^2+8s+25}"
+    },
+    {
+     "explanation": "**Square:** $(s+4)^2+9$. Top: $-2s+4=-2(s+4)+12$, and $12=4\\cdot3$.",
+     "latex": "\\frac4s-2\\cdot\\frac{s+4}{(s+4)^2+9}+4\\cdot\\frac{3}{(s+4)^2+9}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=4-2e^{-4t}\\cos3t+4e^{-4t}\\sin3t"
+    },
+    {
+     "explanation": "**Check:** $y(0)=4-2=2$ ✓, $y^\\prime(0)=8+12=20$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=4-2e^{-4t}\\cos3t+4e^{-4t}\\sin3t$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "98f33c2e-8a0d-4522-8618-9fb6c31bb7a3"
+    }
+   ],
+   "id": "ff136399-7614-56b3-99ce-c799b82610de"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 27 · W8 Practice 5 · A $t$ on the right",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Solve $y^{\\prime\\prime}-2y^\\prime+y=12t$ with $y(0)=4$, $y^\\prime(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-4s-1)-2(sY-4)+Y=\\frac{12}{s^2}"
+    },
+    {
+     "explanation": "**Solve for Y.** $(s-1)^2Y=4s-7+\\frac{12}{s^2}$.",
+     "latex": "Y=\\frac{4s^3-7s^2+12}{s^2(s-1)^2}"
+    },
+    {
+     "explanation": "**Write** the pieces: two repeated factors.",
+     "latex": "\\frac As+\\frac B{s^2}+\\frac C{s-1}+\\frac D{(s-1)^2}"
+    },
+    {
+     "explanation": "**Cover-up:** $s=0$ gives $B=12$. $s=1$ gives $D=4-7+12=9$.",
+     "latex": "B=12,\\quad D=9"
+    },
+    {
+     "explanation": "**Match $s^3$:** $4=A+C$. **Plug $s=2$:** $\\frac{16}{4}=\\frac A2+3+C+9$, so $\\frac A2+C=-8$.",
+     "latex": "A=24,\\quad C=-20"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=24+12t-20e^t+9te^t"
+    },
+    {
+     "explanation": "**Check:** $y(0)=24-20=4$ ✓, $y^\\prime(0)=12-20+9=1$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=24+12t-20e^t+9te^t$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "1398dab0-51fb-468d-acdc-9fb60ef9a480"
+    }
+   ],
+   "id": "4dfbceb6-5b68-595a-9cf6-38ece0edc747"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 28 · ★ Lecture Example 8.1 · A cubed factor (hardest one)",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Solve $2y^{\\prime\\prime}+3y^\\prime-2y=te^{-2t}$ with $y(0)=0$, $y^\\prime(0)=-2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.** $te^{-2t}\\to\\frac1{(s+2)^2}$.",
+     "latex": "2(s^2Y+2)+3sY-2Y=\\frac{1}{(s+2)^2}"
+    },
+    {
+     "explanation": "**Solve for Y.** $2s^2+3s-2=(2s-1)(s+2)$.",
+     "latex": "Y=\\frac{1-4(s+2)^2}{(2s-1)(s+2)^3}"
+    },
+    {
+     "explanation": "**Write** all pieces.",
+     "latex": "\\frac{A}{2s-1}+\\frac{B}{s+2}+\\frac{C}{(s+2)^2}+\\frac{D}{(s+2)^3}"
+    },
+    {
+     "explanation": "**Cover-up** $D$ at $s=-2$: top $=1$, $(2s-1)=-5$.",
+     "latex": "D=-\\tfrac15"
+    },
+    {
+     "explanation": "**Cover-up** $A$ at $s=\\frac12$: top $=1-25=-24$, $(s+2)^3=\\frac{125}8$.",
+     "latex": "A=-\\tfrac{192}{125}"
+    },
+    {
+     "explanation": "**Match $s^3$:** the top has no $s^3$, so $A+2B=0$.",
+     "latex": "B=\\tfrac{96}{125}"
+    },
+    {
+     "explanation": "**Plug $s=0$** into the multiplied-out form: the top is $1-16=-15$, so $-15=8A-4B-2C-D$. Put in $A$, $B$, $D$.",
+     "latex": "C=-\\tfrac2{25}"
+    },
+    {
+     "explanation": "**Invert.** $\\frac{1}{2s-1}=\\frac12\\cdot\\frac1{s-1/2}$ and $\\frac{1}{(s+2)^3}\\to\\frac12t^2e^{-2t}$.",
+     "latex": "y=-\\tfrac{96}{125}e^{t/2}+\\tfrac{96}{125}e^{-2t}-\\tfrac{2}{25}te^{-2t}-\\tfrac1{10}t^2e^{-2t}"
+    },
+    {
+     "explanation": "**Check:** $y(0)=0$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=-\\tfrac{96}{125}e^{t/2}+\\tfrac{96}{125}e^{-2t}-\\tfrac{2}{25}te^{-2t}-\\tfrac1{10}t^2e^{-2t}$",
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "d1518a05-8bdb-4269-95b5-ba4cf90ce477"
+    },
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "a925c71b-5c1f-4531-8b36-9715b64a4d23"
+    },
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "311ea34c-c523-4291-9d78-0e2b66862821"
+    }
+   ],
+   "id": "d4f62c77-2bc7-5f28-bde6-306b1ab996c9"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "E · Steps and delays",
+   "citations": [],
+   "id": "2a76c7a6-ba94-56f8-9a2e-4502a709220b"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Understand the picture, then drill** · 45 min.",
+   "citations": [],
+   "id": "e6ee8054-65ba-51a3-be36-753dc576cfb5"
+  },
+  {
+   "type": "paragraph",
+   "text": "**The step** $u(t-a)$ is a switch: $0$ before $t=a$, $1$ after.",
+   "citations": [],
+   "id": "a7c9c457-09ef-5f11-809a-95c1068fe220"
+  },
+  {
+   "type": "equation",
+   "latex": "u(t-a)=\\begin{cases}0, & t<a \\\\ 1, & t>a\\end{cases}",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "f17fa2b4-5639-4211-be47-873d27ac9f41"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "c3c2267e-c6cc-4ecc-ae8b-cafa6b4dce26"
+    }
+   ],
+   "id": "76137317-916f-5447-81b3-737459740226"
+  },
+  {
+   "type": "paragraph",
+   "text": "**A window** switches on at $a$ and off at $b$: $u(t-a)-u(t-b)$.",
+   "citations": [],
+   "id": "954258c3-9b06-5c65-9b69-2d1df05035fa"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "E1 · Write a piecewise input with steps",
+   "citations": [],
+   "id": "35d4fd12-6c27-5b94-bb60-f43e98a5157c"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Jumps method (flat pieces):** start at $0$ and walk left to right. At each jump, add (size of jump)$\\cdot u(t-\\text{where})$.",
+   "citations": [],
+   "id": "97d502a4-59b2-5ecd-9c5a-62317f4cc244"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 13 · ★ The input of Lecture Example 8.2",
+   "prompt": "Write $f(t)=1$ for $0<t<1$, $-1$ for $1<t<2$, $0$ for $t>2$ with steps.",
+   "steps": [
+    {
+     "explanation": "**Jumps:** up $1$ at $t=0$, down $2$ at $t=1$, up $1$ at $t=2$.",
+     "latex": "f(t)=u(t)-2u(t-1)+u(t-2)"
+    },
+    {
+     "explanation": "**Check** each interval: $1$, then $1-2=-1$, then $1-2+1=0$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle f(t)=u(t)-2u(t-1)+u(t-2)$",
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "633d9ed5-ead2-4306-aa8d-07993806448a"
+    }
+   ],
+   "id": "77d7d135-6136-5096-9fb3-9fd0bf79138e"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Windows method (any pieces):** multiply each formula by its window, then add. $f=t$ on $(0,2)$ and $2$ after is $t\\,[u(t)-u(t-2)]+2\\,u(t-2)$.",
+   "citations": [],
+   "id": "10661028-54d9-5544-8112-3b117087d482"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "E2 · The delay rule",
+   "citations": [],
+   "id": "f9d89a4c-9ac1-5a86-a5e9-af469d61219c"
+  },
+  {
+   "type": "paragraph",
+   "text": "A copy of $f$ that starts $a$ seconds late gets a factor $e^{-as}$.",
+   "citations": [],
+   "id": "499d58f3-bb8e-54db-99a7-9cccfd73001f"
+  },
+  {
+   "type": "equation",
+   "latex": "f(t-a)\\,u(t-a)\\ \\longleftrightarrow\\ e^{-as}F(s)",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "fa8c1ab5-a03c-41cc-97bf-22b0d58c7082"
+    }
+   ],
+   "id": "b08eabd2-2f51-528e-b308-22d2d576e4e8"
+  },
+  {
+   "type": "paragraph",
+   "text": "```graph\ntitle \"Slide the delay $a$\"\nx -0.5 8 label=\"$t$\" height=240\ny -0.2 1.2\nslider a 0 4 2 step=0.5 label=\"$a$\"\ncurve \"exp(-x)*step(x)\" color=0 dash label=\"$e^{-t}u(t)$\"\ncurve \"step(x-a)*exp(-(x-a))\" color=1 label=\"$e^{-(t-a)}u(t-a)$\"\ncaption \"Same shape, started $a$ seconds later. In $s$, that is just a factor $e^{-as}$.\"\n```",
+   "citations": [],
+   "id": "389242b2-942c-5f4c-992e-ab3cfaccfb02"
+  },
+  {
+   "type": "paragraph",
+   "text": "**The catch:** every $t$ inside must appear as $(t-a)$, with the same $a$ as the step.",
+   "citations": [],
+   "id": "b775770d-28c7-5af3-9c7c-0f247d90ec59"
+  },
+  {
+   "type": "list",
+   "items": [
+    "$4u(t-3)\\to\\dfrac{4e^{-3s}}{s}$. A constant has no $t$ to fix.",
+    "$(t-2)\\,u(t-2)\\to\\dfrac{e^{-2s}}{s^2}$. Already in the right form.",
+    "$t\\,u(t-2)$: rewrite $t=(t-2)+2$ first, giving $e^{-2s}\\left(\\dfrac1{s^2}+\\dfrac2s\\right)$."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "f617bf80-da06-560b-87df-14a9c0e3d65d"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Shortcut for $g(t)\\,u(t-a)$:** replace $t$ by $t+a$ in $g$, transform, then multiply by $e^{-as}$. For $t\\,u(t-2)$: $g(t+2)=t+2\\to\\frac1{s^2}+\\frac2s$, times $e^{-2s}$.",
+   "citations": [],
+   "id": "a2b979b4-c291-57a5-aff7-4ec29325885d"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 14 · W7 Practice 2 · A delayed exponential",
+   "prompt": "Find $\\mathcal L\\{-20e^{-5(t-2)}u(t-2)\\}$.",
+   "steps": [
+    {
+     "explanation": "**Check the form.** Every $t$ is already $(t-2)$, matching $u(t-2)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Transform the shape** without the delay.",
+     "latex": "-20e^{-5t}\\to\\frac{-20}{s+5}"
+    },
+    {
+     "explanation": "**Add the delay** factor $e^{-2s}$.",
+     "latex": "F(s)=\\frac{-20e^{-2s}}{s+5}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=-\\frac{20e^{-2s}}{s+5}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "be26a0fe-b395-4749-a1eb-bf1e1f34690d"
+    }
+   ],
+   "id": "b500c522-eab9-5ac5-a624-879999bdd96b"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Backward:** an $e^{-as}$ in $Y$ means: invert without it, then replace $t$ by $t-a$ and multiply by $u(t-a)$.",
+   "citations": [],
+   "id": "3d09dd87-e724-5b35-ba21-2418dda6f190"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 15 · Invert $\\frac{3e^{-2s}}{(s+4)^2}$",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{3e^{-2s}}{(s+4)^2}\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "**Ignore** $e^{-2s}$ and invert.",
+     "latex": "\\frac{3}{(s+4)^2}\\to3te^{-4t}"
+    },
+    {
+     "explanation": "**Delay by 2:** every $t\\to t-2$, times $u(t-2)$.",
+     "latex": "3(t-2)e^{-4(t-2)}u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle 3(t-2)e^{-4(t-2)}u(t-2)$",
+   "citations": [],
+   "id": "51534326-77e9-5ee1-bd6e-3e15e7f844b4"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "E3 · Shortcut for straight-line graphs: jumps and corners",
+   "citations": [],
+   "id": "c7651637-a8e8-5a90-af09-ae75d5b86109"
+  },
+  {
+   "type": "paragraph",
+   "text": "For a graph made of flat and sloped straight pieces, read two things off the graph:",
+   "citations": [],
+   "id": "59b7a8fb-4aee-5d66-bc1e-6cb71095b32f"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Jump** of size $K$ at $t=a$ gives $\\dfrac{K e^{-as}}{s}$.",
+    "**Corner** where the slope changes by $m$ at $t=a$ gives $\\dfrac{m e^{-as}}{s^2}$."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "c17ac26e-9597-5fc8-b337-38cff0e75e92"
+  },
+  {
+   "type": "paragraph",
+   "text": "A jump is a step ($\\frac1s$). A corner starts a ramp ($\\frac1{s^2}$).",
+   "citations": [],
+   "id": "a38f59ff-caf0-554f-9bf5-00aa390acd24"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 16 · ★ Lecture Example 9.2 · Trapezoid",
+   "prompt": "$f$ rises from $0$ to $10$ on $0<t<2$, stays at $10$ until $t=6$, then falls to $0$ at $t=8$. Find $F(s)$.",
+   "steps": [
+    {
+     "explanation": "**Slopes** of the pieces: $5$, then $0$, then $-5$, then $0$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Corners:** the slope changes by $+5$ at $0$, $-5$ at $2$, $-5$ at $6$, $+5$ at $8$. No jumps.",
+     "latex": "f=5t\\,u(t)-5(t-2)u(t-2)-5(t-6)u(t-6)+5(t-8)u(t-8)"
+    },
+    {
+     "explanation": "**Transform** each corner with $\\frac{me^{-as}}{s^2}$.",
+     "latex": "F(s)=\\frac{5}{s^2}\\left(1-e^{-2s}-e^{-6s}+e^{-8s}\\right)"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{5}{s^2}\\left(1-e^{-2s}-e^{-6s}+e^{-8s}\\right)$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "67e887f8-8925-4681-94bf-c96168c36720"
+    }
+   ],
+   "id": "0168face-05b1-5f6e-8bbe-94251b89109d"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "E · Practice",
+   "citations": [],
+   "id": "75e22987-6f51-531c-bcbc-a7f12c82c4ce"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 29 · A flat pulse",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "$f(t)=3$ for $0<t<2$ and $0$ after. Write it with steps and find $F(s)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Jumps:** up $3$ at $0$, down $3$ at $2$.",
+     "latex": "f=3u(t)-3u(t-2)"
+    },
+    {
+     "explanation": "**Transform.**",
+     "latex": "F(s)=\\frac{3\\left(1-e^{-2s}\\right)}{s}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{3(1-e^{-2s})}{s}$",
+   "citations": [],
+   "id": "9a9801b7-0718-5382-9c87-624857d22cce"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 30 · A switch versus a pulse",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find the transforms of $4u(t-3)$ and of a pulse of height $4$ from $t=3$ to $t=5$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Switch:** $\\frac4s$, delayed by $3$.",
+     "latex": "\\frac{4e^{-3s}}s"
+    },
+    {
+     "explanation": "**Pulse:** $4[u(t-3)-u(t-5)]$.",
+     "latex": "\\frac{4\\left(e^{-3s}-e^{-5s}\\right)}{s}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{4e^{-3s}}s,\\quad \\frac{4(e^{-3s}-e^{-5s})}{s}$",
+   "citations": [],
+   "id": "4e2ade00-6915-5f6e-8d06-42a77fb9cfb9"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 31 · Transform $t\\,u(t-1)$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{t\\,u(t-1)\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Rewrite** $t=(t-1)+1$.",
+     "latex": "(t-1)u(t-1)+u(t-1)"
+    },
+    {
+     "explanation": "**Transform** each with the delay rule.",
+     "latex": "e^{-s}\\left(\\frac1{s^2}+\\frac1s\\right)"
+    }
+   ],
+   "answer": "$\\displaystyle e^{-s}\\left(\\frac1{s^2}+\\frac1s\\right)$",
+   "citations": [],
+   "id": "e790e24b-75b2-51f0-b2aa-743174520114"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 32 · Invert $\\frac{e^{-3s}}{s+1}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{e^{-3s}}{s+1}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Ignore** $e^{-3s}$: $\\frac{1}{s+1}\\to e^{-t}$.",
+     "latex": "e^{-t}"
+    },
+    {
+     "explanation": "**Delay by 3.**",
+     "latex": "e^{-(t-3)}u(t-3)"
+    }
+   ],
+   "answer": "$\\displaystyle e^{-(t-3)}u(t-3)$",
+   "citations": [],
+   "id": "f184cb97-3b6f-5948-8fbc-97af66995981"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 33 · Invert $\\frac{1-e^{-2s}}{s^2}$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L^{-1}\\left\\{\\dfrac{1-e^{-2s}}{s^2}\\right\\}$ and describe the graph.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\frac1{s^2}\\to t$. The second piece is the same ramp, delayed by 2.",
+     "latex": "t\\,u(t)-(t-2)u(t-2)"
+    },
+    {
+     "explanation": "**Graph:** a ramp up to $2$ at $t=2$, then flat at $2$ (the second ramp cancels the slope).",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle t\\,u(t)-(t-2)u(t-2)$",
+   "citations": [],
+   "id": "264bff7e-5d84-59d5-afcf-5f8a0ea8c434"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 34 · ★ Lecture Example 9.1 · Triangle wave",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "$f$ rises from $(0,0)$ to $(1,2)$, falls through $(2,0)$ to $(3,-2)$, then rises to $(4,0)$, and is $0$ after. Find $F(s)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Slopes:** $2$ on $(0,1)$, $-2$ on $(1,3)$, $2$ on $(3,4)$, $0$ after.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Corners:** $+2$ at $0$, $-4$ at $1$, $+4$ at $3$, $-2$ at $4$.",
+     "latex": "f=2t\\,u(t)-4(t-1)u(t-1)+4(t-3)u(t-3)-2(t-4)u(t-4)"
+    },
+    {
+     "explanation": "**Transform.**",
+     "latex": "F(s)=\\frac{2-4e^{-s}+4e^{-3s}-2e^{-4s}}{s^2}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{2-4e^{-s}+4e^{-3s}-2e^{-4s}}{s^2}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "67e887f8-8925-4681-94bf-c96168c36720"
+    }
+   ],
+   "id": "0fe7e9e9-b8aa-5d7f-a7d0-82d3e3123c5e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 35 · ★ Lecture Example 9.3 · One cycle of a sine",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find the transform of $f(t)=10\\sin\\pi t\\,[u(t)-u(t-2)]$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Make the second piece delayed.** $\\sin(\\pi(t-2))=\\sin(\\pi t-2\\pi)=\\sin\\pi t$.",
+     "latex": "f=10\\sin(\\pi t)\\,u(t)-10\\sin\\big(\\pi(t-2)\\big)u(t-2)"
+    },
+    {
+     "explanation": "**Transform:** $\\sin\\pi t\\to\\frac{\\pi}{s^2+\\pi^2}$, then delay the second.",
+     "latex": "F(s)=\\frac{10\\pi\\left(1-e^{-2s}\\right)}{s^2+\\pi^2}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{10\\pi(1-e^{-2s})}{s^2+\\pi^2}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "343bd22e-012c-4152-b4f2-93483d2b5f23"
+    }
+   ],
+   "id": "654b4952-9507-5e53-a5ba-60934ae84c8c"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 36 · W7 Practice 5 · Three windows",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find $\\mathcal L\\{f\\}$ for $f(t)=(8t-8)[u(t-1)-u(t-2)]+(24-8t)[u(t-2)-u(t-4)]+(8t-40)[u(t-4)-u(t-5)]$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Picture it.** $0\\to8$ on $(1,2)$, $8\\to-8$ on $(2,4)$, $-8\\to0$ on $(4,5)$. No jumps.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Slopes:** $8$, $-8$, $8$, then $0$. **Corners:** $+8$ at $1$, $-16$ at $2$, $+16$ at $4$, $-8$ at $5$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Transform** each corner.",
+     "latex": "F(s)=\\frac{8e^{-s}-16e^{-2s}+16e^{-4s}-8e^{-5s}}{s^2}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{8\\left(e^{-s}-2e^{-2s}+2e^{-4s}-e^{-5s}\\right)}{s^2}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "cfb91078-b387-4d95-8169-9daf2d81b6f8"
+    }
+   ],
+   "id": "d4888435-9742-5fe1-a569-d902607c2ea7"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "F · Impulses",
+   "citations": [],
+   "id": "3df63085-ffdf-55e3-aab8-9395690b30a6"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Understand** · 15 min. Three facts, nothing else.",
+   "citations": [],
+   "id": "5399989c-c3f9-5bc8-85ee-4e631fb78c34"
+  },
+  {
+   "type": "paragraph",
+   "text": "$\\delta(t-a)$ is a **kick** at $t=a$: zero everywhere else, with area $1$. Think of a hammer hit.",
+   "citations": [],
+   "id": "bb66875d-9562-53d6-8953-5bd3310aee2f"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Fact 1, sifting:** inside an integral, $\\delta(t-a)$ picks out the value at $a$, if $a$ is inside the limits.",
+   "citations": [],
+   "id": "dc58247e-2e7d-5a4c-a376-365f11c7d73f"
+  },
+  {
+   "type": "equation",
+   "latex": "\\int_{-\\infty}^{\\infty}f(t)\\,\\delta(t-a)\\,dt=f(a)",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "84121210-fbf3-4b98-baba-ee844360a803"
+    }
+   ],
+   "id": "8ca45dc6-9736-5673-9174-eb14e560825c"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Fact 2, transform:**",
+   "citations": [],
+   "id": "fad22611-ea7d-595b-888d-57b61a421154"
+  },
+  {
+   "type": "equation",
+   "latex": "\\delta(t-a)\\ \\longleftrightarrow\\ e^{-as}",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "ee2923d6-8c82-43ef-84b1-ea03868ad303"
+    }
+   ],
+   "id": "4335296a-a632-58b9-8726-366f7de8dd43"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Fact 3:** the kick is the step’s slope, $\\delta(t)=\\frac{d}{dt}u(t)$. Part I uses this.",
+   "citations": [],
+   "id": "b3348ba5-55dc-5006-98b9-90bcd082019c"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 17 · W7 Practice 1(a) · Sift two kicks",
+   "prompt": "Evaluate $I=\\displaystyle\\int_{-2}^{4}(t^3+4)\\,[\\delta(t)+4\\delta(t-2)]\\,dt$.",
+   "steps": [
+    {
+     "explanation": "**Which kicks are inside** $[-2,4]$? Both, at $t=0$ and $t=2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Sift:** plug each kick’s time into $t^3+4$.",
+     "latex": "(0+4)+4(8+4)"
+    },
+    {
+     "explanation": "**Add.**",
+     "latex": "4+48=52"
+    }
+   ],
+   "answer": "$\\displaystyle I=52$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "be26a0fe-b395-4749-a1eb-bf1e1f34690d"
+    }
+   ],
+   "id": "30175d8f-714e-5273-ab8f-8ecec450d24e"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "F · Practice",
+   "citations": [],
+   "id": "99e90d89-6ab6-55e2-bc0c-6b7123489f32"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 37 · W7 Practice 1(b) · One kick is outside",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Evaluate $I=\\displaystyle\\int_{-3}^{4}t^2\\,[\\delta(t)+\\delta(t+2.5)+\\delta(t-5)]\\,dt$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Kick times:** $0$, $-2.5$, $5$. Only $0$ and $-2.5$ are inside $[-3,4]$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Sift** into $t^2$.",
+     "latex": "0^2+(-2.5)^2=6.25"
+    }
+   ],
+   "answer": "$\\displaystyle I=6.25$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "be26a0fe-b395-4749-a1eb-bf1e1f34690d"
+    }
+   ],
+   "id": "9ba2fdf6-0ff6-5b8c-b029-ac3c8cff34bb"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 38 · ★ Lecture Example 7.1 · A kick with $2t$ inside",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "If $f$ is continuous at $t=a/2$, find $\\displaystyle\\int_{-\\infty}^{\\infty}f(t)\\,\\delta(2t-a)\\,dt$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Substitute** $r=2t$, so $dt=\\frac12dr$.",
+     "latex": "\\frac12\\int_{-\\infty}^{\\infty}f\\!\\left(\\frac r2\\right)\\delta(r-a)\\,dr"
+    },
+    {
+     "explanation": "**Sift** at $r=a$.",
+     "latex": "\\frac12f\\!\\left(\\frac a2\\right)"
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac12f(a/2)$",
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "84121210-fbf3-4b98-baba-ee844360a803"
+    }
+   ],
+   "id": "3c8050fc-a80f-5aa4-a25b-1dad967ce965"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 39 · Kick versus switch",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{4\\delta(t-3)\\}$ and $\\mathcal L\\{4u(t-3)\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Kick:** $4e^{-3s}$. **Switch:** $\\frac{4e^{-3s}}{s}$. The switch has an extra $\\frac1s$.",
+     "latex": "4e^{-3s},\\quad\\frac{4e^{-3s}}{s}"
+    }
+   ],
+   "answer": "$\\displaystyle 4e^{-3s},\\quad\\frac{4e^{-3s}}{s}$",
+   "citations": [],
+   "id": "ca74ac4e-3bcf-53f9-bf50-f560dbe83762"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "G · ODEs with switches and kicks",
+   "citations": [],
+   "id": "aa7b81cb-e644-5e3e-ab97-e69205f55766"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Drill** · 45 min. Same recipe as Part D. New: keep each $e^{-as}$ with its piece and delay that piece at the end.",
+   "citations": [],
+   "id": "673cdc07-533b-56a8-abeb-1cd90c88f886"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Transform.** A step $u(t-a)$ gives $\\frac{e^{-as}}{s}$. A kick $\\delta(t-a)$ gives $e^{-as}$.",
+    "**Solve for Y.** Pull out the common fraction, like $Y=P(s)\\,(1-2e^{-s}+e^{-2s})$.",
+    "**Split** $P(s)$ only. Ignore the exponentials here.",
+    "**Invert** $P$ to get $p(t)$. Each $e^{-as}$ adds a delayed copy $p(t-a)\\,u(t-a)$.",
+    "**Check:** a step keeps $y$ and $y^\\prime$ smooth. A kick of size $J$ in $y^{\\prime\\prime}+\\dots$ makes $y^\\prime$ jump by $J$."
+   ],
+   "ordered": true,
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "d1518a05-8bdb-4269-95b5-ba4cf90ce477"
+    }
+   ],
+   "id": "81913670-9be3-51e3-9f6a-45a2f61f679e"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 18 · ★ Lecture Example 8.2 · A switched input",
+   "prompt": "Solve $y^{\\prime\\prime}+4y=f(t)$, $f=u(t)-2u(t-1)+u(t-2)$, with $y(0)=y^\\prime(0)=0$.",
+   "steps": [
+    {
+     "explanation": "**Transform.** Zero starting values. Each step gives $\\frac{e^{-as}}s$.",
+     "latex": "(s^2+4)Y=\\frac1s-\\frac{2e^{-s}}s+\\frac{e^{-2s}}s"
+    },
+    {
+     "explanation": "**Solve for Y** and pull out the common piece $P(s)$.",
+     "latex": "\\begin{gathered}Y=P(s)\\left(1-2e^{-s}+e^{-2s}\\right) \\\\ P(s)=\\frac{1}{s(s^2+4)}\\end{gathered}"
+    },
+    {
+     "explanation": "**Split** $P$ (done in C3).",
+     "latex": "P(s)=\\frac14\\cdot\\frac1s-\\frac14\\cdot\\frac{s}{s^2+4}"
+    },
+    {
+     "explanation": "**Invert** $P$.",
+     "latex": "p(t)=\\tfrac14\\left(1-\\cos2t\\right)"
+    },
+    {
+     "explanation": "**Delay** one copy of $p$ per exponential.",
+     "latex": "y=p(t)u(t)-2p(t-1)u(t-1)+p(t-2)u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle y=\\tfrac14(1-\\cos2t)u(t)-\\tfrac12\\big(1-\\cos2(t-1)\\big)u(t-1)+\\tfrac14\\big(1-\\cos2(t-2)\\big)u(t-2)$",
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "633d9ed5-ead2-4306-aa8d-07993806448a"
+    },
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "cdefacb7-2f8f-4512-a4b3-5930ec596c30"
+    }
+   ],
+   "id": "5eb6d17f-cf4f-5bb6-bad1-4339c588e058"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 19 · ★ Lecture Example 8.3 · A kick",
+   "prompt": "Solve $y^{\\prime\\prime}+4y=\\delta(t-2\\pi)$ with $y(0)=0$, $y^\\prime(0)=-2$.",
+   "steps": [
+    {
+     "explanation": "**Transform.** $-y^\\prime(0)=+2$, and the kick gives $e^{-2\\pi s}$.",
+     "latex": "s^2Y+2+4Y=e^{-2\\pi s}"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=-\\frac{2}{s^2+4}+\\frac{e^{-2\\pi s}}{s^2+4}"
+    },
+    {
+     "explanation": "**Invert.** $\\frac{1}{s^2+4}=\\frac12\\cdot\\frac{2}{s^2+4}\\to\\frac12\\sin2t$. Delay the second piece by $2\\pi$.",
+     "latex": "y=-\\sin2t+\\tfrac12\\sin\\big(2(t-2\\pi)\\big)u(t-2\\pi)"
+    },
+    {
+     "explanation": "**Simplify:** $\\sin(2t-4\\pi)=\\sin2t$.",
+     "latex": "y=-\\sin2t+\\tfrac12\\sin2t\\;u(t-2\\pi)"
+    },
+    {
+     "explanation": "**Check the kick:** the new piece starts with slope $\\frac12\\cdot2=1$, so $y^\\prime$ jumps by $1$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=-\\sin2t+\\tfrac12\\sin2t\\,u(t-2\\pi)$",
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "cdefacb7-2f8f-4512-a4b3-5930ec596c30"
+    },
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "8a6ef2c3-dce4-47e5-a725-e9a3b6bea4b6"
+    }
+   ],
+   "id": "a71125b7-1954-51c5-b127-7e53291c5030"
+  },
+  {
+   "type": "callout",
+   "tone": "warning",
+   "text": "**Don’t drop the $\\frac12$.** $\\frac{1}{s^2+4}$ is $\\frac12\\sin2t$, not $\\sin2t$. Always fix the number on top (Part A).",
+   "citations": [],
+   "id": "d7853447-3b1d-50f3-a7c9-146591ea8c89"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "G · Practice",
+   "citations": [],
+   "id": "faa96823-6a62-5721-afb2-c668f239bb4e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 40 · A kick, zero start",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+4y=6\\delta(t-3)$ with $y(0)=y^\\prime(0)=0$. How much does $y^\\prime$ jump?",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2+4)Y=6e^{-3s}"
+    },
+    {
+     "explanation": "**Invert** without the delay: $\\frac{6}{s^2+4}=3\\cdot\\frac{2}{s^2+4}\\to3\\sin2t$.",
+     "latex": "3\\sin2t"
+    },
+    {
+     "explanation": "**Delay by 3.**",
+     "latex": "y=3\\sin\\big(2(t-3)\\big)u(t-3)"
+    },
+    {
+     "explanation": "**Jump:** the slope at the start is $3\\cdot2=6$, the kick’s size ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=3\\sin\\big(2(t-3)\\big)u(t-3),\\ \\text{jump }6$",
+   "citations": [],
+   "id": "517dcaf4-15f1-510d-82a6-1004f39acfca"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 41 · W8 Practice 4 · A kick and a repeated root",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Solve $y^{\\prime\\prime}+4y^\\prime+4y=6\\delta(t-2)$ with $y(0)=y^\\prime(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s+2)^2Y=6e^{-2s}"
+    },
+    {
+     "explanation": "**Invert** without the delay.",
+     "latex": "\\frac{6}{(s+2)^2}\\to6te^{-2t}"
+    },
+    {
+     "explanation": "**Delay by 2.**",
+     "latex": "y=6(t-2)e^{-2(t-2)}u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle y=6(t-2)e^{-2(t-2)}u(t-2)$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "98f33c2e-8a0d-4522-8618-9fb6c31bb7a3"
+    }
+   ],
+   "id": "f453c87e-1df1-591b-92ca-14c0ad2ca5af"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 42 · Switch on, then off",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^\\prime+2y=6[u(t-1)-u(t-3)]$ with $y(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "sY-1+2Y=\\frac{6}{s}\\left(e^{-s}-e^{-3s}\\right)"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac1{s+2}+\\frac{6}{s(s+2)}\\left(e^{-s}-e^{-3s}\\right)"
+    },
+    {
+     "explanation": "**Split** the common piece: $\\frac{6}{s(s+2)}=\\frac3s-\\frac3{s+2}$.",
+     "latex": "g(t)=3\\left(1-e^{-2t}\\right)"
+    },
+    {
+     "explanation": "**Invert and delay.**",
+     "latex": "y=e^{-2t}+g(t-1)u(t-1)-g(t-3)u(t-3)"
+    }
+   ],
+   "answer": "$\\displaystyle y=e^{-2t}+3\\big(1-e^{-2(t-1)}\\big)u(t-1)-3\\big(1-e^{-2(t-3)}\\big)u(t-3)$",
+   "citations": [],
+   "id": "078fc79f-1bad-50d0-9b8c-434fb672adae"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 43 · Like W8 Practice 6 · A pulse on a spring",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Solve $X^{\\prime\\prime}+3X^\\prime+2X=F(t)$, where $F=2$ for $0<t<1$ and $0$ after, with $X(0)=X^\\prime(0)=0$. (The practice sheet uses letters $m,\\beta,k,F_0,T$. The steps are the same.)",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Write** $F$ with steps.",
+     "latex": "F=2u(t)-2u(t-1)"
+    },
+    {
+     "explanation": "**Transform and solve.**",
+     "latex": "X(s)=\\frac{2}{s(s+1)(s+2)}\\left(1-e^{-s}\\right)"
+    },
+    {
+     "explanation": "**Split:** $s=0$ gives $1$, $s=-1$ gives $-2$, $s=-2$ gives $1$.",
+     "latex": "g(t)=1-2e^{-t}+e^{-2t}"
+    },
+    {
+     "explanation": "**Invert and delay.**",
+     "latex": "X=g(t)-g(t-1)u(t-1)"
+    }
+   ],
+   "answer": "$\\displaystyle X=\\left(1-2e^{-t}+e^{-2t}\\right)-\\left(1-2e^{-(t-1)}+e^{-2(t-1)}\\right)u(t-1)$",
+   "citations": [
+    {
+     "source_id": "c0832f39-32ba-4e73-9550-7f8a9db9939a",
+     "version": 1,
+     "chunk_id": "1398dab0-51fb-468d-acdc-9fb60ef9a480"
+    }
+   ],
+   "id": "d0c42f5f-0224-5a58-81d3-9cf5319f690c"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "H · Four more rules and a circuit",
+   "citations": [],
+   "id": "2a34cee7-6de4-54b3-8d32-8bc654d11edd"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Memorize** · 30 min. One line each. They show up in \"find the transform\" questions.",
+   "citations": [],
+   "id": "ffff821f-6192-59fa-a90b-381cc5d31ff3"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Rule",
+    "Time",
+    "Laplace"
+   ],
+   "rows": [
+    [
+     "Derivative",
+     "$f^\\prime(t)$",
+     "$sF(s)-f(0)$"
+    ],
+    [
+     "Integral",
+     "$\\int_0^t f(x)\\,dx$",
+     "$\\dfrac{F(s)}{s}$"
+    ],
+    [
+     "Times $t$",
+     "$t\\,f(t)$",
+     "$-\\dfrac{dF}{ds}$"
+    ],
+    [
+     "Final value",
+     "$\\lim_{t\\to\\infty}f(t)$",
+     "$\\lim_{s\\to0}sF(s)$"
+    ]
+   ],
+   "citations": [
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "0cdca10e-0bfc-45d7-9d19-5474ed453acf"
+    },
+    {
+     "source_id": "f4d2b3c2-50ef-4811-a285-af25f8d4c3ec",
+     "version": 1,
+     "chunk_id": "84118f95-007b-42d9-8b9c-35daaea080c1"
+    }
+   ],
+   "id": "88d0a726-4dbb-5b03-9f07-7f666babefb5"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H1 · Derivative of a known function",
+   "citations": [],
+   "id": "845d2c5e-5b36-5de0-8b10-5821c3040b16"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 20 · W7 Practice 3 · Differentiate a damped ramp",
+   "prompt": "Find $\\mathcal L\\left\\{\\dfrac{d}{dt}\\left(te^{-at}\\right)\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "**Transform** $f=te^{-at}$, and note $f(0)=0$.",
+     "latex": "F=\\frac1{(s+a)^2}"
+    },
+    {
+     "explanation": "**Derivative rule:** $sF-f(0)$.",
+     "latex": "\\frac{s}{(s+a)^2}"
+    },
+    {
+     "explanation": "**Check** by differentiating first: $e^{-at}-ate^{-at}\\to\\frac1{s+a}-\\frac a{(s+a)^2}=\\frac{s}{(s+a)^2}$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{s}{(s+a)^2}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "a5e5e7ca-7ee9-4dc8-b427-773cfa6a1fcd"
+    }
+   ],
+   "id": "eb6230b5-7f39-5d54-bec7-1bd14cc50419"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H2 · Integral from 0 to t",
+   "citations": [],
+   "id": "0b9bd587-49a3-56fa-ae15-2840ae00ce72"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 21 · W7 Practice 4 · Integrate an exponential",
+   "prompt": "Find $\\mathcal L\\left\\{\\displaystyle\\int_{0}^{t}e^{-ax}\\,dx\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "**Transform** the inside: $e^{-at}\\to\\frac1{s+a}$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Divide by $s$.**",
+     "latex": "\\frac{1}{s(s+a)}"
+    },
+    {
+     "explanation": "**Check:** the integral is $\\frac{1-e^{-at}}a\\to\\frac1a\\left(\\frac1s-\\frac1{s+a}\\right)=\\frac1{s(s+a)}$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle \\frac1{s(s+a)}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "a5e5e7ca-7ee9-4dc8-b427-773cfa6a1fcd"
+    }
+   ],
+   "id": "f54dddae-bbbf-57e3-8ee9-c034af8b061a"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H3 · Multiply by t",
+   "citations": [],
+   "id": "7282fa85-2aa6-58dd-ac53-5bc10fe3a8f0"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 22 · ★ Lecture Example 9.6 · $\\mathcal L\\{t\\cos\\omega t\\}$",
+   "prompt": "Find $\\mathcal L\\{t\\cos\\omega t\\}$.",
+   "steps": [
+    {
+     "explanation": "**Start** with $\\cos\\omega t\\to\\frac{s}{s^2+\\omega^2}$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Times $t$** means minus the $s$-derivative. Use the quotient rule.",
+     "latex": "-\\frac{(s^2+\\omega^2)-s(2s)}{(s^2+\\omega^2)^2}"
+    },
+    {
+     "explanation": "**Simplify.**",
+     "latex": "\\frac{s^2-\\omega^2}{(s^2+\\omega^2)^2}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{s^2-\\omega^2}{(s^2+\\omega^2)^2}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "11ef82a7-ccd1-48a2-b177-65575c438e5f"
+    }
+   ],
+   "id": "dbf053d9-3651-5876-b169-b6edcf84e3a5"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H4 · Final value (skim)",
+   "citations": [],
+   "id": "1b9e1fe5-8985-5b1d-89ac-74c811b17381"
+  },
+  {
+   "type": "paragraph",
+   "text": "Where does $f$ end up? Use $\\lim_{s\\to0}sF(s)$, but only if $f$ settles (every pole of $sF$ has a negative real part).",
+   "citations": [],
+   "id": "57ebf7b8-b986-55b8-b111-5f07af30b596"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Short example:** $F=\\frac{2}{s(s+2)}$ gives $sF=\\frac{2}{s+2}\\to1$. Indeed $f=1-e^{-2t}\\to1$.",
+   "citations": [],
+   "id": "37331e20-8ff4-5afd-9433-d4fe963a4bc2"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H5 · Laplace on a circuit",
+   "citations": [],
+   "id": "c9692981-f5d1-5843-9a8d-5b93bc543ae9"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 23 · ★ Lecture Example 9.7 · Parallel RLC",
+   "prompt": "A source $i(t)=1.2\\cos t$ A drives $R=1\\ \\Omega$, $L=1.6$ H and $C=0.625$ F in parallel from $t=0$, with no stored energy. Find $v(t)$.",
+   "steps": [
+    {
+     "explanation": "**KCL** at the top node: source current = resistor + inductor + capacitor.",
+     "latex": "i=\\frac vR+\\frac1L\\int_0^t v\\,d\\tau+C\\,v^\\prime"
+    },
+    {
+     "explanation": "**Transform.** The integral gives $\\frac{V}{s}$, and $v(0)=0$.",
+     "latex": "I(s)=V\\left(\\frac1R+\\frac1{Ls}+Cs\\right)"
+    },
+    {
+     "explanation": "**Solve for V.** $I=\\frac{1.2s}{s^2+1}$. Multiply top and bottom by $\\frac sC$.",
+     "latex": "V=\\frac{1.92s^2}{(s^2+1)(s^2+1.6s+1)}"
+    },
+    {
+     "explanation": "**Split.** Try $\\frac{As}{s^2+1}+\\frac{Ds}{s^2+1.6s+1}$. The $s^3$ terms need $D=-A$. Then the $s^2$ terms give $1.6A=1.92$, so $A=1.2$.",
+     "latex": "V=\\frac{1.2s}{s^2+1}-\\frac{1.2s}{s^2+1.6s+1}"
+    },
+    {
+     "explanation": "**Square:** $(s+0.8)^2+0.6^2$. Top: $1.2s=1.2(s+0.8)-0.96$, and $0.96=1.6\\cdot0.6$.",
+     "latex": "-1.2\\cdot\\frac{s+0.8}{(s+0.8)^2+0.36}+1.6\\cdot\\frac{0.6}{(s+0.8)^2+0.36}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "v=1.2\\cos t-1.2e^{-0.8t}\\cos0.6t+1.6e^{-0.8t}\\sin0.6t"
+    },
+    {
+     "explanation": "**Check:** $v(0)=1.2-1.2=0$ ✓ (no stored energy)",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle v=1.2\\cos t+e^{-0.8t}\\left(1.6\\sin0.6t-1.2\\cos0.6t\\right)$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "11ef82a7-ccd1-48a2-b177-65575c438e5f"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "b3a220ff-307f-44d3-a617-18f36513e18f"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "827c5675-3eed-4e0d-bcb4-0c4025c1bb70"
+    }
+   ],
+   "id": "54e7be78-2e93-5071-a5da-36c512aa87d3"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "text": "The prof wrote this as $1.2\\cos t+2e^{-0.8t}\\cos(0.6t-126.87^\\circ)$. Same answer: $2\\cos(\\theta-126.87^\\circ)=-1.2\\cos\\theta+1.6\\sin\\theta$. Completing the square avoids the complex numbers.",
+   "citations": [],
+   "id": "a33f2e57-331c-590f-bf3b-b1de3e06d73b"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H · Practice",
+   "citations": [],
+   "id": "c869caa0-cc90-5548-baef-681b4b0c1d9e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 44 · W7 Practice 6(a) · Derivative plus a shift",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find $\\mathcal L\\left\\{\\dfrac{d}{dt}\\left(e^{-at}\\sinh\\beta t\\right)\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform** $f=e^{-at}\\sinh\\beta t$ with the shift rule. $f(0)=0$.",
+     "latex": "F=\\frac{\\beta}{(s+a)^2-\\beta^2}"
+    },
+    {
+     "explanation": "**Derivative rule:** $sF-0$.",
+     "latex": "\\frac{\\beta s}{(s+a)^2-\\beta^2}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{\\beta s}{(s+a)^2-\\beta^2}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "cfb91078-b387-4d95-8169-9daf2d81b6f8"
+    }
+   ],
+   "id": "47898629-3772-5dbc-9826-447b4cf529cc"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 45 · W7 Practice 6(b) · Integral plus a shift",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find $\\mathcal L\\left\\{\\displaystyle\\int_{0}^{t}e^{-ax}\\cos\\omega x\\,dx\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform** the inside with the shift rule.",
+     "latex": "\\frac{s+a}{(s+a)^2+\\omega^2}"
+    },
+    {
+     "explanation": "**Divide by $s$.**",
+     "latex": "\\frac{s+a}{s\\left[(s+a)^2+\\omega^2\\right]}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{s+a}{s[(s+a)^2+\\omega^2]}$",
+   "citations": [
+    {
+     "source_id": "c60cbf2f-745b-40ae-8343-53c140f0d727",
+     "version": 1,
+     "chunk_id": "cfb91078-b387-4d95-8169-9daf2d81b6f8"
+    }
+   ],
+   "id": "2dbbc243-6668-5bec-9973-9010548401c8"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 46 · ★ Lecture Example 9.5 · Derivative of $e^{-at}\\cosh\\beta t$",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find $\\mathcal L\\left\\{\\dfrac{d}{dt}\\left[e^{-at}\\cosh\\beta t\\right]\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform** $f$ (Part B practice). Here $f(0)=1$.",
+     "latex": "F=\\frac{s+a}{(s+a)^2-\\beta^2}"
+    },
+    {
+     "explanation": "**Derivative rule:** $sF-1$.",
+     "latex": "\\frac{s(s+a)}{(s+a)^2-\\beta^2}-1"
+    },
+    {
+     "explanation": "**Common denominator.**",
+     "latex": "\\frac{\\beta^2-a(s+a)}{(s+a)^2-\\beta^2}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{\\beta^2-a(s+a)}{(s+a)^2-\\beta^2}$",
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "11ef82a7-ccd1-48a2-b177-65575c438e5f"
+    }
+   ],
+   "id": "b7e2b852-059b-5c6c-9757-455118cc749e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 47 · Transform $t\\sin2t$",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{t\\sin2t\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$\\sin2t\\to\\frac{2}{s^2+4}$. Times $t$: minus the derivative.",
+     "latex": "-\\frac{d}{ds}\\frac{2}{s^2+4}=\\frac{4s}{(s^2+4)^2}"
+    }
+   ],
+   "answer": "$\\displaystyle \\frac{4s}{(s^2+4)^2}$",
+   "citations": [],
+   "id": "4eec49cb-1483-5dec-a89a-b0df7220cca0"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "I · Convolution",
+   "citations": [],
+   "id": "99a0ff80-9ea8-5e5b-b6d3-085da41a4221"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Understand the idea, drill two question types** · 45 min.",
+   "citations": [],
+   "id": "1c4229d1-86fd-57f9-b88d-227161a34aa6"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Convolution** mixes two functions into a new one:",
+   "citations": [],
+   "id": "4e78cf4f-4592-5d41-9c48-6ecfbd8ff438"
+  },
+  {
+   "type": "equation",
+   "latex": "(f*g)(t)=\\int_0^t f(\\tau)\\,g(t-\\tau)\\,d\\tau",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "9a054990-dc1c-431f-9f4a-d15ef9cc255d",
+     "version": 1,
+     "chunk_id": "8a6ef2c3-dce4-47e5-a725-e9a3b6bea4b6"
+    }
+   ],
+   "id": "9d7489d6-b70d-5cdd-abaa-47c746800ebf"
+  },
+  {
+   "type": "paragraph",
+   "text": "**The key fact:** in $s$, convolution is just multiplication.",
+   "citations": [],
+   "id": "42be5039-e7a7-59bb-8843-79d790124f24"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{f*g\\}=F(s)\\,G(s)",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "edac9106-993e-4f45-a1ed-be64b5fd9964"
+    }
+   ],
+   "id": "a8236bdc-c992-5c97-b3eb-b035ba50fcc3"
+  },
+  {
+   "type": "paragraph",
+   "text": "It shows up in two kinds of questions:",
+   "citations": [],
+   "id": "3c5fe49e-8ec4-5b05-804b-f46d03a3abfb"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Invert a product \"by convolution\":** split $F(s)G(s)$, invert each, then do the integral.",
+    "**A system’s output:** given the **impulse response** $h(t)$ (output after one unit kick) and an input $x(t)$, the output is $y=x*h$, so $Y=X(s)H(s)$. $H(s)$ is called the **transfer function**."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "5767b508-bc97-5a99-a74b-a4132e937163"
+  },
+  {
+   "type": "solution",
+   "title": "Why does Y = XH? (optional)",
+   "text": "An input is a long row of tiny kicks. The kick at time $\\tau$ makes a copy of $h$ that starts at $\\tau$ and is scaled by $x(\\tau)$. Adding all the copies is the convolution integral. In $s$, each delay is a factor $e^{-s\\tau}$, and the sum becomes $X(s)H(s)$.",
+   "collapsed": true,
+   "id": "93c6793d-23ef-5d85-8b7a-508c7086c040",
+   "citations": []
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "I1 · Invert a product by convolution",
+   "citations": [],
+   "id": "dfe20414-f59c-573d-9f2b-c75437639e9f"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 24 · W9 Practice 1 · Invert by convolution",
+   "prompt": "Use convolution to find $\\mathcal L^{-1}\\left\\{\\dfrac{1}{s^2-4}\\right\\}$.",
+   "steps": [
+    {
+     "explanation": "**Split** into two simple factors.",
+     "latex": "\\frac{1}{s^2-4}=\\frac{1}{s-2}\\cdot\\frac{1}{s+2}"
+    },
+    {
+     "explanation": "**Invert** each.",
+     "latex": "f=e^{2t},\\quad g=e^{-2t}"
+    },
+    {
+     "explanation": "**Convolve:** $\\tau$ goes in $f$, $t-\\tau$ goes in $g$.",
+     "latex": "\\int_0^t e^{2\\tau}e^{-2(t-\\tau)}\\,d\\tau=e^{-2t}\\int_0^t e^{4\\tau}\\,d\\tau"
+    },
+    {
+     "explanation": "**Integrate.**",
+     "latex": "e^{-2t}\\cdot\\frac{e^{4t}-1}{4}=\\frac{e^{2t}-e^{-2t}}{4}"
+    },
+    {
+     "explanation": "**Check** with the table: $\\frac1{s^2-4}=\\frac12\\cdot\\frac2{s^2-4}\\to\\frac12\\sinh2t$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle \\tfrac12\\sinh2t$",
+   "citations": [
+    {
+     "source_id": "d83498ae-8bed-4609-afee-0451cc578faf",
+     "version": 1,
+     "chunk_id": "bc6dd45a-3827-4d6d-b14a-bc3699f04cce"
+    }
+   ],
+   "id": "cd2e83d1-8df6-5fff-b0e2-4e8bdaf89bda"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "I2 · Output of a system",
+   "citations": [],
+   "id": "da2da09d-f11d-594e-b7ad-16d82a72bfaf"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Fastest route:** multiply $X(s)H(s)$, split, invert. Write the integral only if the question asks for it.",
+   "citations": [],
+   "id": "96264676-d61b-5908-b481-fb29b8fa7e35"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 25 · W9 Practice 2 · Exponential impulse response",
+   "prompt": "A circuit has $h(t)=20e^{-2t}$ for $t\\ge0$. Find the output when the input is $20u(t)$ V.",
+   "steps": [
+    {
+     "explanation": "**Transform both.**",
+     "latex": "X=\\frac{20}{s},\\quad H=\\frac{20}{s+2}"
+    },
+    {
+     "explanation": "**Multiply.**",
+     "latex": "Y=\\frac{400}{s(s+2)}"
+    },
+    {
+     "explanation": "**Split:** $s=0$ gives $200$, $s=-2$ gives $-200$.",
+     "latex": "Y=\\frac{200}s-\\frac{200}{s+2}"
+    },
+    {
+     "explanation": "**Invert.**",
+     "latex": "y=200\\left(1-e^{-2t}\\right)"
+    },
+    {
+     "explanation": "**Same with the integral:** $\\int_0^t 20\\cdot20e^{-2(t-\\tau)}\\,d\\tau=200(1-e^{-2t})$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=200\\left(1-e^{-2t}\\right)\\ \\text{V}$",
+   "citations": [
+    {
+     "source_id": "d83498ae-8bed-4609-afee-0451cc578faf",
+     "version": 1,
+     "chunk_id": "bc6dd45a-3827-4d6d-b14a-bc3699f04cce"
+    }
+   ],
+   "id": "307e9099-9e34-5fa5-93d0-cd3394844d12"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "I3 · Inputs made of steps: the step-response trick",
+   "citations": [],
+   "id": "0bcb1d95-3576-5846-ac7b-af515571ab4b"
+  },
+  {
+   "type": "paragraph",
+   "text": "If the input is built from steps, don’t slide graphs past each other. Use the **step response** $p(t)$: the output when the input is $u(t)$.",
+   "citations": [],
+   "id": "d2cb501b-9c07-5fea-a48a-75d83cc8fb79"
+  },
+  {
+   "type": "equation",
+   "latex": "p(t)=\\int_0^t h(\\lambda)\\,d\\lambda",
+   "display": true,
+   "citations": [
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "a3229b76-ffa0-445f-b1a8-2df281324210"
+    }
+   ],
+   "id": "cd5a9ee4-e6a4-5d10-946a-c66cbd9bb853"
+  },
+  {
+   "type": "paragraph",
+   "text": "Then each step $K\\,u(t-a)$ in the input gives $K\\,p(t-a)$ in the output.",
+   "citations": [],
+   "id": "be9cb5a1-17d1-5b44-9618-7af0e4e68aeb"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 26 · ★ Pre-tutorial 8(b) · Staircase through a ramp",
+   "prompt": "Find $y=v*h$ for $v(t)=u(t)+u(t-2)-2u(t-5)$ and $h(t)=t\\,[u(t)-u(t-2)]$.",
+   "steps": [
+    {
+     "explanation": "**Read the steps** in $v$: $+1$ at $0$, $+1$ at $2$, $-2$ at $5$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Step response:** integrate $h$. It grows like $\\frac{t^2}2$ until $t=2$, then stays at $2$.",
+     "latex": "p(t)=\\begin{cases}0, & t<0 \\\\ t^2/2, & 0\\le t<2 \\\\ 2, & t\\ge2\\end{cases}"
+    },
+    {
+     "explanation": "**Add delayed copies**, one per step.",
+     "latex": "y=p(t)+p(t-2)-2p(t-5)"
+    },
+    {
+     "explanation": "**Evaluate** on each interval. A copy switches on at $2$ and at $5$, and each copy flattens $2$ s after it starts.",
+     "latex": "y=\\begin{cases}0, & t<0 \\\\ t^2/2, & 0\\le t<2 \\\\ 2+(t-2)^2/2, & 2\\le t<4 \\\\ 4, & 4\\le t<5 \\\\ 4-(t-5)^2, & 5\\le t<7 \\\\ 0, & t\\ge7\\end{cases}"
+    }
+   ],
+   "answer": "$\\displaystyle y=p(t)+p(t-2)-2p(t-5)\\ \\text{(six pieces above)}$",
+   "citations": [
+    {
+     "source_id": "d5348bae-9195-4934-b1a9-f6a1bfa43f4c",
+     "version": 1,
+     "chunk_id": "6799b33b-e857-4ffe-9ea3-0bac8b50d142"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "a3229b76-ffa0-445f-b1a8-2df281324210"
+    },
+    {
+     "source_id": "9d9ef846-9e89-4a8b-92c6-346be22065cc",
+     "version": 1,
+     "chunk_id": "9f7f26d8-127c-4bef-bfb1-289abf9b0182"
+    }
+   ],
+   "id": "80b9688a-7ed4-5100-b65f-8b08338eadd4"
+  },
+  {
+   "type": "paragraph",
+   "text": "```graph\ntitle \"Pre-tutorial 8: input $v$ and output $y=v*h$\"\nx -1 9 label=\"$t$\" height=260\ny -0.5 4.5\ncurve \"step(x)+step(x-2)-2*step(x-5)\" color=0 dash label=\"input $v(t)$\"\ncurve \"if(x<0,0,if(x<2,x^2/2,if(x<4,2+(x-2)^2/2,if(x<5,4,if(x<7,4-(x-5)^2,0)))))\" color=1 label=\"output $y(t)$\"\ncaption \"The output rises while the input is on, levels off at 4, and falls back to 0 two seconds after the input switches off.\"\n```",
+   "citations": [],
+   "id": "955c41f7-97d4-502c-b409-a8e38115bd5f"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "I · Practice",
+   "citations": [],
+   "id": "e6f154b3-6954-599e-be8f-d9e9eb888e8b"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 48 · Invert $\\frac{1}{s(s+1)}$ by convolution",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use convolution to find $\\mathcal L^{-1}\\left\\{\\dfrac{1}{s(s+1)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Split:** $\\frac1s\\to1$ and $\\frac1{s+1}\\to e^{-t}$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Convolve.**",
+     "latex": "\\int_0^t 1\\cdot e^{-(t-\\tau)}\\,d\\tau=1-e^{-t}"
+    }
+   ],
+   "answer": "$\\displaystyle 1-e^{-t}$",
+   "citations": [],
+   "id": "1e066a0d-88df-5ca2-aa82-308d4bc5e11e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 49 · W9 Practice 3 · Two squared factors",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Use convolution to find $\\mathcal L^{-1}\\left\\{\\dfrac{1}{s^2(s+1)^2}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Split:** $\\frac1{s^2}\\to t$ and $\\frac1{(s+1)^2}\\to te^{-t}$.",
+     "latex": "\\int_0^t (t-\\tau)\\,\\tau e^{-\\tau}\\,d\\tau"
+    },
+    {
+     "explanation": "**Expand** and use $\\int_0^t\\tau e^{-\\tau}d\\tau=1-(t+1)e^{-t}$ and $\\int_0^t\\tau^2e^{-\\tau}d\\tau=2-(t^2+2t+2)e^{-t}$.",
+     "latex": "t\\left[1-(t+1)e^{-t}\\right]-\\left[2-(t^2+2t+2)e^{-t}\\right]"
+    },
+    {
+     "explanation": "**Simplify.**",
+     "latex": "t-2+te^{-t}+2e^{-t}"
+    },
+    {
+     "explanation": "**Check** with partial fractions: $-\\frac2s+\\frac1{s^2}+\\frac2{s+1}+\\frac1{(s+1)^2}$ gives the same ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle t-2+(t+2)e^{-t}$",
+   "citations": [
+    {
+     "source_id": "d83498ae-8bed-4609-afee-0451cc578faf",
+     "version": 1,
+     "chunk_id": "70f851cc-5178-4f6f-a5f6-063a2f53c118"
+    }
+   ],
+   "id": "f2f61a9f-03e1-50df-bd6e-e41270bf8dee"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 50 · W9 Practice 4 · Two rectangular pulses",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "Find $y=x*h$ for $x=5[u(t)-u(t-20)]$ and $h=4[u(t)-u(t-5)]$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Multiply** in $s$.",
+     "latex": "Y=\\frac{5(1-e^{-20s})}{s}\\cdot\\frac{4(1-e^{-5s})}{s}=\\frac{20}{s^2}\\left(1-e^{-5s}-e^{-20s}+e^{-25s}\\right)"
+    },
+    {
+     "explanation": "**Invert:** each $\\frac{e^{-as}}{s^2}$ is a ramp starting at $a$.",
+     "latex": "y=20\\left[t\\,u(t)-(t-5)u(t-5)-(t-20)u(t-20)+(t-25)u(t-25)\\right]"
+    },
+    {
+     "explanation": "**Read the pieces.**",
+     "latex": "y=\\begin{cases}20t, & 0\\le t<5 \\\\ 100, & 5\\le t<20 \\\\ 500-20t, & 20\\le t<25 \\\\ 0, & t\\ge25\\end{cases}"
+    }
+   ],
+   "answer": "$\\displaystyle y=20t\\ (0\\le t<5),\\ 100\\ (5\\le t<20),\\ 500-20t\\ (20\\le t<25),\\ 0\\ \\text{after}$",
+   "citations": [
+    {
+     "source_id": "d83498ae-8bed-4609-afee-0451cc578faf",
+     "version": 1,
+     "chunk_id": "70f851cc-5178-4f6f-a5f6-063a2f53c118"
+    }
+   ],
+   "id": "c6e2d0cf-81bb-5e26-bd96-a2a4c6556684"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 51 · W9 Practice 5 · A pulse into a series RLC",
+   "difficulty": "intermediate",
+   "origin": "source",
+   "prompt": "A series circuit: source $v_i$, $4\\ \\Omega$, $400$ mH, then $100$ mF to ground. The output $v_o$ is across the capacitor. Find $v_o$ for $v_i=10[u(t)-u(t-0.1)]$ V, starting with no stored energy.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transfer function** by voltage division: $v_o$ is the capacitor’s share.",
+     "latex": "H(s)=\\frac{1/(Cs)}{R+Ls+1/(Cs)}=\\frac{1}{LCs^2+RCs+1}=\\frac{25}{(s+5)^2}"
+    },
+    {
+     "explanation": "**Step response:** invert $\\frac{H}{s}=\\frac{25}{s(s+5)^2}$. Cover-up gives $1$ and $-5$, and matching $s^2$ gives $-1$.",
+     "latex": "\\frac1s-\\frac1{s+5}-\\frac5{(s+5)^2}\\to g(t)=1-e^{-5t}-5te^{-5t}"
+    },
+    {
+     "explanation": "**Two steps in the input**, so two copies.",
+     "latex": "v_o=10\\left[g(t)-g(t-0.1)\\,u(t-0.1)\\right]"
+    }
+   ],
+   "answer": "$\\displaystyle v_o=10\\left[g(t)-g(t-0.1)u(t-0.1)\\right],\\ g=1-e^{-5t}-5te^{-5t}$",
+   "citations": [
+    {
+     "source_id": "d83498ae-8bed-4609-afee-0451cc578faf",
+     "version": 1,
+     "chunk_id": "0dccddf1-678c-4bc2-94d7-c2c2730807ff"
+    }
+   ],
+   "id": "4b8e0929-0ec2-5de6-ac8f-e1a70dbdc1aa"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it 52 · A pulse through an exponential",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find the output for $h(t)=e^{-t}u(t)$ and $x(t)=u(t)-u(t-2)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Step response:** $p=\\int_0^t e^{-\\lambda}d\\lambda=1-e^{-t}$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**One copy per step.**",
+     "latex": "y=p(t)u(t)-p(t-2)u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle y=\\left(1-e^{-t}\\right)u(t)-\\left(1-e^{-(t-2)}\\right)u(t-2)$",
+   "citations": [],
+   "id": "4e458105-fcba-5913-a90e-6dd3633cb3d3"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "J · Final run",
+   "citations": [],
+   "id": "0edad28b-5445-5883-b0d9-d62d6de245d7"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "text": "**Exam conditions:** closed book, Casio 991 only. First write the table and rules from memory (3 min). Then do these without opening a solution. Check your work only at the end.",
+   "citations": [],
+   "id": "3bfba95c-72ab-5533-8f9b-15e218e620b4"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Every Laplace question is one of these:**",
+   "citations": [],
+   "id": "007b5481-7199-5441-b1a4-27ef55f6a553"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Type",
+    "You see",
+    "The move"
+   ],
+   "rows": [
+    [
+     "Transform",
+     "$f(t)$, find $F(s)$",
+     "Table + rules ([A](#a), [B](#b), [E](#e), [H](#h))"
+    ],
+    [
+     "Invert",
+     "$F(s)$, find $f(t)$",
+     "Partial fractions + table ([C](#c))"
+    ],
+    [
+     "Solve an ODE",
+     "$y^{\\prime\\prime}+\\dots$ with $y(0)$, $y^\\prime(0)$",
+     "5-step recipe ([D](#d))"
+    ],
+    [
+     "Switch or kick",
+     "$u(t-a)$ or $\\delta(t-a)$ on the right",
+     "Recipe + delayed copies ([G](#g))"
+    ],
+    [
+     "Convolution",
+     "$h$ and $x$, or \"use convolution\"",
+     "$Y=XH$ or the integral ([I](#i))"
+    ],
+    [
+     "Sifting",
+     "$\\int f(t)\\,\\delta(t-a)\\,dt$",
+     "Plug in the kick times ([F](#f))"
+    ]
+   ],
+   "citations": [],
+   "id": "3117412c-5abe-5c78-92ba-8a35a995ee25"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 1 · Transforms",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find:\n\n**(a)** $\\mathcal L\\{3e^{-2t}\\cos4t+t^2\\}$\n\n**(b)** $\\mathcal L\\{(t-1)u(t-1)\\}$\n\n**(c)** $\\mathcal L\\{\\delta(t-4)\\}$",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**(a)** Shift rule on cos, table on $t^2$.",
+     "latex": "\\frac{3(s+2)}{(s+2)^2+16}+\\frac{2}{s^3}"
+    },
+    {
+     "explanation": "**(b)** Already delayed: $t\\to\\frac1{s^2}$, times $e^{-s}$.",
+     "latex": "\\frac{e^{-s}}{s^2}"
+    },
+    {
+     "explanation": "**(c)** A kick at $4$.",
+     "latex": "e^{-4s}"
+    }
+   ],
+   "answer": "$\\displaystyle \\text{(a) }\\frac{3(s+2)}{(s+2)^2+16}+\\frac2{s^3}\\quad\\text{(b) }\\frac{e^{-s}}{s^2}\\quad\\text{(c) }e^{-4s}$",
+   "citations": [],
+   "id": "12319492-d806-5609-8eb7-f57118cbd63c"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 2 · Inverses",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Invert:\n\n**(a)** $\\dfrac{s+9}{(s+1)(s+3)}$\n\n**(b)** $\\dfrac{3s+1}{s^2+2s+5}$\n\n**(c)** $\\dfrac{e^{-2s}}{s(s+1)}$",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**(a)** Cover-up: $s=-1$ gives $\\frac82=4$, $s=-3$ gives $\\frac6{-2}=-3$.",
+     "latex": "4e^{-t}-3e^{-3t}"
+    },
+    {
+     "explanation": "**(b)** The bottom is $(s+1)^2+4$. The top is $3(s+1)-2$, and sin needs a $2$ on top, so its coefficient is $-1$.",
+     "latex": "3e^{-t}\\cos2t-e^{-t}\\sin2t"
+    },
+    {
+     "explanation": "**(c)** $\\frac1{s(s+1)}=\\frac1s-\\frac1{s+1}\\to1-e^{-t}$, then delay by $2$.",
+     "latex": "\\left(1-e^{-(t-2)}\\right)u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle \\text{(a) }4e^{-t}-3e^{-3t}\\quad\\text{(b) }3e^{-t}\\cos2t-e^{-t}\\sin2t\\quad\\text{(c) }\\big(1-e^{-(t-2)}\\big)u(t-2)$",
+   "citations": [],
+   "id": "d05699aa-55ad-55f6-9fd2-180019c1c2d6"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 3 · A repeated root",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+6y^\\prime+9y=0$ with $y(0)=2$, $y^\\prime(0)=-1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2Y-2s+1)+6(sY-2)+9Y=0"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{2s+11}{(s+3)^2}"
+    },
+    {
+     "explanation": "**Rewrite the top:** $2s+11=2(s+3)+5$.",
+     "latex": "\\frac{2}{s+3}+\\frac{5}{(s+3)^2}"
+    },
+    {
+     "explanation": "**Invert and check.** $y(0)=2$ ✓, $y^\\prime(0)=-6+5=-1$ ✓",
+     "latex": "y=2e^{-3t}+5te^{-3t}"
+    }
+   ],
+   "answer": "$\\displaystyle y=2e^{-3t}+5te^{-3t}$",
+   "citations": [],
+   "id": "35afa965-269b-54ec-9705-dab145d3ec13"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 4 · A constant input",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+y=2$ with $y(0)=0$, $y^\\prime(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "s^2Y-1+Y=\\frac2s"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{2}{s(s^2+1)}+\\frac1{s^2+1}"
+    },
+    {
+     "explanation": "**Split:** $\\frac{2}{s(s^2+1)}=\\frac2s-\\frac{2s}{s^2+1}$.",
+     "latex": "Y=\\frac2s-\\frac{2s}{s^2+1}+\\frac1{s^2+1}"
+    },
+    {
+     "explanation": "**Invert.** Check: $y(0)=0$ ✓, $y^\\prime(0)=1$ ✓",
+     "latex": "y=2-2\\cos t+\\sin t"
+    }
+   ],
+   "answer": "$\\displaystyle y=2-2\\cos t+\\sin t$",
+   "citations": [],
+   "id": "b8d0dd7f-da8b-5792-a914-1ddd34133e5d"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 5 · A delayed switch",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+3y^\\prime+2y=2u(t-1)$ with $y(0)=y^\\prime(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "(s^2+3s+2)Y=\\frac{2e^{-s}}{s}"
+    },
+    {
+     "explanation": "**Split** $P=\\frac{2}{s(s+1)(s+2)}$: $s=0$ gives $1$, $s=-1$ gives $-2$, $s=-2$ gives $1$.",
+     "latex": "p(t)=1-2e^{-t}+e^{-2t}"
+    },
+    {
+     "explanation": "**Delay by 1.**",
+     "latex": "y=\\left(1-2e^{-(t-1)}+e^{-2(t-1)}\\right)u(t-1)"
+    }
+   ],
+   "answer": "$\\displaystyle y=\\left(1-2e^{-(t-1)}+e^{-2(t-1)}\\right)u(t-1)$",
+   "citations": [],
+   "id": "6fea8d43-00db-5013-8253-12bd96a455cc"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 6 · A kick with a starting value",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Solve $y^{\\prime\\prime}+9y=3\\delta(t-1)$ with $y(0)=1$, $y^\\prime(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform.**",
+     "latex": "s^2Y-s+9Y=3e^{-s}"
+    },
+    {
+     "explanation": "**Solve for Y.**",
+     "latex": "Y=\\frac{s}{s^2+9}+\\frac{3e^{-s}}{s^2+9}"
+    },
+    {
+     "explanation": "**Invert.** $\\frac{3}{s^2+9}\\to\\sin3t$, delayed by $1$.",
+     "latex": "y=\\cos3t+\\sin\\big(3(t-1)\\big)u(t-1)"
+    },
+    {
+     "explanation": "**Check:** $y^\\prime$ jumps by $3$ at $t=1$, the kick’s size ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=\\cos3t+\\sin\\big(3(t-1)\\big)u(t-1)$",
+   "citations": [],
+   "id": "596d5d23-0d9a-560a-b9a3-5a1311ad5d35"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 7 · First order with a kick",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y^\\prime+y=\\delta(t-2)$ with $y(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Transform and solve.**",
+     "latex": "Y=\\frac{e^{-2s}}{s+1}"
+    },
+    {
+     "explanation": "**Invert and delay.**",
+     "latex": "y=e^{-(t-2)}u(t-2)"
+    }
+   ],
+   "answer": "$\\displaystyle y=e^{-(t-2)}u(t-2)$",
+   "citations": [],
+   "id": "c2560dfc-f5dc-5711-b82a-1b972727fd0d"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 8 · System output",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "A system has $h(t)=2e^{-3t}u(t)$. Find the output for the input $u(t)$:\n\n**(a)** with Laplace\n\n**(b)** with the convolution integral",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**(a)** $Y=\\frac1s\\cdot\\frac2{s+3}$. Cover-up: $\\frac23$ and $-\\frac23$.",
+     "latex": "y=\\tfrac23\\left(1-e^{-3t}\\right)"
+    },
+    {
+     "explanation": "**(b)** $\\int_0^t 2e^{-3(t-\\tau)}\\,d\\tau=\\frac23\\left(1-e^{-3t}\\right)$ ✓",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=\\tfrac23\\left(1-e^{-3t}\\right)$",
+   "citations": [],
+   "id": "f9f24a40-e7f3-5a8e-a126-a35892dac86e"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 9 · Invert by convolution",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "Use convolution to find $\\mathcal L^{-1}\\left\\{\\dfrac{1}{s(s^2+1)}\\right\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Split:** $\\frac1s\\to1$ and $\\frac1{s^2+1}\\to\\sin t$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Convolve.**",
+     "latex": "\\int_0^t\\sin(t-\\tau)\\,d\\tau=\\big[\\cos(t-\\tau)\\big]_0^t=1-\\cos t"
+    }
+   ],
+   "answer": "$\\displaystyle 1-\\cos t$",
+   "citations": [],
+   "id": "c508ff34-83d0-554e-b3c6-8361476cd3d8"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 10 · Sifting",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Evaluate $\\displaystyle\\int_0^3 e^{t}\\,[\\delta(t-1)+2\\delta(t-4)]\\,dt$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Only $t=1$ is inside $[0,3]$.",
+     "latex": "e^1=e"
+    }
+   ],
+   "answer": "$\\displaystyle e$",
+   "citations": [],
+   "id": "a8673a22-2b0e-5fb3-97dc-5128a928e382"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final 11 · Ramp that levels off",
+   "difficulty": "intermediate",
+   "origin": "original",
+   "prompt": "$f(t)=t$ for $0<t<2$ and $f(t)=2$ after. Write $f$ with steps and find $F(s)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Corners:** slope $+1$ at $0$, slope change $-1$ at $2$. No jumps.",
+     "latex": "f=t\\,u(t)-(t-2)u(t-2)"
+    },
+    {
+     "explanation": "**Transform.**",
+     "latex": "F(s)=\\frac{1-e^{-2s}}{s^2}"
+    }
+   ],
+   "answer": "$\\displaystyle F(s)=\\frac{1-e^{-2s}}{s^2}$",
+   "citations": [],
+   "id": "85b786ee-f0eb-51af-b38d-67cd57ed0f65"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "K · Cheat sheet to memorize",
+   "citations": [],
+   "id": "d33edc48-9e7c-5baa-ac4f-087278456ecf"
+  },
+  {
+   "type": "paragraph",
+   "text": "Copy this onto paper from memory until you can do it in 3 minutes.",
+   "citations": [],
+   "id": "377e90b4-1401-5968-8c62-85e9efabcc71"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Time",
+    "Laplace",
+    "Time",
+    "Laplace"
+   ],
+   "rows": [
+    [
+     "$1$",
+     "$\\dfrac1s$",
+     "$\\cos\\omega t$",
+     "$\\dfrac{s}{s^2+\\omega^2}$"
+    ],
+    [
+     "$t^n$",
+     "$\\dfrac{n!}{s^{n+1}}$",
+     "$\\sin\\omega t$",
+     "$\\dfrac{\\omega}{s^2+\\omega^2}$"
+    ],
+    [
+     "$e^{-at}$",
+     "$\\dfrac1{s+a}$",
+     "$\\cosh\\beta t$",
+     "$\\dfrac{s}{s^2-\\beta^2}$"
+    ],
+    [
+     "$\\delta(t-a)$",
+     "$e^{-as}$",
+     "$\\sinh\\beta t$",
+     "$\\dfrac{\\beta}{s^2-\\beta^2}$"
+    ]
+   ],
+   "citations": [],
+   "id": "0938f64b-65f3-51f7-88d0-c1997ccc85be"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Rule",
+    "Time",
+    "Laplace"
+   ],
+   "rows": [
+    [
+     "Shift in $s$",
+     "$e^{-at}f(t)$",
+     "$F(s+a)$"
+    ],
+    [
+     "Delay",
+     "$f(t-a)\\,u(t-a)$",
+     "$e^{-as}F(s)$"
+    ],
+    [
+     "First derivative",
+     "$y^\\prime$",
+     "$sY-y(0)$"
+    ],
+    [
+     "Second derivative",
+     "$y^{\\prime\\prime}$",
+     "$s^2Y-s\\,y(0)-y^\\prime(0)$"
+    ],
+    [
+     "Integral",
+     "$\\int_0^t f$",
+     "$F/s$"
+    ],
+    [
+     "Times $t$",
+     "$t\\,f(t)$",
+     "$-F^\\prime(s)$"
+    ],
+    [
+     "Convolution",
+     "$f*g$",
+     "$F(s)\\,G(s)$"
+    ],
+    [
+     "Sifting",
+     "$\\int f(t)\\,\\delta(t-a)\\,dt$",
+     "$f(a)$"
+    ]
+   ],
+   "citations": [],
+   "id": "9f79350a-f835-5b1f-a41a-3f3fea33effa"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "★ Checklist: every prof problem in this note",
+   "citations": [],
+   "id": "801e5091-e8f8-5cb1-bc0b-96dddc95d84d"
+  },
+  {
+   "type": "list",
+   "items": [
+    "Pre-tutorial 6 and 7, $y^{\\prime\\prime}+y=3\\cos2t+3$ ([D](#d))",
+    "Pre-tutorial 8(b), staircase convolution ([I3](#i3))",
+    "Lecture Examples 8.1 (cubed factor), 8.2 (switched input), 8.3 (kick) ([D](#d), [G](#g))",
+    "Lecture Examples 9.1 to 9.3, piecewise transforms ([E](#e))",
+    "Lecture Examples 9.4 to 9.6, shift and times-$t$ rules ([B](#b), [H](#h))",
+    "Lecture Example 9.7, parallel RLC with Laplace ([H5](#h5))",
+    "Lecture Example 9.8, three real poles ([C1](#c1))",
+    "Lecture Example 7.1, a kick with $2t$ inside ([F](#f))"
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "b0dd037f-7de3-56d4-8d19-9572a40fabea"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "text": "Not in this note: signal energy and power (Pre-tutorial 8(a)). It isn’t Laplace; it’s in the Final Study Guide, section E4.",
+   "citations": [],
+   "id": "1986b3af-ba78-56d0-81c4-9c3027156b2a"
+  }
+ ]
+}
