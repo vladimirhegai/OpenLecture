@@ -1,0 +1,211 @@
+import { FileText, Grip, X } from "lucide-react";
+import { memo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useStored } from "../theme";
+import { Tex } from "./Markdown";
+
+const FORMULA_SHEET_NOTES = new Set([
+  "1e13b9a3-b8a2-43a7-bcb3-6d372b1f5249", // Laplace Transforms: Learn It in One Day
+  "77d4b2e9-9cf0-431d-854c-7f580645c4bf", // End of day review (1)
+]);
+
+export function supportsFormulaSheet(noteId: string | undefined) {
+  return noteId !== undefined && FORMULA_SHEET_NOTES.has(noteId);
+}
+const PANEL_ID = "exam-formula-sheet";
+const math = String.raw;
+const transform = math`\xleftrightarrow{\mathcal{L}}`;
+
+// Each entry is one box on the professor's sheet. Entries can wrap between fragments.
+const FORMULAS = [
+  ["Linearity", math`\alpha g(t)+\beta h(t)`, math`${transform} \alpha G(s)+\beta H(s)`],
+  ["Time delay", math`g(t-t_0)`, math`${transform} G(s)e^{-st_0},`, math`t_0>0`],
+  ["Exponential shift", math`e^{s_0t}g(t)`, math`${transform} G(s-s_0)`],
+  ["Convolution", math`g(t)*h(t)`, math`${transform} G(s)H(s)`],
+  ["Final value theorem", math`\lim_{t\to\infty}g(t)=\lim_{s\to0}sG(s)`, math`\underline{\text{if both limits exist}}`],
+  ["Unit impulse", math`\delta(t)`, math`${transform} 1,`, math`\text{All }s`],
+  ["Initial value theorem", math`g(0^+)=\lim_{s\to\infty}sG(s)`],
+  ["Multiplication by −t", math`-tg(t)`, math`${transform} \frac{d}{ds}(G(s))`],
+  ["Unit step", math`u(t)`, math`${transform} 1/s,`, math`\mathrm{Re}(s)>0`],
+  ["Time scaling", math`g(at)`, math`${transform} (1/a)G(s/a),`, math`a>0`],
+  ["Reciprocal time scaling", math`(1/a)g(t/a)`, math`${transform} G(as),`, math`a>0`],
+  ["First time derivative", math`\frac{d}{dt}(g(t))`, math`${transform} sG(s)-g(0^-)`],
+  ["Nth time derivative",
+    math`\frac{d^N}{dt^N}(g(t))`,
+    math`${transform} s^NG(s)`,
+    math`{}-\sum_{n=1}^N s^{N-n}\left[\frac{d^{n-1}}{dt^{n-1}}(g(t))\right]_{t=0^-}`,
+  ],
+  ["Power of t", math`t^n u(t)`, math`${transform} \frac{n!}{s^{n+1}},`, math`\mathrm{Re}(s)>0`],
+  ["Exponentially weighted power", math`t^n e^{-\alpha t}u(t)`, math`${transform} \frac{n!}{(s+\alpha)^{n+1}},`, math`\mathrm{Re}(s)>-\alpha`],
+  ["Time integration", math`\int_{0^-}^{t}g(\tau)\,d\tau`, math`${transform} G(s)/s`],
+  ["Damped sine",
+    math`e^{-\alpha t}\sin(\omega_n t)u(t)`,
+    math`${transform} \frac{\omega_n}{(s+\alpha)^2+\omega_n^2},`,
+    math`\mathrm{Re}(s)>-\alpha`,
+  ],
+  ["Forward and inverse transforms",
+    math`g(t)=\frac{1}{j2\pi}\int_{\sigma-j\infty}^{\sigma+j\infty}G(s)e^{st}\,ds`,
+    math`${transform} G(s)=\int_{0^-}^{\infty}g(t)e^{-st}\,dt`,
+  ],
+  ["Damped cosine",
+    math`e^{-\alpha t}\cos(\omega_n t)u(t)`,
+    math`${transform} \frac{s+\alpha}{(s+\alpha)^2+\omega_n^2},`,
+    math`\mathrm{Re}(s)>-\alpha`,
+  ],
+];
+
+type Frame = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
+type Mode = "move" | "resize-start" | "resize-end";
+type Gesture = {
+  mode: Mode;
+  pointerId: number;
+  x: number;
+  y: number;
+  start: Frame;
+  current?: Frame;
+};
+
+const ARROW_KEYS: Record<string, [number, number]> = {
+  ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16],
+};
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(value, max));
+}
+
+function adjustFrame(frame: Frame, mode: Mode, dx: number, dy: number): Frame {
+  const { x, y, width, height } = frame;
+  const { clientWidth, clientHeight } = document.documentElement;
+  if (mode === "move") {
+    return { x: clamp(x + dx, 0, clientWidth - width), y: clamp(y + dy, 0, clientHeight - height), width, height };
+  }
+
+  const minWidth = Math.min(280, width);
+  const minHeight = Math.min(160, height);
+  if (mode === "resize-start") {
+    const left = clamp(x + dx, 0, x + width - minWidth);
+    const top = clamp(y + dy, 0, y + height - minHeight);
+    return { x: left, y: top, width: x + width - left, height: y + height - top };
+  }
+
+  return { x, y, width: clamp(width + dx, minWidth, clientWidth - x), height: clamp(height + dy, minHeight, clientHeight - y) };
+}
+
+const FormulaList = memo(function FormulaList() {
+  return (
+    <ul className="formula-sheet-list" role="list" aria-label="Laplace transform pairs" tabIndex={0}>
+      {FORMULAS.map(([name, ...fragments]) => (
+        <li key={name}>
+          <strong className="formula-sheet-name">{name}</strong>
+          {fragments.map((latex) => <Tex key={latex} latex={math`\displaystyle ${latex}`} display={false} />)}
+        </li>
+      ))}
+    </ul>
+  );
+});
+
+export function FormulaSheetButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  return (
+    <button
+      className="btn formula-sheet-toggle"
+      type="button"
+      aria-expanded={open}
+      aria-controls={open ? PANEL_ID : undefined}
+      onClick={onToggle}
+    >
+      <FileText size={16} aria-hidden="true" /> Formula sheet
+    </button>
+  );
+}
+
+export function FormulaSheetPanel({ onClose }: { onClose: () => void }) {
+  const panel = useRef<HTMLElement>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const [saved, setSaved] = useStored<Frame | null>("ol-laplace-formula-sheet-bounds", null);
+  const [preview, setPreview] = useState<Frame | null>(null);
+  const frame = preview ?? saved;
+
+  function begin(event: PointerEvent<HTMLButtonElement>, mode: Mode) {
+    if (event.button !== 0 || gesture.current || !panel.current) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    gesture.current = {
+      mode, pointerId: event.pointerId, x: event.clientX, y: event.clientY,
+      start: panel.current.getBoundingClientRect(),
+    };
+  }
+
+  function update(event: PointerEvent<HTMLElement>) {
+    const active = gesture.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    active.current = adjustFrame(active.start, active.mode, event.clientX - active.x, event.clientY - active.y);
+    setPreview(active.current);
+  }
+
+  function finish(event: PointerEvent<HTMLElement>) {
+    const active = gesture.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    gesture.current = null;
+    if (active.current) setSaved(active.current);
+    setPreview(null);
+  }
+
+  function adjustWithKeyboard(event: KeyboardEvent<HTMLButtonElement>, mode: Mode) {
+    const delta = ARROW_KEYS[event.key];
+    if (!delta || !panel.current) return;
+    event.preventDefault();
+    setSaved(adjustFrame(panel.current.getBoundingClientRect(), mode, ...delta));
+  }
+
+  return (
+    <aside
+      ref={panel}
+      className="formula-sheet-panel"
+      id={PANEL_ID}
+      aria-labelledby="exam-formula-sheet-title"
+      style={frame ? {
+        left: `clamp(0px, ${frame.x}px, calc(100% - ${frame.width}px))`,
+        top: `clamp(0px, ${frame.y}px, calc(100dvh - ${frame.height}px))`,
+        right: "auto",
+        bottom: "auto",
+        width: frame.width,
+        height: frame.height,
+        maxHeight: "100dvh",
+      } : undefined}
+      onPointerMove={update}
+      onLostPointerCapture={finish}
+    >
+      <button
+        className="formula-sheet-resize at-start"
+        type="button"
+        aria-label="Resize formula sheet from top left"
+        title="Drag the corner to resize"
+        onPointerDown={(event) => begin(event, "resize-start")}
+        onKeyDown={(event) => adjustWithKeyboard(event, "resize-start")}
+      />
+      <header className="formula-sheet-header">
+        <button
+          className="formula-sheet-move"
+          type="button"
+          aria-label="Move formula sheet"
+          title="Drag to move the formula sheet"
+          onPointerDown={(event) => begin(event, "move")}
+          onKeyDown={(event) => adjustWithKeyboard(event, "move")}
+        >
+          <Grip size={16} aria-hidden="true" />
+          <strong id="exam-formula-sheet-title">Exam formula sheet</strong>
+        </button>
+        <button className="icon-btn" type="button" aria-label="Close formula sheet" onClick={onClose}>
+          <X size={17} aria-hidden="true" />
+        </button>
+      </header>
+      <FormulaList />
+      <button
+        className="formula-sheet-resize at-end"
+        type="button"
+        aria-label="Resize formula sheet from bottom right"
+        title="Drag the corner to resize"
+        onPointerDown={(event) => begin(event, "resize-end")}
+        onKeyDown={(event) => adjustWithKeyboard(event, "resize-end")}
+      />
+    </aside>
+  );
+}

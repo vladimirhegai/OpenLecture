@@ -6,111 +6,100 @@
 
 ## Start here
 
-Spend five minutes on the two refreshers, then do the questions on paper. Use the formula sheet when you need a pair or a rule. Open each solution only after you’ve written a first line.
+Review a method and its worked example, then solve the matching practice problems on paper. Open the interactive review for the movable, resizable exam sheet. A Markdown copy of the sheet is below.
 
-[Laplace practice](#laplace-practice) · [Linear systems practice](#linear-systems-practice) · [Mixed check](#mixed-check)
+[Laplace notes](#laplace-notes) · [Laplace practice](#laplace-practice) · [Linear systems notes](#linear-systems-notes) · [Linear systems practice](#linear-systems-practice) · [Mixed check](#mixed-check)
 
-<details><summary>Formula sheet</summary>
+<a name="laplace-notes"></a>
 
-**Linearity**
+## Laplace notes
 
-$\displaystyle \alpha g(t)+\beta h(t) \xleftrightarrow{\mathcal{L}} \alpha G(s)+\beta H(s)$
+<a name="la"></a>
 
-**Time delay**
+### LA · Go both ways with the table
 
-$\displaystyle g(t-t_0) \xleftrightarrow{\mathcal{L}} G(s)e^{-st_0}, t_0>0$
+To transform, match each term in time to a row. Keep its coefficient outside the transform. To invert, separate the terms in $s$ and adjust each numerator to match a row.
 
-**Exponential shift**
+| Time | Transform |
+|---|---|
+| $1,\ t,\ t^2$ | $1/s,\ 1/s^2,\ 2/s^3$ |
+| $e^{at}$ | $1/(s-a)$ |
+| $\cos(\omega t)$ | $s/(s^2+\omega^2)$ |
+| $\sin(\omega t)$ | $\omega/(s^2+\omega^2)$ |
 
-$\displaystyle e^{s_0t}g(t) \xleftrightarrow{\mathcal{L}} G(s-s_0)$
+**Example: Example 1 · Invert a mixed numerator**
 
-**Convolution**
+Find $\mathcal L^{-1}\{(3s+8)/(s^2+16)\}$.
 
-$\displaystyle g(t)*h(t) \xleftrightarrow{\mathcal{L}} G(s)H(s)$
+1. **Split the top.** Terms with $s$ give cosine. Constant terms give sine after matching the frequency on top.
 
-**Final value theorem**
+   $$\frac{3s+8}{s^2+16}=3\frac{s}{s^2+16}+2\frac{4}{s^2+16}$$
 
-$\displaystyle \lim_{t\to\infty}g(t)=\lim_{s\to0}sG(s) \underline{\text{if both limits exist}}$
+**Answer:** $3\cos(4t)+2\sin(4t)$.
 
-**Unit impulse**
+<a name="lb"></a>
 
-$\displaystyle \delta(t) \xleftrightarrow{\mathcal{L}} 1, \text{All }s$
+### LB · Recognize an exponential shift
 
-**Initial value theorem**
+$$\mathcal L\{e^{at}f(t)\}=F(s-a)$$
 
-$\displaystyle g(0^+)=\lim_{s\to\infty}sG(s)$
+Multiplying by $e^{at}$ changes the rate in the transform. Apply the shift to every $s$ in the original formula, including the numerator. To work backward, complete the square first.
 
-**Multiplication by −t**
+**Example: Example 2 · Read the shift after completing the square**
 
-$\displaystyle -tg(t) \xleftrightarrow{\mathcal{L}} \frac{d}{ds}(G(s))$
+Invert $(s+2)/(s^2+4s+13)$.
 
-**Unit step**
+1. **Complete the square.** The denominator is $(s+2)^2+9$ and the top is already $s+2$. The cosine frequency is $3$ and $s+2$ means $a=-2$.
 
-$\displaystyle u(t) \xleftrightarrow{\mathcal{L}} 1/s, \mathrm{Re}(s)>0$
+**Answer:** $e^{-2t}\cos(3t)$.
 
-**Time scaling**
+<a name="lc"></a>
 
-$\displaystyle g(at) \xleftrightarrow{\mathcal{L}} (1/a)G(s/a), a>0$
+### LC · Set up partial fractions
 
-**Reciprocal time scaling**
+Factor the denominator before choosing numerators. Cover-up works for a simple linear pole. For a repeated pole or a quadratic, clear denominators and match coefficients.
 
-$\displaystyle (1/a)g(t/a) \xleftrightarrow{\mathcal{L}} G(as), a>0$
+| Factor in the denominator | Terms to include |
+|---|---|
+| $s-a$ | $A/(s-a)$ |
+| $(s-a)^2$ | $A/(s-a)+B/(s-a)^2$ |
+| An irreducible quadratic | $(Bs+C)/\text{quadratic}$ |
 
-**First time derivative**
+**Example: Example 3 · Keep both powers at a repeated pole**
 
-$\displaystyle \frac{d}{dt}(g(t)) \xleftrightarrow{\mathcal{L}} sG(s)-g(0^-)$
+Split $5/(s(s+1)^2)$ and invert.
 
-**Nth time derivative**
+1. **Clear the denominator.** Write $5=A(s+1)^2+Bs(s+1)+Cs$. Use $s=0$ for $A=5$, $s=-1$ for $C=-5$, and the $s^2$ term for $B=-5$.
+2. **Invert.** The $1/(s+1)^2$ term gives $te^{-t}$.
 
-$\displaystyle \frac{d^N}{dt^N}(g(t))$
+**Answer:** $5-5e^{-t}-5te^{-t}$.
 
-$\displaystyle \xleftrightarrow{\mathcal{L}} s^NG(s)$
+<a name="ld"></a>
 
-$\displaystyle {}-\sum_{n=1}^N s^{N-n}\left[\frac{d^{n-1}}{dt^{n-1}}(g(t))\right]_{t=0^-}$
+### LD · Carry the initial values through the ODE
 
-**Power of t**
+$$\mathcal L\{y'\}=sY-y(0)$$
 
-$\displaystyle t^n u(t) \xleftrightarrow{\mathcal{L}} \frac{n!}{s^{n+1}}, \mathrm{Re}(s)>0$
+$$\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)$$
 
-**Exponentially weighted power**
+Write the derivative transforms on the first line and substitute the starting values. Collect the $Y$ terms, divide, then put the result into table shapes. Check both starting values for a second-order equation.
 
-$\displaystyle t^n e^{-\alpha t}u(t) \xleftrightarrow{\mathcal{L}} \frac{n!}{(s+\alpha)^{n+1}}, \mathrm{Re}(s)>-\alpha$
+**Example: Example 4 · Transform a second-order IVP from start to finish**
 
-**Time integration**
+Solve $y''+y=2$ with $y(0)=0$, $y'(0)=1$.
 
-$\displaystyle \int_{0^-}^{t}g(\tau)\,d\tau \xleftrightarrow{\mathcal{L}} G(s)/s$
+1. **Transform and collect.** The derivative term is $s^2Y-1$, and the input becomes $2/s$.
 
-**Damped sine**
+   $$(s^2+1)Y=1+\frac2s$$
+2. **Split and invert.** The forcing term splits into $2/s-2s/(s^2+1)$. The initial slope supplies the sine.
 
-$\displaystyle e^{-\alpha t}\sin(\omega_n t)u(t)$
+   $$Y=\frac2s-\frac{2s}{s^2+1}+\frac1{s^2+1}$$
 
-$\displaystyle \xleftrightarrow{\mathcal{L}} \frac{\omega_n}{(s+\alpha)^2+\omega_n^2},$
-
-$\displaystyle \mathrm{Re}(s)>-\alpha$
-
-**Forward and inverse transforms**
-
-$\displaystyle g(t)=\frac{1}{j2\pi}\int_{\sigma-j\infty}^{\sigma+j\infty}G(s)e^{st}\,ds$
-
-$\displaystyle \xleftrightarrow{\mathcal{L}} G(s)=\int_{0^-}^{\infty}g(t)e^{-st}\,dt$
-
-**Damped cosine**
-
-$\displaystyle e^{-\alpha t}\cos(\omega_n t)u(t)$
-
-$\displaystyle \xleftrightarrow{\mathcal{L}} \frac{s+\alpha}{(s+\alpha)^2+\omega_n^2},$
-
-$\displaystyle \mathrm{Re}(s)>-\alpha$
-
-</details>
+**Answer:** $y=2-2\cos t+\sin t$.
 
 <a name="laplace-practice"></a>
 
 ## Laplace practice
-
-**A** Match each term to a table pair. **B** For $e^{at}f(t)$, replace $s$ by $s-a$ in $F$. **C** Split linear factors and complete squares. **D** Transform the entire ODE, including the initial values, solve for $Y$, then invert.
-
-$$\begin{gathered}\mathcal L\{y'\}=sY-y(0), \\ \mathcal L\{y''\}=s^2Y-sy(0)-y'(0)\end{gathered}$$
 
 <a name="a"></a>
 
@@ -276,13 +265,82 @@ Solve $y''+4y'+4y=4$ with $y(0)=0$ and $y'(0)=0$.
 
 </details>
 
+<a name="linear-systems-notes"></a>
+
+## Linear systems notes
+
+<a name="sa"></a>
+
+### SA · Turn a scalar ODE into a state system
+
+Set $x_1=y$ and $x_2=y'$. The first row is $x_1'=x_2$. Isolate $y''$ to get the second row. The two starting values go into $X$ in the same order.
+
+**Example: Example 5 · Build the matrix and the input**
+
+Convert $y''+3y'+2y=4t$ with $y(0)=2$, $y'(0)=-1$.
+
+1. **Isolate $y''$.** Since $y''=-2y-3y'+4t$, the second row has entries $-2,-3$. The input $4t$ appears in the second derivative equation.
+
+**Answer:** $X'=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}X+\binom{0}{4t}$, $X(0)=(2,-1)^T$.
+
+<a name="sb"></a>
+
+### SB · Find a rate and a direction for each root
+
+Solve $\det(A-\lambda I)=0$. For each real root, plug it into $(A-\lambda I)v=0$ and solve for a nonzero vector. Check that $Av=\lambda v$. Each valid direction gives a solution $e^{\lambda t}v$.
+
+**Example: Example 6 · Get eigenvectors without guessing**
+
+Use the homogeneous matrix from SA.
+
+1. **Find the rates.** The polynomial is $\lambda^2+3\lambda+2$, so the rates are $-1,-2$.
+2. **Find the directions.** The first row is $-\lambda v_1+v_2=0$. Set $v_1=1$ here. The second row checks the same direction.
+
+**Answer:** $v_{-1}=(1,-1)^T$ and $v_{-2}=(1,-2)^T$.
+
+<a name="sc"></a>
+
+### SC · Use the starting state to find the weights
+
+For two distinct real roots, write one term per mode. With data at zero, both exponentials become $1$. Match the two coordinates and substitute the weights back into $X(t)$.
+
+$$X(t)=c_1e^{\lambda_1t}v_1+c_2e^{\lambda_2t}v_2$$
+
+**Example: Example 7 · Solve the homogeneous IVP**
+
+Use the modes in SB to solve $X'=AX$ with $X(0)=(2,-1)^T$.
+
+1. **Match both coordinates.** $c_1+c_2=2$ and $-c_1-2c_2=-1$ give $c_1=3,\ c_2=-1$.
+2. **Read the state.** If asked for $y(t)$, take the top component and check that its derivative at zero is $-1$.
+
+**Answer:** $X=3e^{-t}(1,-1)^T-e^{-2t}(1,-2)^T$.
+
+<a name="sd"></a>
+
+### SD · Sketch the motion and label the arrows
+
+| Eigenvalues | What to draw |
+|---|---|
+| Two negative real roots | Stable node. Both eigenvector lines point in. |
+| Two positive real roots | Unstable node. Both eigenvector lines point out. |
+| Opposite real signs | Saddle. The negative line points in and the positive line points out. |
+| Complex pair | Spiral in for negative real part, out for positive. Pure imaginary gives closed curves. |
+
+Label the horizontal axis $x_1$ and the vertical axis $x_2$. For a spiral or center, compute $A(1,0)^T$. An up arrow on the right means counterclockwise. A down arrow means clockwise.
+
+**Example: Example 8 · Turn the eigenpairs into a sketch**
+
+Sketch the homogeneous portrait from SB and mark the curve through $(2,-1)$.
+
+1. **Draw the lines.** Draw $x_2=-x_1$ and $x_2=-2x_1$, with inward arrows on both sides of the origin.
+2. **Mark the starting motion.** $A(2,-1)^T=(-1,-1)^T$, so the initial arrow points down and left.
+3. **Mark the approach.** The term $3e^{-t}(1,-1)^T$ in SC fades more slowly and sets the direction near zero.
+
+**Answer:** Stable node. The marked curve approaches along the lower-right ray of $x_2=-x_1$.
+
 <a name="linear-systems-practice"></a>
 
 ## Linear systems practice
-
-Set $x_1=y,\ x_2=y'$ when converting an ODE. Solve $\det(A-\lambda I)=0$, find one direction per real root, then use the initial state to choose the weights. For a sketch, draw arrows along real eigenvectors or test $A(1,0)^T$ for rotation.
-
-$$X(t)=c_1e^{\lambda_1t}v_1+c_2e^{\lambda_2t}v_2$$
 
 <a name="a"></a>
 
@@ -486,3 +544,97 @@ For $x'=-2y,\ y'=2x$, sketch the trajectory through $(0,2)$ with a direction arr
 </details>
 
 If you missed a question, redo one from the same group without looking. Then retry the missed question from a blank page.
+
+<details><summary>Exam formula sheet</summary>
+
+**Linearity**
+
+$\displaystyle \alpha g(t)+\beta h(t) \xleftrightarrow{\mathcal{L}} \alpha G(s)+\beta H(s)$
+
+**Time delay**
+
+$\displaystyle g(t-t_0) \xleftrightarrow{\mathcal{L}} G(s)e^{-st_0}, t_0>0$
+
+**Exponential shift**
+
+$\displaystyle e^{s_0t}g(t) \xleftrightarrow{\mathcal{L}} G(s-s_0)$
+
+**Convolution**
+
+$\displaystyle g(t)*h(t) \xleftrightarrow{\mathcal{L}} G(s)H(s)$
+
+**Final value theorem**
+
+$\displaystyle \lim_{t\to\infty}g(t)=\lim_{s\to0}sG(s) \underline{\text{if both limits exist}}$
+
+**Unit impulse**
+
+$\displaystyle \delta(t) \xleftrightarrow{\mathcal{L}} 1, \text{All }s$
+
+**Initial value theorem**
+
+$\displaystyle g(0^+)=\lim_{s\to\infty}sG(s)$
+
+**Multiplication by −t**
+
+$\displaystyle -tg(t) \xleftrightarrow{\mathcal{L}} \frac{d}{ds}(G(s))$
+
+**Unit step**
+
+$\displaystyle u(t) \xleftrightarrow{\mathcal{L}} 1/s, \mathrm{Re}(s)>0$
+
+**Time scaling**
+
+$\displaystyle g(at) \xleftrightarrow{\mathcal{L}} (1/a)G(s/a), a>0$
+
+**Reciprocal time scaling**
+
+$\displaystyle (1/a)g(t/a) \xleftrightarrow{\mathcal{L}} G(as), a>0$
+
+**First time derivative**
+
+$\displaystyle \frac{d}{dt}(g(t)) \xleftrightarrow{\mathcal{L}} sG(s)-g(0^-)$
+
+**Nth time derivative**
+
+$\displaystyle \frac{d^N}{dt^N}(g(t))$
+
+$\displaystyle \xleftrightarrow{\mathcal{L}} s^NG(s)$
+
+$\displaystyle {}-\sum_{n=1}^N s^{N-n}\left[\frac{d^{n-1}}{dt^{n-1}}(g(t))\right]_{t=0^-}$
+
+**Power of t**
+
+$\displaystyle t^n u(t) \xleftrightarrow{\mathcal{L}} \frac{n!}{s^{n+1}}, \mathrm{Re}(s)>0$
+
+**Exponentially weighted power**
+
+$\displaystyle t^n e^{-\alpha t}u(t) \xleftrightarrow{\mathcal{L}} \frac{n!}{(s+\alpha)^{n+1}}, \mathrm{Re}(s)>-\alpha$
+
+**Time integration**
+
+$\displaystyle \int_{0^-}^{t}g(\tau)\,d\tau \xleftrightarrow{\mathcal{L}} G(s)/s$
+
+**Damped sine**
+
+$\displaystyle e^{-\alpha t}\sin(\omega_n t)u(t)$
+
+$\displaystyle \xleftrightarrow{\mathcal{L}} \frac{\omega_n}{(s+\alpha)^2+\omega_n^2},$
+
+$\displaystyle \mathrm{Re}(s)>-\alpha$
+
+**Forward and inverse transforms**
+
+$\displaystyle g(t)=\frac{1}{j2\pi}\int_{\sigma-j\infty}^{\sigma+j\infty}G(s)e^{st}\,ds$
+
+$\displaystyle \xleftrightarrow{\mathcal{L}} G(s)=\int_{0^-}^{\infty}g(t)e^{-st}\,dt$
+
+**Damped cosine**
+
+$\displaystyle e^{-\alpha t}\cos(\omega_n t)u(t)$
+
+$\displaystyle \xleftrightarrow{\mathcal{L}} \frac{s+\alpha}{(s+\alpha)^2+\omega_n^2},$
+
+$\displaystyle \mathrm{Re}(s)>-\alpha$
+
+</details>

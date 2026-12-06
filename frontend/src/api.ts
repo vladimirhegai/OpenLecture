@@ -194,7 +194,16 @@ export async function pageImage(courseId: string, sourceId: string, page: number
 const schematicCache = new Map<string, Promise<string>>();
 
 const digitalCache = new Map<string, Promise<string>>();
+
+async function publishedDiagram(kind: string, source: string) {
+  const bytes = new TextEncoder().encode(source.trim());
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const key = Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `/note-diagrams/${kind}-${key}.svg`;
+}
+
 export function digitalImage(source: string) {
+  if (import.meta.env.MODE === "notes") return publishedDiagram("digital", source);
   if (!digitalCache.has(source)) {
     const load = (async () => {
       const response = await fetch("/api/v1/digital/render", {
@@ -215,6 +224,7 @@ export const schematicSeen = (source: string) => schematicCache.has(source);
 
 /** Render a schematic-language drawing to an SVG object URL; identical drawings render once. */
 export function schematicImage(source: string) {
+  if (import.meta.env.MODE === "notes") return publishedDiagram("schematic", source);
   if (!schematicCache.has(source)) {
     const load = (async () => {
       const response = await fetch("/api/v1/schematics/render", {

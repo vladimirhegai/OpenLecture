@@ -39,6 +39,7 @@ import {
 import { useStored } from "../theme";
 import { toolVerb } from "../labels";
 import { Blocks, scrollsToTop } from "./Blocks";
+import { FormulaSheetButton, FormulaSheetPanel, supportsFormulaSheet } from "./FormulaSheet";
 import { Markdown, slug } from "./Markdown";
 import { Popover, useToast } from "./ui";
 import { savedScroll, useScrollMemory } from "../scroll";
@@ -321,6 +322,8 @@ export function DocumentView({
   const [error, setError] = useState<string | null>(null);
   const [revisions, setRevisions] = useState<Revision[]>([]);
   const [flash, setFlash] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useStored("ol-laplace-formula-sheet-open", false);
+  const hasFormulaSheet = supportsFormulaSheet(route.id);
   const scroller = useRef<HTMLDivElement>(null);
   const base = `${coursePath(course.id)}/documents/${route.id}`;
   useScrollMemory(scroller, doc !== null);
@@ -416,6 +419,7 @@ export function DocumentView({
   return (
     <>
       <Toolbar crumbs={crumbs}>
+        {hasFormulaSheet && <FormulaSheetButton open={sheetOpen} onToggle={() => setSheetOpen(!sheetOpen)} />}
         <Popover
           style={{ right: 0, top: 36, width: 260 }}
           trigger={({ toggle }) => (
@@ -528,6 +532,7 @@ export function DocumentView({
           </button>
         </div>
       )}
+      {hasFormulaSheet && sheetOpen && <FormulaSheetPanel onClose={() => setSheetOpen(false)} />}
       <div className="scroll" ref={scroller} data-scroll-memory>
         {doc ? (
           <article className="sheet">
