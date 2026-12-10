@@ -1,0 +1,1489 @@
+{
+ "title": "Linear Systems and Phase Portraits — Today and Later",
+ "week": "systems",
+ "topic_keys": [
+  "linear_systems",
+  "phase_portraits",
+  "variation_of_parameters",
+  "numerical_methods"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Today · Foundations",
+   "citations": [],
+   "id": "47e567b2-5c6e-5157-a891-4f1a43fd3e0d"
+  },
+  {
+   "type": "paragraph",
+   "text": "In $y'=-2y$, one number tells you how fast $y$ changes. In $X'=AX$, two numbers describe the state and $A$ tells you how both change. On the final, the same matrix can lead to several different asks.",
+   "citations": [],
+   "id": "74fecd7b-1f91-5950-94e1-7d96e58837fe"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "If the question asks you to…",
+    "What to write on paper"
+   ],
+   "rows": [
+    [
+     "Express an ODE as a first-order system",
+     "[A](#a) Write the state, its two derivatives, the matrix, and any input or initial data."
+    ],
+    [
+     "Find eigenvalues and eigenvectors",
+     "[B](#b) Write the characteristic equation, then solve one vector equation per root."
+    ],
+    [
+     "Find a general solution or solve an IVP",
+     "[C](#c) Write two independent modes. Use both entries of the start for an IVP."
+    ],
+    [
+     "Classify or sketch the origin",
+     "[D](#d) Find the eigenvalue type. Add the eigenvector arrows or show a test arrow for rotation."
+    ],
+    [
+     "Handle complex, repeated or zero roots",
+     "[E](#e) Pick the right second mode or identify the equilibrium line."
+    ],
+    [
+     "Find a particular solution by variation of parameters",
+     "[F](#f) Normalize, find the homogeneous modes and integrate the weights."
+    ],
+    [
+     "Approximate a value using a step size",
+     "[H](#h) Write the update for the named method and show the first step."
+    ]
+   ],
+   "citations": [],
+   "id": "c9036259-836f-5719-b6d5-407301125fa0"
+  },
+  {
+   "type": "paragraph",
+   "text": "Today, work through A–D and finish with the exit check. Aim to do one problem per section on paper, then use the extra problems where you get stuck. ★ marks a lecture or pre-tutorial problem. [Later](#later) has the remaining methods, the Weeks 9–12 checklist and a [timed final run](#i).",
+   "citations": [],
+   "id": "3bc3e48d-04da-5b95-8558-46eadd7020ed"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "A · Write the state and the matrix",
+   "citations": [],
+   "id": "373f8331-aa6d-58a7-ba54-cb5b535eff20"
+  },
+  {
+   "type": "paragraph",
+   "text": "The **state** $X=(x_1,x_2)^T$ is a column holding the two values at one instant. If the original unknown is $y$, take $x_1=y$ and $x_2=y'$. Knowing position and velocity lets you start the ODE.",
+   "citations": [],
+   "id": "90881472-f722-5189-b553-b5466d5053b7"
+  },
+  {
+   "type": "equation",
+   "latex": "y''+ay'+by=f(t)",
+   "display": true,
+   "citations": [],
+   "id": "dff8d887-fbbb-514d-92cd-9db5b08aa860"
+  },
+  {
+   "type": "equation",
+   "latex": "X'=\\begin{pmatrix}0&1\\\\-b&-a\\end{pmatrix}X+\\binom{0}{f(t)}",
+   "display": true,
+   "citations": [],
+   "id": "6f2009c9-8d53-5262-be2b-6368ebe505fa"
+  },
+  {
+   "type": "paragraph",
+   "text": "The first row says $x_1'=x_2$. The second row comes from isolating $y''$. Put the starting values for $y$ and $y'$ in the same order as the state.",
+   "citations": [],
+   "id": "43a34b09-00a3-595a-b895-578f9597a8e1"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 1 · ★ Week 10 lecture · Set up a forced equation",
+   "prompt": "Write $2y''+3y'-2y=te^{-2t}$ as $X'=AX+g(t)$, with starting values $y=0$ and $y'=-2$ at time zero.",
+   "steps": [
+    {
+     "explanation": "**Isolate the highest derivative.** Divide every term by $2$.",
+     "latex": "y''=y-\\tfrac32 y'+\\tfrac12 te^{-2t}"
+    },
+    {
+     "explanation": "**Build the two rows.** $x_1'=x_2$. In $x_2'=y''$, the coefficients on $x_1,x_2$ are $1,-3/2$.",
+     "latex": "A=\\begin{pmatrix}0&1\\\\1&-3/2\\end{pmatrix}"
+    },
+    {
+     "explanation": "**Carry the input and starting point.** The input enters the second equation, where we isolated $y''$.",
+     "latex": "g(t)=\\binom{0}{te^{-2t}/2},\\qquad X(0)=\\binom{0}{-2}"
+    }
+   ],
+   "answer": "$X'=AX+g(t)$ with the matrix, input and starting state above.",
+   "citations": [
+    {
+     "source_id": "c1073cb7-9c86-4eed-8573-a33962a97873",
+     "version": 1,
+     "chunk_id": "c4752758-a859-4ffd-a39f-8571052a741d"
+    }
+   ],
+   "id": "d0568b82-3720-5db0-8238-76f27c0fb69d"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it A · Move the terms before reading the rows",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Write $x'+3x=2y$ and $y'-x=-4y+e^t$ as $X'=AX+g(t)$ with $X=(x,y)^T$. What part is homogeneous?",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Isolate both derivatives.** Keep the columns in $x,y$ order.",
+     "latex": "\\begin{gathered}x'=-3x+2y \\\\ y'=x-4y+e^t\\end{gathered}"
+    },
+    {
+     "explanation": "**Split the matrix and the input.** The homogeneous system keeps the terms that depend on the state.",
+     "latex": ""
+    }
+   ],
+   "answer": "$A=\\begin{pmatrix}-3&2\\\\1&-4\\end{pmatrix}$, $g(t)=\\binom{0}{e^t}$. The homogeneous system is $X'=AX$.",
+   "citations": [],
+   "id": "fc462286-0ecd-5ef3-b051-ae904c7427cc"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Extra A · Read the scalar ODE back from a system",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "You are given $X'=\\begin{pmatrix}0&1\\\\-6&-5\\end{pmatrix}X+\\binom{0}{3\\cos t}$ and $X(1)=(2,-3)^T$. Find the scalar IVP for $y=x_1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Read the first row.** $x_1'=x_2$, so $x_2=y'$ and $x_2'=y''$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Read the second row.** Substitute $y$ and $y'$, then move them to the left. Both initial values are at time $1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y''+5y'+6y=3\\cos t$, with $y(1)=2$ and $y'(1)=-3$.",
+   "citations": [],
+   "id": "1d7d0021-7924-53ac-8551-902527914f1f"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "B · Find eigenvalues and eigenvectors",
+   "citations": [],
+   "id": "fd1770fa-d832-5590-9d2a-f5657cf24e8a"
+  },
+  {
+   "type": "paragraph",
+   "text": "Try starting on a line through the origin. If $Av=\\lambda v$, then the velocity at any point on that line stays along the line. The nonzero vector $v$ gives the direction. The number $\\lambda$ gives the growth or decay rate.",
+   "citations": [],
+   "id": "984f3d60-b6b7-54b5-b156-3e99f6c8c742"
+  },
+  {
+   "type": "equation",
+   "latex": "Av=\\lambda v \\quad\\Rightarrow\\quad X(t)=e^{\\lambda t}v",
+   "display": true,
+   "citations": [],
+   "id": "2aace94d-7558-5184-94e9-42f6b762040d"
+  },
+  {
+   "type": "paragraph",
+   "text": "Why the exponential works. Differentiating it multiplies it by $\\lambda$, exactly what $A$ does to $v$. Each such solution is called a **mode**.",
+   "citations": [],
+   "id": "d4a76354-c4d0-58b9-861a-f668e71ce8b0"
+  },
+  {
+   "type": "paragraph",
+   "text": "```steps\ntitle \"Find the two modes\"\n$$ A=\\begin{pmatrix}0&1\\\\2&-1\\end{pmatrix} $$\nThe second row comes from $x_2'=2x_1-x_2$.\n$$ \\det\\hl{(A-\\lambda I)}=\\lambda^2+\\lambda-2 $$\nSubtract $\\lambda$ from each diagonal entry. The determinant must vanish for a nonzero vector to solve $(A-\\lambda I)v=0$.\n$$ (\\lambda-1)(\\lambda+2)=0\\quad\\Rightarrow\\quad\\hl{\\lambda=1,-2} $$\nFactor the quadratic to get the two rates.\n$$ \\hl{-\\lambda v_1+v_2=0} $$\nUse the first row of $(A-\\lambda I)v=0$. Choose $v_1=1$ here, then the row says $v_2=\\lambda$.\n$$ \\hl{v_+=\\binom{1}{1},\\quad v_-=\\binom{1}{-2}} $$\nCheck the two vectors by multiplying each one by $A$.\n```",
+   "citations": [],
+   "id": "ee075696-bead-5f25-a39f-0a52dcb37578"
+  },
+  {
+   "type": "paragraph",
+   "text": "The scale of an eigenvector is free. If a row forces $v_1=0$, choose a nonzero value for the other entry and check both rows. For a $2\\times2$ matrix, the two roots should add to the trace (sum of diagonal entries) and multiply to the determinant.",
+   "citations": [],
+   "id": "2b545cdb-96b4-5f3f-accb-5607cb068d5d"
+  },
+  {
+   "type": "solution",
+   "title": "A 2×2 shortcut when you want the roots fast",
+   "text": "For $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, write $\\lambda^2-(a+d)\\lambda+(ad-bc)=0$. For example, $A=\\begin{pmatrix}-4&2\\\\3&1\\end{pmatrix}$ has trace $-3$ and determinant $-10$, so the polynomial is $\\lambda^2+3\\lambda-10=(\\lambda+5)(\\lambda-2)$. Plug a proposed direction into $Av=\\lambda v$ to check both entries.",
+   "collapsed": true,
+   "id": "f33f5176-c5c4-5d53-a0e5-6e607fd6d01a",
+   "citations": []
+  },
+  {
+   "type": "practice_problem",
+   "title": "Try it B · An eigenvector with first entry zero",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find both eigenvalues and one eigenvector for each of $A=\\begin{pmatrix}-3&0\\\\2&-1\\end{pmatrix}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the rates.** In this triangular matrix the determinant is the product of the diagonal terms.",
+     "latex": "(-3-\\lambda)(-1-\\lambda)=0"
+    },
+    {
+     "explanation": "**Find the directions.** For $-3$, the second row gives $2v_1+2v_2=0$. For $-1$, the first row gives $-2v_1=0$.",
+     "latex": "v_{-3}=\\binom{1}{-1},\\qquad v_{-1}=\\binom{0}{1}"
+    }
+   ],
+   "answer": "$\\lambda=-3$ with direction $(1,-1)^T$ and $\\lambda=-1$ with direction $(0,1)^T$.",
+   "citations": [],
+   "id": "e042b6d5-4839-52cc-9ffc-f2efe4852987"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C · Solve a system with two real rates",
+   "citations": [],
+   "id": "dee3a724-c2e5-5781-aa9f-91d7aa934b8c"
+  },
+  {
+   "type": "paragraph",
+   "text": "Two distinct real eigenvalues give two independent directions. Add their modes, then split the starting state into those directions. At $t=0$ both exponentials are $1$.",
+   "citations": [],
+   "id": "cb6aeb58-f212-52e7-8579-931f8985768d"
+  },
+  {
+   "type": "equation",
+   "latex": "\\begin{gathered}X(t)=c_1e^{\\lambda_1 t}v_1+c_2e^{\\lambda_2 t}v_2, \\\\ X(0)=c_1v_1+c_2v_2\\end{gathered}",
+   "display": true,
+   "citations": [],
+   "id": "3e796c36-d3f5-5f61-a735-43c7a163ad35"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "For a general solution, stop with two free constants. For an initial value problem (IVP), match both coordinates and substitute the constants back. If the question asks for the original scalar function, take the first component.",
+   "citations": [],
+   "id": "6007b84b-a33b-518a-b917-9c65e243c19b"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 2 · Use the starting point to mix the two modes",
+   "prompt": "Use Part B’s $A=\\begin{pmatrix}0&1\\\\2&-1\\end{pmatrix}$ to solve $X'=AX$ with $X(0)=(2,-1)^T$.",
+   "steps": [
+    {
+     "explanation": "**Write the mix.** Keep each rate with its own vector.",
+     "latex": "X=c_+e^t\\binom{1}{1}+c_-e^{-2t}\\binom{1}{-2}"
+    },
+    {
+     "explanation": "**Match both entries at zero.** The first entry gives the sum. The second entry weights $c_-$ by $-2$.",
+     "latex": "c_++c_-=2,\\qquad c_+-2c_-=-1"
+    },
+    {
+     "explanation": "**Solve and check.** Subtract the second equation from the first to find $c_-=1$, then $c_+=1$. The vectors add to $(2,-1)^T$ at $t=0$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X(t)=e^t\\binom{1}{1}+e^{-2t}\\binom{1}{-2}$",
+   "citations": [],
+   "id": "26f09abb-42e8-50be-a71e-d0ce24387a70"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 3 · Start from an ODE and finish with y(t)",
+   "prompt": "Solve $y''+5y'+6y=0$ with $y(0)=1$ and $y'(0)=-4$ using a state system.",
+   "steps": [
+    {
+     "explanation": "**Build the state.** The second row comes from $y''=-6y-5y'$.",
+     "latex": "A=\\begin{pmatrix}0&1\\\\-6&-5\\end{pmatrix},\\qquad X(0)=\\binom{1}{-4}"
+    },
+    {
+     "explanation": "**Find the rates and vectors.** $(\\lambda+2)(\\lambda+3)=0$. The first row gives $v_2=\\lambda v_1$.",
+     "latex": "v_{-2}=\\binom{1}{-2},\\qquad v_{-3}=\\binom{1}{-3}"
+    },
+    {
+     "explanation": "**Match the state at zero.** $c_1+c_2=1$ and $-2c_1-3c_2=-4$ give $c_1=-1$, $c_2=2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Read the first entry.** At zero, $y=2-1=1$ and $y'=2-6=-4$.",
+     "latex": ""
+    }
+   ],
+   "answer": "y(t)=-e^{-2t}+2e^{-3t}",
+   "citations": [],
+   "id": "ce7ccc76-f681-55fa-884a-e565599f37de"
+  },
+  {
+   "type": "solution",
+   "title": "When the initial values are at t₀",
+   "text": "Use $e^{\\lambda(t-t_0)}v$ for each mode so both exponential factors are $1$ at $t=t_0$. For example, with $A=\\operatorname{diag}(-1,-2)$ and $X(1)=(3,4)^T$, the solution is $(3e^{-(t-1)},\\,4e^{-2(t-1)})^T$. The vector at $t=1$ immediately checks your constants.",
+   "collapsed": true,
+   "id": "9afdb62e-fd1b-5cff-9320-1c1fcad93d73",
+   "citations": []
+  },
+  {
+   "type": "practice_problem",
+   "title": "★ Pre-tutorial 9 · State variables and two real modes",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "For $y''+7y'+12y=0$, use $x_1=y,\\ x_2=y'$ to build $X'=AX$ and solve for the general $X(t)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Write the matrix.** $x_1'=x_2$ and $x_2'=-12x_1-7x_2$.",
+     "latex": "A=\\begin{pmatrix}0&1\\\\-12&-7\\end{pmatrix}"
+    },
+    {
+     "explanation": "**Factor.** The first row of $(A-\\lambda I)v=0$ gives $v_2=\\lambda v_1$.",
+     "latex": "\\det(A-\\lambda I)=(\\lambda+3)(\\lambda+4)"
+    },
+    {
+     "explanation": "**Add the modes.** Both multipliers remain free. Read $y$ from the top entry.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X(t)=c_1e^{-3t}\\binom{1}{-3}+c_2e^{-4t}\\binom{1}{-4}$",
+   "citations": [
+    {
+     "source_id": "0895bc9e-21e1-40c7-b35e-e825f82711f0",
+     "version": 1,
+     "chunk_id": "3bb4b21b-53df-4f7c-8f2e-aec4a7eaece3"
+    }
+   ],
+   "id": "2c66dc02-4e9e-562b-928f-0250f7164eef"
+  },
+  {
+   "type": "practice_problem",
+   "title": "W10 Practice 1 · Use initial values in a coupled system",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Solve $x'+5x-4y=0$, $y'-x+2y=0$ from $(x(0),y(0))=(3,-2)$ using matrices. Spiegel, Applied Differential Equations, Ch. 11 §§2–6, A Exercise 1(a), printed p. 528.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Build and factor.** The rows of $A$ are $(-5,4)$ and $(1,-2)$.",
+     "latex": "\\begin{gathered}\\det(A-\\lambda I)=\\lambda^2+7\\lambda+6 \\\\ =(\\lambda+1)(\\lambda+6)\\end{gathered}"
+    },
+    {
+     "explanation": "**Find the vectors.** Use $v_1=(2+\\lambda)v_2$ from the second row.",
+     "latex": "v_{-1}=\\binom{1}{1},\\qquad v_{-6}=\\binom{-4}{1}"
+    },
+    {
+     "explanation": "**Match the start.** $c_1-4c_2=3$ and $c_1+c_2=-2$, so $c_1=c_2=-1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X(t)=-e^{-t}\\binom{1}{1}-e^{-6t}\\binom{-4}{1}$",
+   "citations": [
+    {
+     "source_id": "95e6b15e-2d89-45e8-8287-f23c33c837b3",
+     "version": 1,
+     "chunk_id": "fa31d762-f99e-4fdb-90d8-f65d7adcbfde"
+    }
+   ],
+   "id": "7ee9fd9b-c11f-5329-84b0-6960468ea87c"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "D · Sketch the phase portrait",
+   "citations": [],
+   "id": "56026584-82ad-53b6-b469-030d81e587ad"
+  },
+  {
+   "type": "paragraph",
+   "text": "Put $x_1$ on the horizontal axis and $x_2$ on the vertical axis. Each curve traces one moving state. An arrow at $X$ points in the direction of $AX$. For the homogeneous system, the origin stays put ($A0=0$).",
+   "citations": [],
+   "id": "b679bf54-84ba-5c7c-bf3c-4af9d6a3571f"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Eigenvalues",
+    "What to draw"
+   ],
+   "rows": [
+    [
+     "Two distinct negative real rates",
+     "Stable node (sink). Both eigenvector lines point in."
+    ],
+    [
+     "Two distinct positive real rates",
+     "Unstable node (source). Both lines point out."
+    ],
+    [
+     "Real rates with opposite signs",
+     "Saddle. Negative line in, positive line out."
+    ],
+    [
+     "$\\alpha\\pm j\\beta$, $\\alpha<0$ or $\\alpha>0$",
+     "Spiral in or out, respectively. Test the right axis for rotation."
+    ],
+    [
+     "$\\pm j\\beta$ with $\\beta\\ne0$",
+     "Center. Draw closed loops and mark rotation."
+    ]
+   ],
+   "citations": [
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "2f1441a8-3fe1-4b44-8739-17aa5a63f653"
+    },
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "5f6cdc34-4c41-4518-92e5-15ff0ad68243"
+    },
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "a7137157-4f4b-4aeb-86af-e43e35dbd606"
+    }
+   ],
+   "id": "76c74a79-9022-547a-9355-1dd2d63d4206"
+  },
+  {
+   "type": "paragraph",
+   "text": "For real modes, draw each eigenvector line through the origin. Mark arrows on both halves of each line. For a distinct-root sink, most curves come in tangent to the slower line. For a saddle, most curves turn toward the outgoing line as time increases.",
+   "citations": [],
+   "id": "07feb89f-8847-5edc-baa8-abcf6880b1ae"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 4 · Draw a stable node with two different decay rates",
+   "prompt": "Sketch the portrait of $X'=AX$ for Part C’s $A=\\begin{pmatrix}0&1\\\\-6&-5\\end{pmatrix}$. Include the trajectory through $(1,-4)$.",
+   "steps": [
+    {
+     "explanation": "**Draw the two lines.** The vectors $(1,-2)^T$ and $(1,-3)^T$ give $x_2=-2x_1$ and $x_2=-3x_1$. Both rates are negative, so all four rays point inward.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Start the given curve.** At $(1,-4)$, the velocity $A(1,-4)^T=(-4,14)^T$ points up and left.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Show how the curve ends.** The $e^{-3t}$ term fades faster. The remaining coefficient of $(1,-2)^T$ is negative, so the given curve approaches along the upper-left ray of the slow line.",
+     "latex": ""
+    }
+   ],
+   "answer": "Stable node with inward arrows and slow line $x_2=-2x_1$.",
+   "citations": [],
+   "id": "e2c86f18-dbf3-5ebc-9ab9-064631515585"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Which line does the trajectory turn toward?** Start at $t=0$ and move the slider to see the $e^t$ mode take over.\n\n```graph\ntitle \"The same saddle you solved in Part C\"\nx -2.8 2.8 label=\"$x_1$\"\ny -2.8 2.8 label=\"$x_2$\"\nequal\nslider T -0.24 0.9 0 step=0.02 label=\"$t$\" animate\ncurve \"x\" color=1 label=\"outgoing line\"\ncurve \"-2*x\" color=3 label=\"incoming line\"\nparam \"exp(s)+exp(-2*s)\" \"exp(s)-2*exp(-2*s)\" -0.52 0.96 color=2 label=\"trajectory\"\nlet P \"exp(T)+exp(-2*T)\"\nlet Q \"exp(T)-2*exp(-2*T)\"\npoint \"P\" \"Q\" color=2\narrow \"P+0.12*Q\" \"Q+0.12*(2*P-Q)\" x0=\"P\" y0=\"Q\" color=2\narrow \"1.15\" \"1.15\" x0=\"0.7\" y0=\"0.7\" color=1\narrow \"-1.15\" \"-1.15\" x0=\"-0.7\" y0=\"-0.7\" color=1\narrow \"0.55\" \"-1.1\" x0=\"0.85\" y0=\"-1.7\" color=3\narrow \"-0.55\" \"1.1\" x0=\"-0.85\" y0=\"1.7\" color=3\n```",
+   "citations": [],
+   "id": "17d07dc5-e394-5a3b-884b-28997ffae836"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 5 · ★ Week 11 lecture · A spiral’s direction",
+   "prompt": "Classify the origin for $x_1'=-x_1/2+x_2,\\ x_2'=-x_1-x_2/2$, and mark the rotation.",
+   "steps": [
+    {
+     "explanation": "**Find the pair.** $j$ is the imaginary unit, so $j^2=-1$. The real part $-1/2$ makes the orbit shrink.",
+     "latex": "\\begin{gathered}(\\lambda+1/2)^2+1=0 \\\\ \\lambda=-1/2\\pm j\\end{gathered}"
+    },
+    {
+     "explanation": "**Test the right-hand axis.** At $(1,0)$ the vertical component is negative. Moving down from the right means clockwise.",
+     "latex": "A\\binom{1}{0}=\\binom{-1/2}{-1}"
+    }
+   ],
+   "answer": "A clockwise spiral sink.",
+   "citations": [
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "5f6cdc34-4c41-4518-92e5-15ff0ad68243"
+    },
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "a7137157-4f4b-4aeb-86af-e43e35dbd606"
+    }
+   ],
+   "id": "aa7e09c3-d6c7-5237-b2ac-f621905ef2ba"
+  },
+  {
+   "type": "practice_problem",
+   "title": "★ Pre-tutorial 10 · Set up and sketch a spiral",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Use $x_1=y,\\ x_2=y'$ for $y''+y'+y=0$. Find the matrix, find the eigenvalues and sketch the phase portrait.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Read the rows.** $x_1'=x_2$ and $x_2'=-x_1-x_2$.",
+     "latex": "A=\\begin{pmatrix}0&1\\\\-1&-1\\end{pmatrix}"
+    },
+    {
+     "explanation": "**Classify.** The characteristic polynomial is $\\lambda^2+\\lambda+1$. The real part is negative.",
+     "latex": "\\lambda=\\frac{-1\\pm j\\sqrt{3}}2"
+    },
+    {
+     "explanation": "**Test rotation.** $A(1,0)^T=(0,-1)^T$. Draw a clockwise curve winding inward.",
+     "latex": ""
+    }
+   ],
+   "answer": "A clockwise spiral sink.",
+   "citations": [
+    {
+     "source_id": "cd11ff4a-1230-41ec-80db-5f09ae09599f",
+     "version": 1,
+     "chunk_id": "569d44ed-04ce-49a1-a40e-f51aa7008d28"
+    }
+   ],
+   "id": "e3098fa6-afae-56b1-a229-0fe848976ee6"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Extra D · Tell a center from a spiral",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "For $x'=3y$ and $y'=-3x$, classify the origin and sketch the trajectory through $(1,0)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the pair.** The polynomial is $\\lambda^2+9$ so the roots are $\\pm3j$. Purely imaginary roots give a center.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Read the arrow on the right.** At $(1,0)$ the velocity is $(0,-3)$, so the curve goes clockwise.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Check the shape.** The derivative of $x^2+y^2$ is $2x(3y)+2y(-3x)=0$. The curve through $(1,0)$ is a unit circle.",
+     "latex": ""
+    }
+   ],
+   "answer": "A clockwise center. Draw the unit circle with a downward arrow on its right side.",
+   "citations": [],
+   "id": "fd1a8684-0930-5173-834a-712606bd612c"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Exit check · Solve and sketch from scratch",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $x'=x+2y$, $y'=-y$ with $(x(0),y(0))=(1,1)$. Classify the origin and mark both eigenvector lines and arrows.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Read the rates.** $A$ is triangular, with rates $1$ and $-1$.",
+     "latex": "A=\\begin{pmatrix}1&2\\\\0&-1\\end{pmatrix}"
+    },
+    {
+     "explanation": "**Find the directions and the weights.** Use $v_+=(1,0)^T$ and $v_-=(-1,1)^T$. The second entry fixes $c_-=1$ and the first gives $c_+=2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Draw the saddle.** On $y=0$, arrow away from the origin. On $y=-x$, arrow toward it. The path from $(1,1)$ initially goes down and right because its velocity is $(3,-1)$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X(t)=2e^t\\binom{1}{0}+e^{-t}\\binom{-1}{1}$. The origin is a saddle.",
+   "citations": [],
+   "id": "8d41cfd7-489d-50d1-abb0-fcfbeefa1aac"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "**Stop for today** when you can complete the exit check and explain why Pre-tutorial 10 turns clockwise.",
+   "citations": [],
+   "id": "8d002782-1a45-52a9-abe4-9bb3da280267"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Later · Remaining methods and Weeks 9–12",
+   "citations": [],
+   "id": "e2a87a84-0523-560a-a1e5-da431c7127ec"
+  },
+  {
+   "type": "paragraph",
+   "text": "When you return, start with [E](#e) for the special eigenvalue cases, then [F](#f) for forcing. Use [G](#g) and [H](#h) to finish the course sheets, then take the [timed final run](#i).",
+   "citations": [],
+   "id": "1dbb895b-8010-5655-ba6a-4fdea0900cb3"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "E · Complex, repeated and zero eigenvalues",
+   "citations": [],
+   "id": "932b7190-c843-517f-8d9a-8a4075599b5a"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "E1 · Build real solutions from complex roots",
+   "citations": [],
+   "id": "f0b15733-76fd-5505-9a6b-e0a33f227520"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Complex pair.** Find one eigenvector for $\\lambda=\\alpha+j\\beta$ with $\\beta>0$. Multiply it by $e^{\\alpha t}(\\cos\\beta t+j\\sin\\beta t)$, then take the real and imaginary parts as two real columns. This works because $A$ is real, so each part alone solves $X'=AX$.",
+   "citations": [],
+   "id": "a7cb656e-e668-56ad-bdc7-fb8a47bf2d76"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 6 · ★ Week 10 lecture · Turn a complex mode into two real ones",
+   "prompt": "Find the real modes of the state system for $y''+2y'+2y=0$.",
+   "steps": [
+    {
+     "explanation": "**Find the pair.** With $X=(y,y')^T$, the first row gives $v_2=\\lambda v_1$.",
+     "latex": "\\begin{gathered}\\lambda=-1\\pm j, \\\\ v=\\binom{1}{-1+j}\\quad(\\lambda=-1+j)\\end{gathered}"
+    },
+    {
+     "explanation": "**Multiply and separate.** Use $e^{jt}=\\cos t+j\\sin t$. Read each part down the column.",
+     "latex": "\\begin{gathered}U=e^{-t}\\binom{\\cos t}{-\\cos t-\\sin t} \\\\ V=e^{-t}\\binom{\\sin t}{\\cos t-\\sin t}\\end{gathered}"
+    }
+   ],
+   "answer": "$X=c_1U+c_2V$. At zero the two real columns are $(1,-1)^T$ and $(0,1)^T$.",
+   "citations": [
+    {
+     "source_id": "c1073cb7-9c86-4eed-8573-a33962a97873",
+     "version": 1,
+     "chunk_id": "8c410e48-c1ba-43cd-9a43-8388f14ff571"
+    },
+    {
+     "source_id": "c1073cb7-9c86-4eed-8573-a33962a97873",
+     "version": 1,
+     "chunk_id": "40f6669f-aac1-4d71-bdc5-b4dd627117c9"
+    }
+   ],
+   "id": "6ac022de-e66f-54e0-8091-964a21031942"
+  },
+  {
+   "type": "practice_problem",
+   "title": "W10 Practice 3 · Find the real modes and use a starting point",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Solve $x'=-x+5y$ and $y'=-4x-5y$ using matrices. Then find the solution through $(0,2)$ and the direction of rotation. The starting point and sketch are added to the assigned exercise from Spiegel, Ch. 11 §§2–6, A Exercise 1(b).",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find one eigenpair.** $\\lambda^2+6\\lambda+25=0$ gives $-3\\pm4j$. Use the positive imaginary root. The first row gives $5v_2=(-2+4j)v_1$.",
+     "latex": "\\lambda=-3+4j,\\qquad v=\\binom{5}{-2+4j}"
+    },
+    {
+     "explanation": "**Build two real columns.** Multiply $v$ by $e^{-3t}(\\cos4t+j\\sin4t)$ and separate the parts.",
+     "latex": "\\begin{gathered}U=e^{-3t}\\binom{5\\cos4t}{-2\\cos4t-4\\sin4t} \\\\ V=e^{-3t}\\binom{5\\sin4t}{-2\\sin4t+4\\cos4t}\\end{gathered}"
+    },
+    {
+     "explanation": "**Match the initial point and read the rotation.** $U(0)=(5,-2)^T$, $V(0)=(0,4)^T$, so $c_1=0,c_2=1/2$. The vertical entry of $A(1,0)^T$ is $-4$, so it turns clockwise.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=c_1U+c_2V$ in general. The requested trajectory is $X=V/2$, a clockwise spiral into the origin.",
+   "citations": [
+    {
+     "source_id": "95e6b15e-2d89-45e8-8287-f23c33c837b3",
+     "version": 1,
+     "chunk_id": "62c59be6-9dd0-4a08-a4c2-60aedeb1793e"
+    }
+   ],
+   "id": "0ae8e97b-5a33-5b74-95f5-49a05a6f90a7"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "E2 · Decide how many eigenvectors a repeated root gives",
+   "citations": [],
+   "id": "ffe1f826-1dcc-5e93-9948-1278efc74b20"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Repeated real rate.** Find the eigenvectors before choosing a formula. If there are two independent ones, use $e^{\\lambda t}$ times each. For example, $A=-2I$ has the two coordinate directions. If you find only one direction $v$, solve $(A-\\lambda I)w=v$.",
+   "citations": [],
+   "id": "d9b1bc47-2d2b-54dc-81fb-82779c0b0894"
+  },
+  {
+   "type": "equation",
+   "latex": "U=e^{\\lambda t}v,\\qquad V=e^{\\lambda t}(tv+w)",
+   "display": true,
+   "citations": [],
+   "id": "a5a1139c-f5f4-5959-853e-925c57802d14"
+  },
+  {
+   "type": "paragraph",
+   "text": "The derivative of $tv+w$ supplies the extra $v$ that matches $(A-\\lambda I)w$. With one eigenvector line and a nonzero real rate, draw a repeated-root node with generic curves tangent to that line near the origin.",
+   "citations": [],
+   "id": "0255d1f3-b1bf-57c4-be60-3ffc16f6be14"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Original · Recover a missing mode and use the initial state",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $X'=\\begin{pmatrix}-2&1\\\\0&-2\\end{pmatrix}X$ with $X(0)=(3,1)^T$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the eigenvector.** At $\\lambda=-2$ the first row of $A+2I$ gives $v_2=0$. Choose $v=(1,0)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Find the second vector.** $(A+2I)w=v$ gives $w_2=1$. Choose $w_1=0$.",
+     "latex": "V=e^{-2t}\\binom{t}{1}"
+    },
+    {
+     "explanation": "**Use the initial point.** The columns at zero are the two coordinate vectors, so the weights are $3$ and $1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X(t)=e^{-2t}\\binom{3+t}{1}$",
+   "citations": [],
+   "id": "19fa985c-e5a1-5dc9-b582-61defd4ab704"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "E3 · Check zero roots and coupled derivatives",
+   "citations": [],
+   "id": "1a6ff2f7-33df-5eb6-a8f7-d86dedc4f0b8"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Zero rate.** A zero mode stays constant because $e^{0t}=1$. Every vector in $\\ker A$ (the set of $X$ with $AX=0$) is an equilibrium. With $A=\\operatorname{diag}(0,-1)$, for example, each state approaches its own point on the horizontal axis.",
+   "citations": [],
+   "id": "9d132705-41db-5d3c-949a-1596e0c5c012"
+  },
+  {
+   "type": "practice_problem",
+   "title": "W10 Practice 2 · Find where a zero mode leaves the state",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "For $x'=2x-3y$ and $y'=2x-3y$, solve the general system using matrices. Then find where the added initial state $(0,1)$ goes as $t\\to\\infty$. Spiegel, Ch. 11 §§2–6, A Exercise 1(c).",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Read the rates.** The determinant of $A$ is zero and the trace is $-1$, so the rates are $0$ and $-1$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Read the directions.** For the zero rate solve $2x-3y=0$, giving $v_0=(3,2)^T$. For $-1$ use $v_{-1}=(1,1)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Use the start.** $3c_0+c_1=0$ and $2c_0+c_1=1$ give $c_0=-1,c_1=3$. The decaying part goes to zero.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=c_0(3,2)^T+c_1e^{-t}(1,1)^T$. From $(0,1)$ the limit is $(-3,-2)^T$.",
+   "citations": [
+    {
+     "source_id": "95e6b15e-2d89-45e8-8287-f23c33c837b3",
+     "version": 1,
+     "chunk_id": "fa31d762-f99e-4fdb-90d8-f65d7adcbfde"
+    }
+   ],
+   "id": "8b5f03ae-2a93-5eef-9381-644f8ba82d0c"
+  },
+  {
+   "type": "paragraph",
+   "text": "If both derivatives appear in each equation, isolate $x',y'$ before reading $A$. In matrix form you have $MX'=BX$. With invertible $M$, row-reduce $[M\\mid B]$ to $[I\\mid A]$.",
+   "citations": [],
+   "id": "ed9ea55f-f7a0-5c65-a873-c973ec883b23"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 7 · W10 Practice 4 · Isolate coupled derivatives",
+   "prompt": "Solve $2x'+y'=2x+7y$ and $3x'+2y'=2x+8y$ using matrices.",
+   "steps": [
+    {
+     "explanation": "**Isolate $x'$.** Double the first equation and subtract the second. Put $x'$ back into the first equation to get $y'$.",
+     "latex": "x'=2x+6y,\\qquad y'=-2x-5y"
+    },
+    {
+     "explanation": "**Find the rates.** Read the matrix after isolating the derivatives. The trace is $-3$ and determinant is $2$.",
+     "latex": "\\lambda^2+3\\lambda+2=(\\lambda+1)(\\lambda+2)"
+    },
+    {
+     "explanation": "**Use the first row of each eigenvector equation.** For $-1$, $3v_1+6v_2=0$. For $-2$, $4v_1+6v_2=0$. Check both vectors using the second row.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X=c_1 e^{-t}\\binom{-2}{1}+c_2 e^{-2t}\\binom{-3}{2}$",
+   "citations": [
+    {
+     "source_id": "95e6b15e-2d89-45e8-8287-f23c33c837b3",
+     "version": 1,
+     "chunk_id": "62c59be6-9dd0-4a08-a4c2-60aedeb1793e"
+    }
+   ],
+   "id": "9860372d-fe77-5f64-bd07-096c8344acd5"
+  },
+  {
+   "type": "paragraph",
+   "text": "Try the same setup on W11 Practice 5 in [G](#g), then classify its eigenvalues and check the direction of rotation.",
+   "citations": [],
+   "id": "b287945d-f721-5b55-a31a-24ef109db9f3"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "F · Variation of parameters",
+   "citations": [],
+   "id": "2ba67f62-2de0-5f64-a00d-f94b51c0c0f8"
+  },
+  {
+   "type": "paragraph",
+   "text": "With forcing, start by solving the zero-input equation. Its constants pick the starting mix. Varying those constants over time lets the mix respond to the input.",
+   "citations": [],
+   "id": "4f38b431-4321-5569-b9c6-397fa53c004c"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Normalize first.** Divide through so the coefficient of $y''$ is $1$. Call the resulting right-hand side $f(t)$. Find two independent homogeneous solutions $y_1,y_2$ and work on an interval where the coefficients and forcing are continuous.",
+   "citations": [],
+   "id": "5821984a-a042-53f6-8387-47337dbd45d4"
+  },
+  {
+   "type": "equation",
+   "latex": "\\begin{gathered}W=y_1y_2'-y_1'y_2, \\\\ u_1'=-\\frac{y_2 f}{W},\\quad u_2'=\\frac{y_1 f}{W}\\end{gathered}",
+   "display": true,
+   "citations": [],
+   "id": "4ca81ba2-5d75-54a3-bed3-7c5b22839aaa"
+  },
+  {
+   "type": "paragraph",
+   "text": "The **Wronskian** $W$ is the determinant of the two solution columns $(y_1,y_1')^T$ and $(y_2,y_2')^T$. The formulas choose $u_1',u_2'$ so the added motion supplies the forcing. Integrate once each and use $y_p=u_1y_1+u_2y_2$. You can choose zero constants of integration because $c_1y_1+c_2y_2$ already supplies them.",
+   "citations": [
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "f814a867-3a2d-4d2b-9fe2-150407bbfbf2"
+    }
+   ],
+   "id": "0c52ae9b-a91f-5bdb-89bb-05f420408993"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Question asks for…",
+    "Where to stop"
+   ],
+   "rows": [
+    [
+     "A particular solution",
+     "Give one $y_p$ and check it against the forced ODE."
+    ],
+    [
+     "The general solution",
+     "Add $c_1y_1+c_2y_2$ to $y_p$."
+    ],
+    [
+     "The solution with initial values",
+     "Use both initial values on the full $y=y_h+y_p$."
+    ]
+   ],
+   "citations": [],
+   "id": "fbddd70e-bffc-5347-bf7f-34d596cd59a1"
+  },
+  {
+   "type": "paragraph",
+   "text": "When initial values are given at $t_0$, you can integrate from $t_0$ to $t$. Both $u_i(t_0)$ then equal zero, and $y_p(t_0)=y_p'(t_0)=0$. The homogeneous part carries the starting values.",
+   "citations": [],
+   "id": "f2a5012b-1043-56e2-a249-143b255d10f6"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 8 · ★ Week 11 Example 11.1 · A forced oscillator",
+   "prompt": "Use variation of parameters on $y''+y=3+3\\cos(2t)$.",
+   "steps": [
+    {
+     "explanation": "**Find the columns.** Use $y_1=\\cos t,\\ y_2=\\sin t$, so $W=1$. The forcing simplifies to $6\\cos^2t$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Find the slopes.** The first gets the minus sign.",
+     "latex": "u_1'=-6\\sin t\\cos^2t,\\qquad u_2'=6\\cos^3t"
+    },
+    {
+     "explanation": "**Integrate.** Substitute $\\cos t$ in the first. For the second, write $\\cos^2t=1-\\sin^2t$ and substitute $\\sin t$.",
+     "latex": "\\begin{gathered}u_1=2\\cos^3t \\\\ u_2=6\\sin t-2\\sin^3t\\end{gathered}"
+    },
+    {
+     "explanation": "**Combine and check.** $u_1\\cos t+u_2\\sin t=3-\\cos(2t)$. Its second derivative contributes $4\\cos(2t)$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y=c_1\\cos t+c_2\\sin t+3-\\cos(2t)$",
+   "citations": [
+    {
+     "source_id": "65bb6ea1-befd-4da6-907f-2169227a4bad",
+     "version": 1,
+     "chunk_id": "8323c8d9-719f-4142-9c26-023a45c6a705"
+    }
+   ],
+   "id": "de6d86fc-681a-58bc-94ca-70b793af0c27"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Original · Normalize and handle a repeated root",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find the particular solution of $2y''+8y'+8y=4e^{-2t}$ with zero initial values. Use variation of parameters.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Divide by two.** The repeated root is $-2$, so the modes are $e^{-2t}$ and $te^{-2t}$. Here $f=2e^{-2t}$.",
+     "latex": "W=e^{-4t}"
+    },
+    {
+     "explanation": "**Find the slopes and integrate.** Use zero constants.",
+     "latex": "\\begin{gathered}u_1'=-2t,\\quad u_2'=2 \\\\ u_1=-t^2,\\quad u_2=2t\\end{gathered}"
+    },
+    {
+     "explanation": "**Combine.** The result and its first derivative both vanish at zero. Substitution into the normalized ODE gives $2e^{-2t}$.",
+     "latex": ""
+    }
+   ],
+   "answer": "y_p=t^2e^{-2t}",
+   "citations": [],
+   "id": "af158a49-84c7-5617-9853-1cb9ce8f4f88"
+  },
+  {
+   "type": "practice_problem",
+   "title": "W11 Practice 4 · Handle a forcing you cannot match with a polynomial or sinusoid",
+   "difficulty": "introductory",
+   "origin": "source",
+   "prompt": "Use variation of parameters to find the general solution of $y''+y=\\sec x$ on $(-\\pi/2,\\pi/2)$. Then apply the added conditions $y(0)=1$, $y'(0)=-1$. Spiegel, Ch. 4 §4.5, A Exercise 2.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the modes.** $y_1=\\cos x$, $y_2=\\sin x$, and $W=1$. The forcing is $1/\\cos x$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Find and integrate the slopes.** The first slope simplifies to $-\\tan x$ and the second to $1$.",
+     "latex": "u_1=\\ln(\\cos x),\\qquad u_2=x"
+    },
+    {
+     "explanation": "**Build the particular solution and use the data.** The chosen $y_p=\\cos x\\ln(\\cos x)+x\\sin x$ has $y_p(0)=y_p'(0)=0$. The given values fix $c_1=1$ and $c_2=-1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=c_1\\cos x+c_2\\sin x+\\cos x\\ln(\\cos x)+x\\sin x$. For the added IVP, $c_1=1$ and $c_2=-1$.",
+   "citations": [
+    {
+     "source_id": "d893a475-855d-4bcd-8fa5-79ebf471cb8c",
+     "version": 1,
+     "chunk_id": "db2e55f1-8baa-47ad-aa88-71f492493bac"
+    }
+   ],
+   "id": "616faea3-e158-5248-adcd-f46e0b35d5b4"
+  },
+  {
+   "type": "solution",
+   "title": "The same idea in matrix notation",
+   "text": "For $X'=AX+g(t)$, let $\\Phi$ have independent homogeneous solutions as columns. Try $X=\\Phi u$. The product rule gives $X'=A\\Phi u+\\Phi u'$, so $\\Phi u'=g(t)$. Solve for the two entries of $u'$, then integrate. For $X=(y,y')^T$ the input is $(0,f)^T$, and $\\det\\Phi$ is the Wronskian above.",
+   "collapsed": true,
+   "id": "7ed1e288-5342-5bb8-9d0d-4987f5b1b1f7",
+   "citations": []
+  },
+  {
+   "type": "solution",
+   "title": "Lecture replay · A repeated root with an unspecified input",
+   "text": "For $y''+4y'+4y=f(t)$ from Week 11, use $y_1=e^{-2t}$ and $y_2=te^{-2t}$. Then $W=e^{-4t}$, $u_1'=-te^{2t}f(t)$ and $u_2'=e^{2t}f(t)$. Integrating both from $0$ to $t$ and combining gives the zero-initial-data response \n\n$$\ny_p(t)=\\int_0^t(t-s)e^{-2(t-s)}f(s)\\,ds.\n$$\n\nIf the problem gives you the impulse response $h(t)=te^{-2t}u(t)$ and asks for the output from rest, the same expression is the causal convolution $h*f$. If it specifies variation of parameters, show the two slopes first.",
+   "collapsed": true,
+   "id": "1c5c73c0-dc9a-5d71-bed5-80b3cbf8656c",
+   "citations": []
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "G · Finish the course problems from Weeks 9–11",
+   "citations": [],
+   "id": "7b6bff6b-a969-509d-a6da-b9bf5c6d6cd4"
+  },
+  {
+   "type": "paragraph",
+   "text": "Work by skill. For each row, try the source sheet first and open the matching part of the Final Study Guide after you’ve attempted it. A problem is done when you can explain the method and fix any mistake on a clean page.",
+   "citations": [],
+   "id": "6f3b24d8-897c-5400-a9bc-7a7f660ad524"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Order",
+    "Problems to complete",
+    "What to check"
+   ],
+   "rows": [
+    [
+     "1 · Real modes",
+     "[W10 #1–2](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/95e6b15e-2d89-45e8-8287-f23c33c837b3?page=1)",
+     "Match the initial state. Explain the constant mode in #2."
+    ],
+    [
+     "2 · Complex modes",
+     "[W10 #3](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/95e6b15e-2d89-45e8-8287-f23c33c837b3?page=2) and [#6](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/95e6b15e-2d89-45e8-8287-f23c33c837b3?page=3)",
+     "Keep the real and imaginary columns separate."
+    ],
+    [
+     "3 · Set up harder systems",
+     "[W10 #4](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/95e6b15e-2d89-45e8-8287-f23c33c837b3?page=2) and [#5](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/95e6b15e-2d89-45e8-8287-f23c33c837b3?page=3)",
+     "Isolate the derivatives in #4. Use both initial values in #5."
+    ],
+    [
+     "4 · Draw the motion",
+     "[W11 #1](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=1), [#3](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=2) and [#5](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=3)",
+     "Draw the eigenvector lines or compute the test arrow."
+    ],
+    [
+     "5 · Handle forcing",
+     "[W11 #2](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=1), [#4](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=2) and [#6](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d893a475-855d-4bcd-8fa5-79ebf471cb8c?page=3)",
+     "Check the normalized forcing and substitute the particular solution."
+    ],
+    [
+     "6 · Return to convolution",
+     "[W9 #1–2](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d83498ae-8bed-4609-afee-0451cc578faf?page=1), [#3–4](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d83498ae-8bed-4609-afee-0451cc578faf?page=2), [#5](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d83498ae-8bed-4609-afee-0451cc578faf?page=3) and [#6](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d83498ae-8bed-4609-afee-0451cc578faf?page=4)",
+     "Find the overlap or switching times. Check the initial and final behaviour."
+    ]
+   ],
+   "citations": [],
+   "id": "ce51b61a-fc01-5f69-8316-3d3936a61e83"
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Lecture replay.** [W9 Example 9.10](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/9d9ef846-9e89-4a8b-92c6-346be22065cc?page=14) for the state setup, [W10 pp. 2–3](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/c1073cb7-9c86-4eed-8573-a33962a97873?page=2) for real modes, and [W11 pp. 8–9](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/65bb6ea1-befd-4da6-907f-2169227a4bad?page=8) for variation of parameters and convolution applied to the same repeated-root ODE.",
+    "**Pre-tutorials.** Finish [T8 (a) and (b)](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/d5348bae-9195-4934-b1a9-f6a1bfa43f4c?page=1) for signal energy, power and convolution. Redo T9 and T10 when you can work without the examples.",
+    "**Worked solutions.** [Week 9](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/docs/f3002276-03ae-4e21-b73e-fc859664735c#week-9-practice) · [Week 10](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/docs/f3002276-03ae-4e21-b73e-fc859664735c#week-10-practice) · [Week 11](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/docs/f3002276-03ae-4e21-b73e-fc859664735c#week-11-practice) · [Tutorials](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/docs/f3002276-03ae-4e21-b73e-fc859664735c#tutorials)."
+   ],
+   "ordered": false,
+   "citations": [],
+   "id": "7d6ed0cc-444a-5d9a-a1c7-b88c0812f1fd"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "H · Week 12 · Euler and second-order Runge–Kutta",
+   "citations": [],
+   "id": "e1c09fa1-52fb-5cba-8fe0-64c45d59c915"
+  },
+  {
+   "type": "paragraph",
+   "text": "For $y'=f(t,y)$, take $N$ equal steps from $t_0$ to $t_{\\rm end}$ using $h=(t_{\\rm end}-t_0)/N$. Keep the sign of $h$ when stepping backwards. The practice sheet uses $x$ where we use $t$.",
+   "citations": [],
+   "id": "389a1f4c-eae0-5c26-b587-194cee2276fc"
+  },
+  {
+   "type": "paragraph",
+   "text": "At each step, start with $k_1=hf(t_n,y_n)$. The Week 12 lecture puts the full step size $h$ inside each $k$, so each $k$ is a proposed change in $y$.",
+   "citations": [
+    {
+     "source_id": "fb14ce0a-0dba-4df2-9c5c-912df4acea96",
+     "version": 1,
+     "chunk_id": "c4ddab17-ff3f-4d6d-bd01-2cc22b2cb844"
+    },
+    {
+     "source_id": "fb14ce0a-0dba-4df2-9c5c-912df4acea96",
+     "version": 1,
+     "chunk_id": "9e2c6d6c-2c41-4dca-acfe-59d2964dca69"
+    }
+   ],
+   "id": "df56e492-437d-59e7-8288-5d585c05a198"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Method",
+    "Where to sample again",
+    "Update"
+   ],
+   "rows": [
+    [
+     "Forward Euler",
+     "Use the starting slope once.",
+     "$y_n+k_1$"
+    ],
+    [
+     "Modified Euler",
+     "Predict the endpoint and use $k_2=hf(t_n+h,y_n+k_1)$.",
+     "$y_n+(k_1+k_2)/2$"
+    ],
+    [
+     "Midpoint",
+     "Predict halfway and use $k_2=hf(t_n+h/2,y_n+k_1/2)$.",
+     "$y_n+k_2$"
+    ]
+   ],
+   "citations": [],
+   "id": "74b5007f-b0dd-5760-9387-75801d8728c1"
+  },
+  {
+   "type": "paragraph",
+   "text": "Modified Euler averages the starting and predicted endpoint slopes. Midpoint uses a slope from halfway and applies it over the full step. The practice sheet also calls these the **average-slope** and **midpoint** methods.",
+   "citations": [],
+   "id": "863d0381-f5e1-527c-8947-1b5ff07093ed"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 9 · Compare three ways to take one step",
+   "prompt": "For $y'=t+y^2$ with $y(0)=1$, estimate $y(0.2)$ with each method. The first change is $k_1=0.2(0+1^2)=0.2$.",
+   "steps": [
+    {
+     "explanation": "**Euler.** Take the full change from the starting slope.",
+     "latex": "y_1=1+0.2=1.2"
+    },
+    {
+     "explanation": "**Modified Euler.** From the Euler prediction $(0.2,1.2)$, get $k_2=0.2(0.2+1.2^2)=0.328$.",
+     "latex": "y_1=1+(0.2+0.328)/2=1.264"
+    },
+    {
+     "explanation": "**Midpoint.** From the half-step prediction $(0.1,1.1)$, get $k_2=0.2(0.1+1.1^2)=0.262$.",
+     "latex": "y_1=1+0.262=1.262"
+    }
+   ],
+   "answer": "Euler gives 1.2, modified Euler gives 1.264, and midpoint gives 1.262.",
+   "citations": [],
+   "id": "65a7d021-0031-5853-b610-a767ada4f405"
+  },
+  {
+   "type": "solution",
+   "title": "Why the lecture calls both methods second-order",
+   "text": "The lecture writes $k_2=hf(t_n+\\alpha h,y_n+\\beta k_1)$ and the update as $y_n+ak_1+bk_2$. Matching the Taylor terms through $h^2$ gives $a+b=1$ and $\\alpha b=\\beta b=1/2$. Modified Euler uses $a=b=1/2,\\ \\alpha=\\beta=1$. Midpoint uses $a=0,\\ b=1,\\ \\alpha=\\beta=1/2$.",
+   "collapsed": true,
+   "id": "d6441d24-0d1f-5910-88cb-926bad6add54",
+   "citations": []
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Method",
+    "Error in one step from the exact state",
+    "Global error at a fixed final time"
+   ],
+   "rows": [
+    [
+     "Forward Euler",
+     "$O(|h|^2)$",
+     "$O(|h|)$"
+    ],
+    [
+     "Modified Euler and midpoint",
+     "$O(|h|^3)$",
+     "$O(|h|^2)$"
+    ]
+   ],
+   "citations": [],
+   "id": "b387cf4f-ec7c-559c-9897-7d740062b918"
+  },
+  {
+   "type": "paragraph",
+   "text": "For smooth problems with small enough steps, halving $|h|$ typically divides the global error by about $2$ for Euler and $4$ for the two second-order methods. Compare at the same final time.",
+   "citations": [],
+   "id": "b090bc4b-3bf8-5b96-b383-6e4fd3d3710b"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 10 · ★ Week 12 lecture · Step both states of the forced ODE",
+   "prompt": "Take two Euler steps of $h=0.1$ for $y''+7y'+12y=6$, starting at $y(0)=y'(0)=0$. The homogeneous equation is the one from Pre-tutorial 9.",
+   "steps": [
+    {
+     "explanation": "**Use the state.** Let $v=y'$. At the start of a step the slopes are $v_n$ and $6-7v_n-12y_n$.",
+     "latex": "\\begin{gathered}y_{n+1}=y_n+0.1v_n \\\\ v_{n+1}=v_n+0.1(6-7v_n-12y_n)\\end{gathered}"
+    },
+    {
+     "explanation": "**First step.** Both updates use the old row $(y_0,v_0)=(0,0)$.",
+     "latex": "(y_1,v_1)=(0,0.6)"
+    },
+    {
+     "explanation": "**Second step.** Now both updates use $(0,0.6)$. The exact $y(0.2)$ from the lecture is about $0.076370$.",
+     "latex": "(y_2,v_2)=(0.06,0.78)"
+    }
+   ],
+   "answer": "$y(0.2)\\approx0.06$ and $y'(0.2)\\approx0.78$ by Euler.",
+   "citations": [
+    {
+     "source_id": "fb14ce0a-0dba-4df2-9c5c-912df4acea96",
+     "version": 1,
+     "chunk_id": "47d74deb-b3d8-45ee-801d-71a55e0d9132"
+    },
+    {
+     "source_id": "fb14ce0a-0dba-4df2-9c5c-912df4acea96",
+     "version": 1,
+     "chunk_id": "fe5e8ba9-b6e9-4755-b678-24300c117520"
+    },
+    {
+     "source_id": "fb14ce0a-0dba-4df2-9c5c-912df4acea96",
+     "version": 1,
+     "chunk_id": "e8713132-f5fc-4755-a44b-9856d4a930ec"
+    }
+   ],
+   "id": "4edf0e46-ec21-5c89-9ad2-17e6603ecb93"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Original · Euler · Step a system twice",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use Euler with $h=0.1$ for $x'=y$, $y'=-x$ starting from $(1,0)$. Estimate $X(0.2)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Step from $(1,0)$.** The slope vector there is $(0,-1)$.",
+     "latex": "X_1=\\binom{1}{-0.1}"
+    },
+    {
+     "explanation": "**Recompute both slopes.** At $X_1$ the slope is $(-0.1,-1)$. Update both entries from $X_1$.",
+     "latex": "X_2=\\binom{1}{-0.1}+0.1\\binom{-0.1}{-1}"
+    }
+   ],
+   "answer": "$\\displaystyle X(0.2)\\approx\\binom{0.99}{-0.2}$",
+   "citations": [],
+   "id": "afe2a97d-e46e-5638-bdbc-a0e7de3c6147"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Original · Error · Predict what halving the step buys you",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "The global errors at the same final time are $0.04$ for Euler and $0.0016$ for midpoint at step size $h$. If the leading error terms dominate, estimate each error at $h/2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Scale at fixed final time.** Euler has one power of $h$. Midpoint has two.",
+     "latex": "\\begin{gathered}0.04/2=0.02 \\\\ 0.0016/2^2=0.0004\\end{gathered}"
+    }
+   ],
+   "answer": "$0.02$ for Euler and $0.0004$ for midpoint.",
+   "citations": [],
+   "id": "9468a10d-44b4-53f7-9693-c40d5cd81ab3"
+  },
+  {
+   "type": "paragraph",
+   "text": "**Week 12 assigned problems.** Work from the Spiegel practice sheet. Keep full values between steps and round when reporting the endpoint.",
+   "citations": [],
+   "id": "e6f751da-6136-5c20-976b-a170031a4d0e"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Read or solve",
+    "What to practise"
+   ],
+   "rows": [
+    [
+     "[Lecture pp. 1–5](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/fb14ce0a-0dba-4df2-9c5c-912df4acea96?page=1)",
+     "Replay Example 12.1 and the forced-system table. Recompute the next row from the preceding row."
+    ],
+    [
+     "[Lecture pp. 6–7](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/fb14ce0a-0dba-4df2-9c5c-912df4acea96?page=6)",
+     "Compare the two choices for the second slope."
+    ],
+    [
+     "[W12 #1–2](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/a59f0fe3-2b6c-4d6c-9071-574eeecbcc39?page=1)",
+     "Euler and modified Euler with a fixed step count."
+    ],
+    [
+     "[W12 #3–4](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/a59f0fe3-2b6c-4d6c-9071-574eeecbcc39?page=2)",
+     "Compare five and ten steps. Use radians in #3 and a negative step in #4."
+    ],
+    [
+     "[W12 #5–6](/courses/206af2a6-c1f1-4700-ac44-5eba708c676b/sources/a59f0fe3-2b6c-4d6c-9071-574eeecbcc39?page=3)",
+     "Compare all three methods in #5. Advance two states together in #6."
+    ]
+   ],
+   "citations": [],
+   "id": "3c0653fc-e0a9-5178-aeb0-1e5931759ef1"
+  },
+  {
+   "type": "solution",
+   "title": "Week 12 answer check · #1–2",
+   "text": "**#1.** With $h=0.1$, the first Euler row has $y_1=0$. Modified Euler predicts zero, then averages changes $0$ and $0.02$ to give $y_1=0.01$. At $0.5$, Euler gives $0.221020$ and modified Euler gives $0.294894$. The exact $y=2e^x-2x-2$ gives $0.297443$.\n\n**#2.** Start at $x=1$ with $h=0.1$. The first Euler value is $0.1$. For modified Euler the second change is $0.1(1.1^2-0.1)=0.111$, giving $y_1=0.1055$. At $1.6$, Euler gives $0.781703$ and modified Euler gives $0.812968$. The exact $y=x^2-2x+2-e^{1-x}$ gives $0.811188$.",
+   "collapsed": true,
+   "id": "2dfde90a-0602-5627-b7b3-59446681d5dd",
+   "citations": []
+  },
+  {
+   "type": "solution",
+   "title": "Week 12 answer check · #3–4",
+   "text": "**#3.** Use $f=\\sin y$ in radians. With five steps, Euler gives $1.944388$ and modified Euler $1.953061$. With ten, they give $1.951092$ and $1.955471$. Separating gives $\\tan(y/2)=e^x\\tan(1/2)$, so the exact endpoint is about $1.956295$.\n\n**#4.** Step from $3$ to $1$ with $h=-0.4$ or $-0.2$. With five steps, Euler gives $1.882374$ and modified Euler $2.000409$. With ten, they give $1.938096$ and $2.000054$. The implicit solution is $2xy-x^2+y^2=7$ by exactness. The branch through $(3,2)$ gives $y(1)=2$.",
+   "collapsed": true,
+   "id": "364428fe-e385-55c5-bf3a-f1c1dd53c681",
+   "citations": []
+  },
+  {
+   "type": "solution",
+   "title": "Week 12 answer check · #5–6",
+   "text": "**#5.** Use $h=-0.1$ or $-0.05$. With five steps, Euler, modified Euler and midpoint give $0.734216,\\ 0.854442,\\ 0.861414$. With ten they give $0.794784,\\ 0.849547,\\ 0.850924$. A high-accuracy numerical reference is $0.847957$.\n\n**#6.** Use $v=y'$ and $v'=x+y$. For $h=0.1$, the first step gives $(y,v)=(0,0)$ at $x=0.1$. The second gives $(0,0.01)$ at $x=0.2$. After ten steps, $y(1)\\approx0.122532$. The exact $y=\\sinh x-x$ gives $0.175201$. With $h=0.05$, Euler gives $0.147406$.",
+   "collapsed": true,
+   "id": "b9c4bb9d-7f95-5024-b224-481d85ea7cd1",
+   "citations": []
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "I · Timed final run",
+   "citations": [],
+   "id": "566ece27-38d5-5e68-ab3a-17cc68eca3ba"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "text": "Do Questions 1–5 in 45 minutes with the solutions closed. Add Question 6 for another 8 minutes if you want a Week 9 check. Work on paper and write down the first equation you need before calculating.",
+   "citations": [],
+   "id": "97dc3055-f865-5408-8af8-dcf1aed86409"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Question 1",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y''-y'-2y=0$, $y(0)=1$, $y'(0)=0$ using a matrix. Sketch the phase portrait with both invariant lines, arrows, and the trajectory through the starting point.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Build the state.** $x_1=y,\\ x_2=y'$. Read the second row from $y''=2y+y'$.",
+     "latex": "A=\\begin{pmatrix}0&1\\\\2&1\\end{pmatrix}"
+    },
+    {
+     "explanation": "**Find both modes.** $(\\lambda-2)(\\lambda+1)=0$ and $v_2=\\lambda v_1$. On $x_2=2x_1$ arrows point out. On $x_2=-x_1$ they point in.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Match the start.** $c_++c_-=1$ and $2c_+-c_-=0$ give $c_+=1/3,c_-=2/3$. At $(1,0)$ the initial arrow is $(0,2)$, so the curve goes up and bends toward the outgoing line.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=\\tfrac13e^{2t}+\\tfrac23e^{-t}$. The origin is a saddle.",
+   "citations": [],
+   "id": "42426a16-7501-5890-994e-996888c11fb1"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Question 2",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "For $x'=x-4y$, $y'=x+y$, find the trajectory through $(0,1)$. Give its phase portrait type and rotation.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find one eigenpair.** Solve $(1-\\lambda)^2+4=0$. For $\\lambda=1+2j$, take $v=(2,-j)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Get real solutions.** The real part of $e^{(1+2j)t}v$ starts at $(2,0)$ and the imaginary part starts at $(0,-1)$. Take minus the imaginary part.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Check the sketch.** The real part of the eigenvalue is positive and $A(1,0)^T=(1,1)^T$. The curve expands and goes up from the right-hand axis.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=e^t(-2\\sin 2t,\\ \\cos 2t)^T$. The portrait is a counterclockwise spiral source.",
+   "citations": [],
+   "id": "3f4b95bc-9855-5257-a7f5-e32982b76bc4"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Question 3",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $x'=-x$, $y'=3x-y$ through $(1,2)$. Show how you get two independent modes.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the root and direction.** The repeated root is $-1$. The eigenvector equation gives $v=(0,1)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Build the missing mode.** Solve $(A+I)w=v$ to get $w=(1/3,0)^T$. The second mode is $e^{-t}(tv+w)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Apply the data.** At zero the columns are $v$ and $w$, so the weights are $2$ and $3$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle X(t)=e^{-t}\\binom{1}{2+3t}$",
+   "citations": [],
+   "id": "bc73bafd-d664-5184-aed6-f96b5eb563aa"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Question 4",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use variation of parameters to find one particular solution of $2y''-8y=2e^{2t}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Divide by two.** $y_1=e^{2t}$, $y_2=e^{-2t}$, $W=-4$ and $f=e^{2t}$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Integrate the slopes.** $u_1'=1/4$ and $u_2'=-e^{4t}/4$. Choose $u_1=t/4$ and $u_2=-e^{4t}/16$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Combine.** The second product is $-e^{2t}/16$, a homogeneous term. The first product alone gives $y_p''-4y_p=e^{2t}$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\displaystyle y_p=\\tfrac14 te^{2t}$",
+   "citations": [],
+   "id": "f13976e8-f23f-5a33-93ae-3230e8eee2a2"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Question 5",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use one midpoint step to estimate $y(0.8)$ for $y'=t^2-y$ with $y(1)=2$. Show the time, value and slope at the estimated midpoint.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Use a negative step.** $h=-0.2$ and $k_1=(-0.2)(1-2)=0.2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Sample halfway.** The estimated state is $(0.9,2.1)$ and its slope is $0.9^2-2.1=-1.29$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Take the full change.** $k_2=(-0.2)(-1.29)=0.258$. Add it to the starting value of $2$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y(0.8)\\approx2.258$.",
+   "citations": [],
+   "id": "95880111-3293-53ab-b61f-efd5532402cd"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Final run · Week 9 · Question 6",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "A system starts from rest with $h(t)=e^{-t}u(t)$. Find the output for $x(t)=u(t)-u(t-2)$. Give the response before and after the switch at $t=2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "**Find the response to one step.** Integrate the impulse response from zero to $t$ to get $g(t)=(1-e^{-t})u(t)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Shift and subtract.** The input turns off at time $2$, so the output is $g(t)-g(t-2)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Check the switch.** At $t=2$ both formulas give $1-e^{-2}$ and the output decays afterward.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y(t)=1-e^{-t}$ for $0\\le t<2$ and $(1-e^{-2})e^{-(t-2)}$ for $t\\ge2$. The output is zero before $t=0$.",
+   "citations": [],
+   "id": "989a9c42-d073-51af-8cb5-dfceb947ddbf"
+  },
+  {
+   "type": "paragraph",
+   "text": "After grading your work, redo the first missed step from memory. Use [B](#b) for roots, [C](#c) for initial values, [D](#d) for arrows, [E](#e) for the second mode, [F](#f) for forcing, or [H](#h) for the step updates.",
+   "citations": [],
+   "id": "15f43748-eaf1-5a6a-a965-67462df0e2b8"
+  }
+ ]
+}

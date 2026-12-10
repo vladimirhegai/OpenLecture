@@ -6,6 +6,7 @@ import { Tex } from "./Markdown";
 const FORMULA_SHEET_NOTES = new Set([
   "1e13b9a3-b8a2-43a7-bcb3-6d372b1f5249", // Laplace Transforms: Learn It in One Day
   "77d4b2e9-9cf0-431d-854c-7f580645c4bf", // End of day review (1)
+  "f3002276-03ae-4e21-b73e-fc859664735c", // Final Study Guide
 ]);
 
 export function supportsFormulaSheet(noteId: string | undefined) {

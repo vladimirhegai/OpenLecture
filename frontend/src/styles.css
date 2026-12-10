@@ -684,6 +684,8 @@ kbd {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  container-type: inline-size;
   scroll-behavior: smooth;
 }
 
@@ -3832,10 +3834,11 @@ a.note-link {
 }
 
 .cs-svg {
-  display: inline-block;
+  display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 340px;
+  max-height: 540px;
   overflow: visible;
 }
 
@@ -3988,19 +3991,27 @@ a.note-link {
 .cs-notes.cs-empty { background: none; border-color: transparent; }
 .cs-notes.cs-empty .cs-notes-label { display: none; }
 
-.cs-body { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
-.cs-body > .cs-stage { flex: 1 1 300px; min-width: 0; }
-.cs-values {
-  flex: 0 0 140px;
+.sheet .cs-card {
+  width: min(1100px, calc(100cqi - 64px));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px 24px;
   box-sizing: border-box;
-  padding: 7px 8px;
+}
+.cs-body { display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch; }
+.cs-body > .cs-stage { flex: 1 1 560px; min-width: 0; }
+.cs-values {
+  flex: 0 0 195px;
+  box-sizing: border-box;
+  padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--paper);
-  font-size: 14px;
+  font-size: 14.5px;
   align-self: stretch;
   contain: size; /* the circuit sets the row height; a long list scrolls instead of growing the card */
-  min-height: 150px;
+  min-height: 190px;
   overflow-y: auto;
 }
 .cs-values ul { list-style: none; margin: 4px 0 0; padding: 0; }

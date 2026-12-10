@@ -1,0 +1,981 @@
+{
+ "title": "End of day review (1)",
+ "week": "endreview1",
+ "topic_keys": [
+  "laplace_transform",
+  "laplace_ivp",
+  "linear_systems",
+  "phase_portraits"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Start here",
+   "citations": [],
+   "id": "845db0c4-0c5a-5f8a-abf0-0d0ce8cac4d2"
+  },
+  {
+   "type": "paragraph",
+   "text": "Review a method and its worked example, then solve the matching practice problems on paper. The **Formula sheet** button in the toolbar opens the exam sheet. Drag its title to move it or drag a corner to resize it.",
+   "citations": [],
+   "id": "67f0c47c-ccde-5fd3-8971-0ffab8430e5d"
+  },
+  {
+   "type": "paragraph",
+   "text": "[Laplace notes](#laplace-notes) · [Laplace practice](#laplace-practice) · [Linear systems notes](#linear-systems-notes) · [Linear systems practice](#linear-systems-practice) · [Mixed check](#mixed-check)",
+   "citations": [],
+   "id": "9088e51a-3040-5a71-9df2-77f9de36dc80"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Laplace notes",
+   "citations": [],
+   "id": "e411da9a-5daf-5eeb-b683-776ce1009a81"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "LA · Go both ways with the table",
+   "citations": [],
+   "id": "1ee154d8-cfcb-5bd5-958c-4f88639f28ff"
+  },
+  {
+   "type": "paragraph",
+   "text": "To transform, match each term in time to a row. Keep its coefficient outside the transform. To invert, separate the terms in $s$ and adjust each numerator to match a row.",
+   "citations": [],
+   "id": "8e7935b7-2f9c-5115-9161-63fc55296046"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Time",
+    "Transform"
+   ],
+   "rows": [
+    [
+     "$1,\\ t,\\ t^2$",
+     "$1/s,\\ 1/s^2,\\ 2/s^3$"
+    ],
+    [
+     "$e^{at}$",
+     "$1/(s-a)$"
+    ],
+    [
+     "$\\cos(\\omega t)$",
+     "$s/(s^2+\\omega^2)$"
+    ],
+    [
+     "$\\sin(\\omega t)$",
+     "$\\omega/(s^2+\\omega^2)$"
+    ]
+   ],
+   "citations": [],
+   "id": "01dbbf94-34f4-567e-9042-bcaceed32716"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 1 · Invert a mixed numerator",
+   "prompt": "Find $\\mathcal L^{-1}\\{(3s+8)/(s^2+16)\\}$.",
+   "steps": [
+    {
+     "explanation": "**Split the top.** Terms with $s$ give cosine. Constant terms give sine after matching the frequency on top.",
+     "latex": "\\frac{3s+8}{s^2+16}=3\\frac{s}{s^2+16}+2\\frac{4}{s^2+16}"
+    }
+   ],
+   "answer": "$3\\cos(4t)+2\\sin(4t)$.",
+   "citations": [],
+   "id": "468ae32c-104f-5b70-9ade-c0efc911b1df"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "LB · Recognize an exponential shift",
+   "citations": [],
+   "id": "b02003cb-83c5-5ccc-9741-a506fd0c9f3b"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{e^{at}f(t)\\}=F(s-a)",
+   "display": true,
+   "citations": [],
+   "id": "b8f8d054-f16e-5ba0-8609-ea7182b37d9f"
+  },
+  {
+   "type": "paragraph",
+   "text": "Multiplying by $e^{at}$ changes the rate in the transform. Apply the shift to every $s$ in the original formula, including the numerator. To work backward, complete the square first.",
+   "citations": [],
+   "id": "a4daef92-2f92-5754-9e8c-c15396296b75"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 2 · Read the shift after completing the square",
+   "prompt": "Invert $(s+2)/(s^2+4s+13)$.",
+   "steps": [
+    {
+     "explanation": "**Complete the square.** The denominator is $(s+2)^2+9$ and the top is already $s+2$. The cosine frequency is $3$ and $s+2$ means $a=-2$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$e^{-2t}\\cos(3t)$.",
+   "citations": [],
+   "id": "6a535ee3-1c02-5ce1-904e-00ddb0c43fae"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "LC · Set up partial fractions",
+   "citations": [],
+   "id": "05ffcd2b-c7a0-5b64-a557-aac9262fdd64"
+  },
+  {
+   "type": "paragraph",
+   "text": "Factor the denominator before choosing numerators. Cover-up works for a simple linear pole. For a repeated pole or a quadratic, clear denominators and match coefficients.",
+   "citations": [],
+   "id": "7c0f4748-c1c5-508a-9a5b-2f2fb11e12c7"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Factor in the denominator",
+    "Terms to include"
+   ],
+   "rows": [
+    [
+     "$s-a$",
+     "$A/(s-a)$"
+    ],
+    [
+     "$(s-a)^2$",
+     "$A/(s-a)+B/(s-a)^2$"
+    ],
+    [
+     "An irreducible quadratic",
+     "$(Bs+C)/\\text{quadratic}$"
+    ]
+   ],
+   "citations": [],
+   "id": "9b0e3ae4-2c50-5b31-b3ae-1caff11c4da1"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 3 · Keep both powers at a repeated pole",
+   "prompt": "Split $5/(s(s+1)^2)$ and invert.",
+   "steps": [
+    {
+     "explanation": "**Clear the denominator.** Write $5=A(s+1)^2+Bs(s+1)+Cs$. Use $s=0$ for $A=5$, $s=-1$ for $C=-5$, and the $s^2$ term for $B=-5$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Invert.** The $1/(s+1)^2$ term gives $te^{-t}$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$5-5e^{-t}-5te^{-t}$.",
+   "citations": [],
+   "id": "5b02f017-1a98-500b-97fc-017a9c80b3ce"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "LD · Carry the initial values through the ODE",
+   "citations": [],
+   "id": "cf80a127-ef7d-5aac-b955-f0f4dd8bbdf3"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{y'\\}=sY-y(0)",
+   "display": true,
+   "citations": [],
+   "id": "d640b562-6c45-50f9-9668-6aa574456102"
+  },
+  {
+   "type": "equation",
+   "latex": "\\mathcal L\\{y''\\}=s^2Y-sy(0)-y'(0)",
+   "display": true,
+   "citations": [],
+   "id": "06828f2e-ba40-543b-91a8-a1320bdd6ec5"
+  },
+  {
+   "type": "paragraph",
+   "text": "Write the derivative transforms on the first line and substitute the starting values. Collect the $Y$ terms, divide, then put the result into table shapes. Check both starting values for a second-order equation.",
+   "citations": [],
+   "id": "6a1b14e7-f570-5230-b27f-512e53a7b1dd"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 4 · Transform a second-order IVP from start to finish",
+   "prompt": "Solve $y''+y=2$ with $y(0)=0$, $y'(0)=1$.",
+   "steps": [
+    {
+     "explanation": "**Transform and collect.** The derivative term is $s^2Y-1$, and the input becomes $2/s$.",
+     "latex": "(s^2+1)Y=1+\\frac2s"
+    },
+    {
+     "explanation": "**Split and invert.** The forcing term splits into $2/s-2s/(s^2+1)$. The initial slope supplies the sine.",
+     "latex": "Y=\\frac2s-\\frac{2s}{s^2+1}+\\frac1{s^2+1}"
+    }
+   ],
+   "answer": "$y=2-2\\cos t+\\sin t$.",
+   "citations": [],
+   "id": "0fd74693-74f7-552a-ad87-76270ffda98a"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Laplace practice",
+   "citations": [],
+   "id": "898a0de0-9ac4-5568-8cde-2d13c3e1c27a"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "A · Read the table in both directions",
+   "citations": [],
+   "id": "fdabf5e9-9843-5944-b34a-282d1da975db"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · A1 · Transform a sum",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{2t^3-3\\cos(4t)+5e^{-2t}\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Use $3!=6$ for the power. The cosine has $s$ on top. The exponential shifts its pole to $-2$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$12/s^4-3s/(s^2+16)+5/(s+2)$.",
+   "citations": [],
+   "id": "c2659273-6fbb-51ac-952f-1b73eed048a9"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · A2 · Match the numerator",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{6}{s^3}+\\dfrac{10-2s}{s^2+25}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$2/s^3$ gives $t^2$. Split the second fraction. Sine needs $5$ on top, and cosine needs $s$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$3t^2+2\\sin(5t)-2\\cos(5t)$.",
+   "citations": [],
+   "id": "3aeda915-db8d-50dc-8117-6333d54c6d32"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · A3 · Read the pole",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{4}{s-3}-\\dfrac{2}{s+3}+\\dfrac{7}{s}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Read $s-3$ as growth and $s+3$ as decay. The last term is a constant.",
+     "latex": ""
+    }
+   ],
+   "answer": "$4e^{3t}-2e^{-3t}+7$.",
+   "citations": [],
+   "id": "6180f246-a8dd-50eb-85df-21ef6ba9d7b9"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "B · Shift in s",
+   "citations": [],
+   "id": "520d12a8-63f5-5ac0-8b98-dc9237ffaadb"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · B1 · Transform a growing sinusoid",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $\\mathcal L\\{3e^{2t}\\sin(4t)\\}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Start with $4/(s^2+16)$. Replace both occurrences of $s$ in the table pattern by $s-2$ and keep the factor $3$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$12/((s-2)^2+16)$.",
+   "citations": [],
+   "id": "7e8e30e5-1aea-5f39-8a4e-ba8ef2e86f88"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · B2 · Complete the square and invert",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{s+5}{s^2+6s+13}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The denominator is $(s+3)^2+4$. Write the numerator as $(s+3)+2$. The sine has frequency $2$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$e^{-3t}(\\cos(2t)+\\sin(2t))$.",
+   "citations": [],
+   "id": "9e2d7521-6d05-570e-b15c-44bd5c7c937a"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · B3 · Shift a power",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{18}{(s-1)^4}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$6/s^4$ gives $t^3$. Multiply by $3$ and read $s-1$ as the shift corresponding to $e^t$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$3t^3e^t$.",
+   "citations": [],
+   "id": "143686ea-9899-54eb-9db7-f509f79ea763"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C · Partial fractions",
+   "citations": [],
+   "id": "c3183b95-a74c-5542-a141-b4a5d6be308b"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C1 · Two distinct poles",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{5s+7}{(s+1)(s+3)}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Cover up $s+1$ and evaluate at $-1$ to get $1$. Cover up $s+3$ and evaluate at $-3$ to get $4$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$e^{-t}+4e^{-3t}$.",
+   "citations": [],
+   "id": "5d386878-3b8a-5960-baa9-0b79737361c5"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C2 · Repeated pole",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{3s+8}{(s+2)^2}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Write $3s+8=3(s+2)+2$. The squared denominator gives a factor of $t$ in time.",
+     "latex": ""
+    }
+   ],
+   "answer": "$3e^{-2t}+2te^{-2t}$.",
+   "citations": [],
+   "id": "8bd2d17f-b9e8-5ab0-8167-0a8744dcbddb"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C3 · Linear factor and irreducible quadratic",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{2s+7}{(s+1)(s^2+4)}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Use $A/(s+1)+(Bs+C)/(s^2+4)$. At $s=-1$, $A=1$.",
+     "latex": ""
+    },
+    {
+     "explanation": "Matching the $s^2$ and $s$ coefficients gives $B=-1$ and $C=3$. Divide the sine numerator by its frequency $2$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$e^{-t}-\\cos(2t)+\\tfrac32\\sin(2t)$.",
+   "citations": [],
+   "id": "689953c0-3d3d-50ab-bb66-50ade653bb25"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "D · Solve the IVP with Laplace",
+   "citations": [],
+   "id": "5eab473c-1cde-54b6-a1c1-0beab6c9a211"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D1 · First order with an input",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y'+3y=6$ with $y(0)=1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Transform to $(s+3)Y=1+6/s$.",
+     "latex": ""
+    },
+    {
+     "explanation": "Split $Y=2/s-1/(s+3)$. At $t=0$ the two terms give $2-1=1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=2-e^{-3t}$.",
+   "citations": [],
+   "id": "e5886c33-4e76-5eb7-a0b8-549c3580e799"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D2 · Two starting values",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y''+5y'+6y=0$ with $y(0)=2$ and $y'(0)=-1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The second derivative contributes $s^2Y-2s+1$ and the first derivative contributes $5(sY-2)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "$Y=(2s+9)/((s+2)(s+3))=5/(s+2)-3/(s+3)$. Check $-10+9=-1$ for the initial slope.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=5e^{-2t}-3e^{-3t}$.",
+   "citations": [],
+   "id": "b325a835-82bd-5728-88ec-9159996b4691"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D3 · Repeated denominator and forcing",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $y''+4y'+4y=4$ with $y(0)=0$ and $y'(0)=0$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Transform to $(s+2)^2Y=4/s$.",
+     "latex": ""
+    },
+    {
+     "explanation": "Use $Y=1/s-1/(s+2)-2/(s+2)^2$. The last term cancels the initial slope of the middle term.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=1-e^{-2t}-2te^{-2t}$.",
+   "citations": [],
+   "id": "eae56f02-9c14-5b2b-91c1-339cfb151bd4"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Linear systems notes",
+   "citations": [],
+   "id": "a01c12d5-e85b-5eb4-986d-d48e5eda5b29"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "SA · Turn a scalar ODE into a state system",
+   "citations": [],
+   "id": "b5f1f397-c898-54bc-b8cb-0cae554d7432"
+  },
+  {
+   "type": "paragraph",
+   "text": "Set $x_1=y$ and $x_2=y'$. The first row is $x_1'=x_2$. Isolate $y''$ to get the second row. The two starting values go into $X$ in the same order.",
+   "citations": [],
+   "id": "f13089c7-0056-53a3-b15b-cf6835197c4e"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 5 · Build the matrix and the input",
+   "prompt": "Convert $y''+3y'+2y=4t$ with $y(0)=2$, $y'(0)=-1$.",
+   "steps": [
+    {
+     "explanation": "**Isolate $y''$.** Since $y''=-2y-3y'+4t$, the second row has entries $-2,-3$. The input $4t$ appears in the second derivative equation.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X'=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}X+\\binom{0}{4t}$, $X(0)=(2,-1)^T$.",
+   "citations": [],
+   "id": "3551cc05-bdf2-5ba9-9cd2-64973a45b3da"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "SB · Find a rate and a direction for each root",
+   "citations": [],
+   "id": "f435af23-e9d8-50be-a881-d8fc1f62fe08"
+  },
+  {
+   "type": "paragraph",
+   "text": "Solve $\\det(A-\\lambda I)=0$. For each real root, plug it into $(A-\\lambda I)v=0$ and solve for a nonzero vector. Check that $Av=\\lambda v$. Each valid direction gives a solution $e^{\\lambda t}v$.",
+   "citations": [],
+   "id": "e67475f5-8563-5856-9a66-ad4633303fc3"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 6 · Get eigenvectors without guessing",
+   "prompt": "Use the homogeneous matrix from SA.",
+   "steps": [
+    {
+     "explanation": "**Find the rates.** The polynomial is $\\lambda^2+3\\lambda+2$, so the rates are $-1,-2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Find the directions.** The first row is $-\\lambda v_1+v_2=0$. Set $v_1=1$ here. The second row checks the same direction.",
+     "latex": ""
+    }
+   ],
+   "answer": "$v_{-1}=(1,-1)^T$ and $v_{-2}=(1,-2)^T$.",
+   "citations": [],
+   "id": "5db6b3b2-104e-59f4-a05f-8c16da18abcc"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "SC · Use the starting state to find the weights",
+   "citations": [],
+   "id": "fedbf8eb-5a15-50e4-b394-a2a3e477fa89"
+  },
+  {
+   "type": "paragraph",
+   "text": "For two distinct real roots, write one term per mode. With data at zero, both exponentials become $1$. Match the two coordinates and substitute the weights back into $X(t)$.",
+   "citations": [],
+   "id": "086ff153-08be-5bd2-bdbb-8d3ec9fd3b5d"
+  },
+  {
+   "type": "equation",
+   "latex": "X(t)=c_1e^{\\lambda_1t}v_1+c_2e^{\\lambda_2t}v_2",
+   "display": true,
+   "citations": [],
+   "id": "50cc322d-f655-578a-84a3-214102a9faa5"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 7 · Solve the homogeneous IVP",
+   "prompt": "Use the modes in SB to solve $X'=AX$ with $X(0)=(2,-1)^T$.",
+   "steps": [
+    {
+     "explanation": "**Match both coordinates.** $c_1+c_2=2$ and $-c_1-2c_2=-1$ give $c_1=3,\\ c_2=-1$.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Read the state.** If asked for $y(t)$, take the top component and check that its derivative at zero is $-1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=3e^{-t}(1,-1)^T-e^{-2t}(1,-2)^T$.",
+   "citations": [],
+   "id": "1569454d-07ab-5f6b-a13e-c81f8cbb6513"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "SD · Sketch the motion and label the arrows",
+   "citations": [],
+   "id": "85f799af-4d1e-51df-a8c6-2f8a9ef054a7"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Eigenvalues",
+    "What to draw"
+   ],
+   "rows": [
+    [
+     "Two negative real roots",
+     "Stable node. Both eigenvector lines point in."
+    ],
+    [
+     "Two positive real roots",
+     "Unstable node. Both eigenvector lines point out."
+    ],
+    [
+     "Opposite real signs",
+     "Saddle. The negative line points in and the positive line points out."
+    ],
+    [
+     "Complex pair",
+     "Spiral in for negative real part, out for positive. Pure imaginary gives closed curves."
+    ]
+   ],
+   "citations": [],
+   "id": "a4ed2361-3b05-50bf-828f-a838f32109e8"
+  },
+  {
+   "type": "paragraph",
+   "text": "Label the horizontal axis $x_1$ and the vertical axis $x_2$. For a spiral or center, compute $A(1,0)^T$. An up arrow on the right means counterclockwise. A down arrow means clockwise.",
+   "citations": [],
+   "id": "d8e36df3-3f43-5bf0-8b08-e08d16eddf60"
+  },
+  {
+   "type": "worked_example",
+   "title": "Example 8 · Turn the eigenpairs into a sketch",
+   "prompt": "Sketch the homogeneous portrait from SB and mark the curve through $(2,-1)$.",
+   "steps": [
+    {
+     "explanation": "**Draw the lines.** Draw $x_2=-x_1$ and $x_2=-2x_1$, with inward arrows on both sides of the origin.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Mark the starting motion.** $A(2,-1)^T=(-1,-1)^T$, so the initial arrow points down and left.",
+     "latex": ""
+    },
+    {
+     "explanation": "**Mark the approach.** The term $3e^{-t}(1,-1)^T$ in SC fades more slowly and sets the direction near zero.",
+     "latex": ""
+    }
+   ],
+   "answer": "Stable node. The marked curve approaches along the lower-right ray of $x_2=-x_1$.",
+   "citations": [],
+   "id": "caede17b-7535-5747-9e35-8546834f4c36"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Linear systems practice",
+   "citations": [],
+   "id": "920a9d76-8842-57fb-b794-ce21e5621538"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "A · Write the state and the matrix",
+   "citations": [],
+   "id": "a60d350c-968a-5063-8fe9-07aeb9f1c156"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · A1 · Normalize first",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Write $2y''+6y'-8y=4e^t$ as $X'=AX+g(t)$ with $y(0)=-1$, $y'(0)=2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Isolate $y''=4y-3y'+2e^t$. Put the forcing in the second row.",
+     "latex": ""
+    }
+   ],
+   "answer": "$A=\\begin{pmatrix}0&1\\\\4&-3\\end{pmatrix}$, $g=(0,2e^t)^T$, $X(0)=(-1,2)^T$.",
+   "citations": [],
+   "id": "3453e797-ccb0-524f-9521-4ba7b8de3f8d"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · A2 · Read the ODE back",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "For $X'=\\begin{pmatrix}0&1\\\\-5&2\\end{pmatrix}X+(0,t)^T$ and $X(2)=(1,4)^T$, write the scalar IVP for $y=x_1$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The first row gives $x_2=y'$. Replace $x_2'$ by $y''$ in the second row.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y''-2y'+5y=t$, $y(2)=1$, $y'(2)=4$.",
+   "citations": [],
+   "id": "d35e1391-b6df-5cf6-a07a-f2f3ce96176c"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "B · Find eigenvalues and eigenvectors",
+   "citations": [],
+   "id": "047d593a-0985-5a4f-b6de-e5eeca7d83f7"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · B1 · Coupled entries",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find the eigenvalues and eigenvectors of $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The trace is $7$ and the determinant is $10$, giving roots $5,2$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The first row gives $v_2=(\\lambda-4)v_1$. Set $v_1=1$ and check the second row.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\lambda=5$ with $(1,1)^T$ and $\\lambda=2$ with $(1,-2)^T$.",
+   "citations": [],
+   "id": "1972113c-bac8-5c59-9065-ec9af3f504ba"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · B2 · A direction on a coordinate axis",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find the eigenvalues and eigenvectors of $A=\\begin{pmatrix}-2&3\\\\0&1\\end{pmatrix}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The diagonal gives the eigenvalues. For $-2$ the lower row gives $v_2=0$. For $1$ the first row gives $v_2=v_1$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$\\lambda=-2$ with $(1,0)^T$ and $\\lambda=1$ with $(1,1)^T$.",
+   "citations": [],
+   "id": "70cef737-989f-5748-93a1-fdc2b572738a"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "C · Solve the system",
+   "citations": [],
+   "id": "fd5f69dd-0db9-54e8-adb9-4be2a819d989"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C1 · Fit two weights",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $x'=2x+y,\\ y'=3y$ with $(x(0),y(0))=(4,1)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The triangular matrix gives $2$ with $(1,0)^T$ and $3$ with $(1,1)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The second component at zero fixes the $e^{3t}$ weight at $1$. The first fixes the remaining weight at $3$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=3e^{2t}(1,0)^T+e^{3t}(1,1)^T$.",
+   "citations": [],
+   "id": "536f93c5-558c-5db3-832a-602a1a1da1c1"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C2 · Start on one eigenvector line",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Solve $X'=\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}X$ from $(3,-3)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The two modes have rates $-1$ and $-3$ with directions $(1,1)^T$ and $(1,-1)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The start is exactly $3(1,-1)^T$, so the weight of the slow mode is zero.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=3e^{-3t}(1,-1)^T$.",
+   "citations": [],
+   "id": "fa1794c0-fa79-5ddd-9392-60db2ffb2286"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · C3 · Recover the original scalar function",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use a state matrix to solve $y''+4y'+3y=0$ with $y(0)=1$, $y'(0)=-2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The second row of $A$ is $(-3,-4)$, and the rates are $-1,-3$. Use vectors $(1,-1)^T$ and $(1,-3)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "Match the starting values with $c_1+c_2=1$, $-c_1-3c_2=-2$. Both weights are $1/2$. Read the first entry.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=\\tfrac12 e^{-t}+\\tfrac12 e^{-3t}$.",
+   "citations": [],
+   "id": "2bec33e4-2eed-51ce-9619-aac0d36c1108"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "D · Classify and sketch",
+   "citations": [],
+   "id": "9f693cf1-2bfb-5cef-b593-1b6ab14f0d95"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D1 · Give both arrows for a saddle",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Sketch $X'=\\begin{pmatrix}2&0\\\\0&-1\\end{pmatrix}X$. Show the trajectory through $(1,2)$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The horizontal line points out and the vertical line points in. At $(1,2)$ the velocity is $(2,-2)$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The trajectory is $(e^{2t},2e^{-t})^T$. It stays in the first quadrant, moving down and right.",
+     "latex": ""
+    }
+   ],
+   "answer": "Saddle. Draw the positive-time curve bending toward the horizontal axis.",
+   "citations": [],
+   "id": "f3bfa3af-5c96-5c26-9ea6-1562af4a5a27"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D2 · Classify a spiral and show rotation",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Classify the origin and sketch arrows for $x'=-2x+3y,\\ y'=-3x-2y$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$(\\lambda+2)^2+9=0$ gives $-2\\pm3j$. The real part is negative.",
+     "latex": ""
+    },
+    {
+     "explanation": "From $(1,0)$ the arrow is $(-2,-3)$, so the curve goes down from the right axis.",
+     "latex": ""
+    }
+   ],
+   "answer": "Clockwise spiral sink.",
+   "citations": [],
+   "id": "d845b5d1-2da9-59ca-b3ba-7951337345c7"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · D3 · Find the slow approach",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "For $x'=-x,\\ y'=-4y$, sketch the trajectory from $(1,1)$ and give its tangent direction near zero.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Both coordinate axes have inward arrows. The trajectory is $(e^{-t},e^{-4t})^T$, so $y=x^4$ for this start.",
+     "latex": ""
+    },
+    {
+     "explanation": "$e^{-t}$ decays more slowly. The curve becomes tangent to the horizontal axis.",
+     "latex": ""
+    }
+   ],
+   "answer": "Stable node. The marked curve approaches the origin from the first quadrant along the slow horizontal direction.",
+   "citations": [],
+   "id": "2a813c30-90bf-5115-83a1-c99752dadec7"
+  },
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Mixed check",
+   "citations": [],
+   "id": "b7465f12-494e-500d-a129-ce5b1305242c"
+  },
+  {
+   "type": "paragraph",
+   "text": "Give yourself 20 minutes for the four questions. Decide the method before opening any solution.",
+   "citations": [],
+   "id": "9fec2f8d-ec4f-5d9e-8c66-d80f72d621f8"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · M1",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Invert $\\dfrac{4s+1}{s^2-2s+5}$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "Complete the square to get $(s-1)^2+4$. The top becomes $4(s-1)+5$. Use frequency $2$ and growth $e^t$.",
+     "latex": ""
+    }
+   ],
+   "answer": "$e^t(4\\cos(2t)+\\tfrac52\\sin(2t))$.",
+   "citations": [],
+   "id": "71e88b7f-02dd-5f37-98c3-fa21ced71345"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · M2",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Use Laplace to solve $y''+4y=8$ with $y(0)=1,\\ y'(0)=-2$.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "$(s^2+4)Y=s-2+8/s$.",
+     "latex": ""
+    },
+    {
+     "explanation": "Split $8/(s(s^2+4))=2/s-2s/(s^2+4)$. Combine the cosine terms before inverting.",
+     "latex": ""
+    }
+   ],
+   "answer": "$y=2-\\cos(2t)-\\sin(2t)$.",
+   "citations": [],
+   "id": "8bfe50f7-9b47-5d44-9375-5c52dcbc35e0"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · M3",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "Find $X(t)$ for $x'=y,\\ y'=2x+y$ from $(0,3)$, then sketch the two invariant lines and their arrows.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The characteristic equation is $(\\lambda-2)(\\lambda+1)=0$. Pick $(1,2)^T$ and $(1,-1)^T$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The initial first entry makes the weights opposite. The second entry gives $2c_+-c_-=3$, so use $1,-1$.",
+     "latex": ""
+    },
+    {
+     "explanation": "The line $y=2x$ points out. The line $y=-x$ points in.",
+     "latex": ""
+    }
+   ],
+   "answer": "$X=e^{2t}(1,2)^T-e^{-t}(1,-1)^T$. The origin is a saddle.",
+   "citations": [],
+   "id": "9d92cdaf-a10b-5774-b40f-0930eb8d8779"
+  },
+  {
+   "type": "practice_problem",
+   "title": "Practice · M4",
+   "difficulty": "introductory",
+   "origin": "original",
+   "prompt": "For $x'=-2y,\\ y'=2x$, sketch the trajectory through $(0,2)$ with a direction arrow.",
+   "solution": "",
+   "steps": [
+    {
+     "explanation": "The roots are $\\pm2j$, giving a center. The arrow on the right is up, so rotation is counterclockwise.",
+     "latex": ""
+    },
+    {
+     "explanation": "$x^2+y^2$ stays constant because its derivative is $2x(-2y)+2y(2x)=0$.",
+     "latex": ""
+    }
+   ],
+   "answer": "Counterclockwise circle of radius 2. At the given start on the top of the circle, the arrow points left.",
+   "citations": [],
+   "id": "c3ffc83c-1cdc-5dc1-88a7-55c3e93152a5"
+  },
+  {
+   "type": "paragraph",
+   "text": "If you missed a question, redo one from the same group without looking. Then retry the missed question from a blank page.",
+   "citations": [],
+   "id": "3e12189e-762e-57c6-b4b6-e166e339f09a"
+  }
+ ]
+}

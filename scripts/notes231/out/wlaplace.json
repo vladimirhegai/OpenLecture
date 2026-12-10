@@ -51,15 +51,15 @@
   {
    "type": "heading",
    "level": 2,
-   "text": "Understand, memorize, drill, or skip",
+   "text": "Understand, look up, drill, or skip",
    "citations": [],
-   "id": "3bf2fd81-c5bf-5eb9-97f9-8c82b656c593"
+   "id": "79283e91-a454-5eb1-85ee-330a2bf7532b"
   },
   {
    "type": "paragraph",
-   "text": "You do not need to understand everything. Here is what each piece needs from you.",
+   "text": "Use the **Formula sheet** button to keep your professor’s exam sheet beside the note. For each practice problem, find the row you need there before opening the solution.",
    "citations": [],
-   "id": "facc8361-6cf7-5ca6-9e5c-9b0d90b1336b"
+   "id": "dc56ba5e-e7b8-58a5-b726-fe04fd841836"
   },
   {
    "type": "table",
@@ -75,9 +75,9 @@
      "Read once, follow the examples"
     ],
     [
-     "**Memorize**",
-     "The table (Part A) and the rules (Parts B, D, E, H). The final is closed book.",
-     "Write them on blank paper from memory until perfect"
+     "**Look up**",
+     "Transform pairs and rules (Parts A, B, D, E, H).",
+     "Find the row and write in the parameters from the problem"
     ],
     [
      "**Drill**",
@@ -111,14 +111,14 @@
    "rows": [
     [
      "[A](#a)",
-     "The table",
-     "Memorize",
+     "Match the formula sheet",
+     "Look up + drill",
      "40 min"
     ],
     [
      "[B](#b)",
      "Multiply by $e^{-at}$ = shift $s$",
-     "Memorize + drill",
+     "Look up + drill",
      "25 min"
     ],
     [
@@ -154,7 +154,7 @@
     [
      "[H](#h)",
      "Four more rules + a circuit",
-     "Memorize",
+     "Look up + drill",
      "30 min"
     ],
     [
@@ -190,15 +190,15 @@
   {
    "type": "callout",
    "tone": "tip",
-   "text": "**Memorize** · 40 min. The final is closed book, so this table has to live in your head.",
+   "text": "**Look up, then drill** · 40 min. Use the exam sheet for the exercises. The table below shows the forms you’ll use most.",
    "citations": [],
-   "id": "84790822-3072-541f-b095-c176f2635dfb"
+   "id": "c395eeb4-1bae-516d-8438-91737f197507"
   },
   {
    "type": "paragraph",
-   "text": "Read it left to right to **transform** (time → $s$). Read it right to left to **invert** ($s$ → time).",
+   "text": "The sheet uses $g(t)$ and $G(s)$ where this note uses $f(t)$ and $F(s)$. Read a row left to right to **transform** (time → $s$) and right to left to **invert** ($s$ → time). The $u(t)$ in the sheet’s basic pairs marks the signal as starting at $t=0$.",
    "citations": [],
-   "id": "7a10018a-fa2d-5eda-80a8-6651bc7687aa"
+   "id": "d5e3ab5b-1219-5ee4-92c5-38b4cab9f9ee"
   },
   {
    "type": "table",
@@ -255,21 +255,21 @@
   },
   {
    "type": "paragraph",
-   "text": "**Memory hooks:**",
+   "text": "**How to get the familiar pairs from the exam sheet**",
    "citations": [],
-   "id": "6a164ca6-52ea-5728-a350-6dac74affe92"
+   "id": "4d3d949a-dfc9-5783-8487-4b9dcd351e22"
   },
   {
    "type": "list",
    "items": [
-    "**cos** has $s$ on top. **sin** has the number $\\omega$ on top.",
-    "**cosh, sinh** are cos, sin with a **minus** in the bottom.",
-    "**Exponentials flip the sign:** $e^{-2t}\\to\\frac1{s+2}$ and $e^{3t}\\to\\frac1{s-3}$.",
-    "**Powers of $t$:** $n!$ on top, one extra power of $s$ below. $t^2\\to\\frac{2}{s^3}$, $t^3\\to\\frac{6}{s^4}$."
+    "**Sin and cos.** In the damped sine and cosine rows, set $\\alpha=0$ and use the problem’s frequency for $\\omega_n$.",
+    "**Sinh and cosh.** Combine the exponential pairs for $e^{\\beta t}$ and $e^{-\\beta t}$. Take half their difference for $\\sinh\\beta t$ and half their sum for $\\cosh\\beta t$.",
+    "**Exponentials.** Set $n=0$ in the $t^n e^{-\\alpha t}u(t)$ row. For $e^{3t}$, use $\\alpha=-3$ to get $1/(s-3)$.",
+    "**Powers of $t$.** Use the $t^n u(t)$ row with $n=1$ for $t$, $n=2$ for $t^2$, and so on."
    ],
    "ordered": false,
    "citations": [],
-   "id": "d9a03157-6924-54ab-90c0-36bffdf51577"
+   "id": "506aa450-92fe-52c7-baa6-025700e69489"
   },
   {
    "type": "paragraph",
@@ -502,15 +502,15 @@
   {
    "type": "callout",
    "tone": "tip",
-   "text": "**Memorize the rule, then drill** · 25 min.",
+   "text": "**Find the shift row, then drill** · 25 min.",
    "citations": [],
-   "id": "a8b05ab9-5ca4-5605-9cfb-a6869246c534"
+   "id": "3c7f6df9-d45d-510c-9bc5-17f0c30a2b2c"
   },
   {
    "type": "paragraph",
-   "text": "Multiplying by $e^{-at}$ in time replaces every $s$ by $s+a$.",
+   "text": "In the sheet’s $e^{s_0t}g(t)$ row, set $s_0=-a$. Multiplying by $e^{-at}$ replaces every $s$ by $s+a$.",
    "citations": [],
-   "id": "a5aa641c-5a8f-5e4d-b422-1f64f75ccacd"
+   "id": "6c862d00-3044-5189-9da8-9a2e7d682f90"
   },
   {
    "type": "equation",
@@ -1206,9 +1206,9 @@
   },
   {
    "type": "paragraph",
-   "text": "**Memory hook:** the powers of $s$ go down ($s^2$, $s$, $1$) while the derivatives go up ($Y$, $y(0)$, $y^\\prime(0)$).",
+   "text": "Use $N=2$ in the sheet’s general derivative row. The powers of $s$ go down ($s^2$, $s$, $1$) as the derivative order increases ($Y$, $y(0)$, $y^\\prime(0)$). Plug the problem’s initial values into the terms evaluated at $0^-$.",
    "citations": [],
-   "id": "e928f7b7-2fa9-5554-b1dc-8084d3962e5c"
+   "id": "9120fb5b-7754-5a1a-9f4d-8533d233fe66"
   },
   {
    "type": "solution",
@@ -1862,9 +1862,9 @@
   },
   {
    "type": "paragraph",
-   "text": "A copy of $f$ that starts $a$ seconds late gets a factor $e^{-as}$.",
+   "text": "Find the $g(t-t_0)$ row and set $t_0=a$. A causal copy delayed by $a$ gets a factor $e^{-as}$. The step $u(t-a)$ makes that delayed start explicit.",
    "citations": [],
-   "id": "499d58f3-bb8e-54db-99a7-9cccfd73001f"
+   "id": "91ad58b3-7c48-5386-be15-5a43a69ef049"
   },
   {
    "type": "equation",
@@ -2241,9 +2241,9 @@
   },
   {
    "type": "paragraph",
-   "text": "**Fact 1, sifting:** inside an integral, $\\delta(t-a)$ picks out the value at $a$, if $a$ is inside the limits.",
+   "text": "**Fact 1, sifting.** Inside an integral, $\\delta(t-a)$ picks out $f(a)$ if $a$ is inside the limits. Practise this rule from memory for integrals with impulses.",
    "citations": [],
-   "id": "dc58247e-2e7d-5a4c-a376-365f11c7d73f"
+   "id": "a2d404e1-b508-5872-8998-a662ffd9a717"
   },
   {
    "type": "equation",
@@ -2260,9 +2260,9 @@
   },
   {
    "type": "paragraph",
-   "text": "**Fact 2, transform:**",
+   "text": "**Fact 2, transform.** Start with the sheet’s $\\delta(t)\\leftrightarrow 1$ pair and apply the delay row.",
    "citations": [],
-   "id": "fad22611-ea7d-595b-888d-57b61a421154"
+   "id": "e2f57190-76e4-5890-be7e-df0a76b68872"
   },
   {
    "type": "equation",
@@ -2652,9 +2652,9 @@
   {
    "type": "callout",
    "tone": "tip",
-   "text": "**Memorize** · 30 min. One line each. They show up in \"find the transform\" questions.",
+   "text": "**Look up, then drill** · 30 min. Find each rule on the exam sheet and apply it in the practice problems.",
    "citations": [],
-   "id": "ffff821f-6192-59fa-a90b-381cc5d31ff3"
+   "id": "d06eb42d-36d4-52ca-9538-dcdeb6d395a9"
   },
   {
    "type": "table",
@@ -3404,57 +3404,23 @@
   {
    "type": "callout",
    "tone": "info",
-   "text": "**Exam conditions:** closed book, Casio 991 only. First write the table and rules from memory (3 min). Then do these without opening a solution. Check your work only at the end.",
+   "text": "**Exam conditions.** Use your Casio 991, scratch paper, and only the professor’s **Formula sheet** for reference. Keep the solutions and the review card below closed until the timer ends.",
    "citations": [],
-   "id": "3bfba95c-72ab-5533-8f9b-15e218e620b4"
+   "id": "fa84659e-c6fa-5e49-8833-8f499ed505d2"
   },
   {
    "type": "paragraph",
-   "text": "**Every Laplace question is one of these:**",
+   "text": "Set a 60-minute timer and start at Final 1.",
    "citations": [],
-   "id": "007b5481-7199-5441-b1a4-27ef55f6a553"
+   "id": "9707cae4-3ea4-5823-b05b-0ff161d28737"
   },
   {
-   "type": "table",
-   "columns": [
-    "Type",
-    "You see",
-    "The move"
-   ],
-   "rows": [
-    [
-     "Transform",
-     "$f(t)$, find $F(s)$",
-     "Table + rules ([A](#a), [B](#b), [E](#e), [H](#h))"
-    ],
-    [
-     "Invert",
-     "$F(s)$, find $f(t)$",
-     "Partial fractions + table ([C](#c))"
-    ],
-    [
-     "Solve an ODE",
-     "$y^{\\prime\\prime}+\\dots$ with $y(0)$, $y^\\prime(0)$",
-     "5-step recipe ([D](#d))"
-    ],
-    [
-     "Switch or kick",
-     "$u(t-a)$ or $\\delta(t-a)$ on the right",
-     "Recipe + delayed copies ([G](#g))"
-    ],
-    [
-     "Convolution",
-     "$h$ and $x$, or \"use convolution\"",
-     "$Y=XH$ or the integral ([I](#i))"
-    ],
-    [
-     "Sifting",
-     "$\\int f(t)\\,\\delta(t-a)\\,dt$",
-     "Plug in the kick times ([F](#f))"
-    ]
-   ],
-   "citations": [],
-   "id": "3117412c-5abe-5c78-92ba-8a35a995ee25"
+   "type": "solution",
+   "title": "Review the question types after the timed run",
+   "text": "- **Transform.** Look up the pair and apply the rule ([A](#a), [B](#b), [E](#e), [H](#h)).\n- **Invert.** Use partial fractions and match each term to a pair ([C](#c)).\n- **Solve an ODE.** Use the 5-step recipe ([D](#d)).\n- **Switch or kick.** Use the ODE recipe and delay each affected piece ([G](#g)).\n- **Convolution.** Use $Y=XH$ or the integral ([I](#i)).\n- **Sifting.** Plug in the impulse times inside the integration limits ([F](#f)).",
+   "collapsed": true,
+   "id": "66b864b0-ba0b-5a9a-baa4-50f7586504b8",
+   "citations": []
   },
   {
    "type": "practice_problem",
@@ -3465,15 +3431,15 @@
    "solution": "",
    "steps": [
     {
-     "explanation": "**(a)** Shift rule on cos, table on $t^2$.",
+     "explanation": "**(a)** Use the sheet’s damped cosine row with $\\alpha=2$, $\\omega_n=4$, then the power row with $n=2$.",
      "latex": "\\frac{3(s+2)}{(s+2)^2+16}+\\frac{2}{s^3}"
     },
     {
-     "explanation": "**(b)** Already delayed: $t\\to\\frac1{s^2}$, times $e^{-s}$.",
+     "explanation": "**(b)** Use the power row with $n=1$, then the delay row with $t_0=1$.",
      "latex": "\\frac{e^{-s}}{s^2}"
     },
     {
-     "explanation": "**(c)** A kick at $4$.",
+     "explanation": "**(c)** Use $\\delta(t)\\leftrightarrow 1$ and the delay row with $t_0=4$.",
      "latex": "e^{-4s}"
     }
    ],
@@ -3722,15 +3688,15 @@
   {
    "type": "heading",
    "level": 1,
-   "text": "K · Cheat sheet to memorize",
+   "text": "K · Quick review after practice",
    "citations": [],
-   "id": "d33edc48-9e7c-5baa-ac4f-087278456ecf"
+   "id": "d870fa1e-b026-5736-840b-461f0f823f71"
   },
   {
    "type": "paragraph",
-   "text": "Copy this onto paper from memory until you can do it in 3 minutes.",
+   "text": "Use these tables to review the simplified pairs and rules after the timed run. Use the professor’s sheet during the run.",
    "citations": [],
-   "id": "377e90b4-1401-5968-8c62-85e9efabcc71"
+   "id": "57a0f28a-fcce-5c77-9c49-38f42db944af"
   },
   {
    "type": "table",

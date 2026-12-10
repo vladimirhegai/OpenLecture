@@ -3,7 +3,7 @@
 Built for a student with no Laplace background who wants all of it in one day before the final (2026-12-04).
 Order = learning order: big idea -> table -> shift in s -> partial fractions -> ODEs -> steps/delays -> impulses
 -> switched ODEs -> extra rules -> convolution -> final run. Every part opens with its kind
-(Understand / Memorize / Drill) and a time box. Star = the prof's own lecture example or pre-tutorial.
+(Understand / Look up / Drill) and a time box. Star = the prof's own lecture example or pre-tutorial.
 Every answer was checked with sympy (see the verify() at the bottom).
 
     python laplace.py             # writes out/wlaplace.json
@@ -41,13 +41,14 @@ D.EX('The whole idea in three lines',
 D.P('Every Laplace ODE question works like this. The note teaches the three skills it needs: '
     'the **table** (translating), **partial fractions** (getting $Y$ into table shapes), and **switches** (steps and kicks).')
 
-D.H('Understand, memorize, drill, or skip', level=2)
-D.P('You do not need to understand everything. Here is what each piece needs from you.')
+D.H('Understand, look up, drill, or skip', level=2)
+D.P('Use the **Formula sheet** button to keep your professor’s exam sheet beside the note. '
+    'For each practice problem, find the row you need there before opening the solution.')
 D.T(['Kind', 'What', 'How to study it'], [
     ['**Understand**', r'The big idea above. A step $u(t-a)$ is a switch. $e^{-as}$ means "starts $a$ seconds late". $\delta$ is a kick.',
      'Read once, follow the examples'],
-    ['**Memorize**', 'The table (Part A) and the rules (Parts B, D, E, H). The final is closed book.',
-     'Write them on blank paper from memory until perfect'],
+    ['**Look up**', 'Transform pairs and rules (Parts A, B, D, E, H).',
+     'Find the row and write in the parameters from the problem'],
     ['**Drill**', 'Partial fractions, completing the square, writing inputs with steps, the 5-step ODE recipe.',
      'Do the Try-its until you stop peeking'],
     ['**Skip**', r'Deriving pairs from the integral, the inverse integral, time scaling, proofs, the polar $2\lvert K\rvert$ method.',
@@ -56,14 +57,14 @@ D.T(['Kind', 'What', 'How to study it'], [
 
 D.H('Plan for today', level=2)
 D.T(['Part', 'You learn', 'Kind', 'Time'], [
-    ['[A](#a)', 'The table', 'Memorize', '40 min'],
-    ['[B](#b)', r'Multiply by $e^{-at}$ = shift $s$', 'Memorize + drill', '25 min'],
+    ['[A](#a)', 'Match the formula sheet', 'Look up + drill', '40 min'],
+    ['[B](#b)', r'Multiply by $e^{-at}$ = shift $s$', 'Look up + drill', '25 min'],
     ['[C](#c)', 'Partial fractions', 'Drill', '50 min'],
     ['[D](#d)', 'Solve an ODE (main exam question)', 'Drill', '60 min'],
     ['[E](#e)', 'Steps and delays', 'Understand + drill', '45 min'],
     ['[F](#f)', 'Impulses', 'Understand', '15 min'],
     ['[G](#g)', 'ODEs with switches and kicks', 'Drill', '45 min'],
-    ['[H](#h)', 'Four more rules + a circuit', 'Memorize', '30 min'],
+    ['[H](#h)', 'Four more rules + a circuit', 'Look up + drill', '30 min'],
     ['[I](#i)', 'Convolution', 'Understand + drill', '45 min'],
     ['[J](#j)', 'Final run (exam conditions)', 'Practice', '60 min'],
 ])
@@ -72,8 +73,10 @@ D.CO('info', '**★ = your prof’s own problem** (lecture example or pre-tutori
 
 # =====================================================================================================================
 D.H('A · The table')
-kind('**Memorize** · 40 min. The final is closed book, so this table has to live in your head.')
-D.P('Read it left to right to **transform** (time → $s$). Read it right to left to **invert** ($s$ → time).')
+kind('**Look up, then drill** · 40 min. Use the exam sheet for the exercises. The table below shows the forms you’ll use most.')
+D.P(r'The sheet uses $g(t)$ and $G(s)$ where this note uses $f(t)$ and $F(s)$. '
+    r'Read a row left to right to **transform** (time → $s$) and right to left to **invert** ($s$ → time). '
+    r'The $u(t)$ in the sheet’s basic pairs marks the signal as starting at $t=0$.')
 D.T(['Time $f(t)$', 'Laplace $F(s)$'], [
     ['$1$ (or $u(t)$)', r'$\dfrac1s$'],
     ['$t$', r'$\dfrac1{s^2}$'],
@@ -85,11 +88,11 @@ D.T(['Time $f(t)$', 'Laplace $F(s)$'], [
     [r'$\sinh\beta t$', r'$\dfrac{\beta}{s^2-\beta^2}$'],
     [r'$\delta(t)$', '$1$'],
 ], cites=D.cite('W7', 6))
-D.P('**Memory hooks:**')
-D.L([r'**cos** has $s$ on top. **sin** has the number $\omega$ on top.',
-     r'**cosh, sinh** are cos, sin with a **minus** in the bottom.',
-     r'**Exponentials flip the sign:** $e^{-2t}\to\frac1{s+2}$ and $e^{3t}\to\frac1{s-3}$.',
-     r'**Powers of $t$:** $n!$ on top, one extra power of $s$ below. $t^2\to\frac{2}{s^3}$, $t^3\to\frac{6}{s^4}$.'])
+D.P('**How to get the familiar pairs from the exam sheet**')
+D.L([r'**Sin and cos.** In the damped sine and cosine rows, set $\alpha=0$ and use the problem’s frequency for $\omega_n$.',
+     r'**Sinh and cosh.** Combine the exponential pairs for $e^{\beta t}$ and $e^{-\beta t}$. Take half their difference for $\sinh\beta t$ and half their sum for $\cosh\beta t$.',
+     r'**Exponentials.** Set $n=0$ in the $t^n e^{-\alpha t}u(t)$ row. For $e^{3t}$, use $\alpha=-3$ to get $1/(s-3)$.',
+     r'**Powers of $t$.** Use the $t^n u(t)$ row with $n=1$ for $t$, $n=2$ for $t^2$, and so on.'])
 D.P('**Linearity:** numbers come along, and sums split into pieces.')
 D.EQ(r'\mathcal L\{3f+5g\}=3F(s)+5G(s)')
 D.EX('Transform a sum, piece by piece',
@@ -142,8 +145,8 @@ D.PR('Invert a hyperbolic pair', r'Find $\mathcal L^{-1}\left\{\dfrac{s+8}{s^2-1
 
 # =====================================================================================================================
 D.H('B · Shift in s: multiplying by an exponential')
-kind('**Memorize the rule, then drill** · 25 min.')
-D.P(r'Multiplying by $e^{-at}$ in time replaces every $s$ by $s+a$.')
+kind('**Find the shift row, then drill** · 25 min.')
+D.P(r'In the sheet’s $e^{s_0t}g(t)$ row, set $s_0=-a$. Multiplying by $e^{-at}$ replaces every $s$ by $s+a$.')
 D.EQ(r'e^{-at}f(t)\ \longleftrightarrow\ F(s+a)', cites=D.cite('W7', 5))
 D.P(r'**Short example:** $\cos3t\to\dfrac{s}{s^2+9}$, so')
 D.EQ(r'e^{-2t}\cos3t\ \to\ \frac{s+2}{(s+2)^2+9}')
@@ -284,7 +287,8 @@ kind('**Drill** · 60 min. This is the main exam question. The recipe never chan
 D.P(r'**The one new rule:** a derivative becomes $s$ times $Y$, minus the starting values.')
 D.EQ(r'\mathcal L\{y^\prime\}=sY-y(0)', cites=D.cite('W7', 4, 5))
 D.EQ(r'\mathcal L\{y^{\prime\prime}\}=s^2Y-s\,y(0)-y^\prime(0)')
-D.P(r'**Memory hook:** the powers of $s$ go down ($s^2$, $s$, $1$) while the derivatives go up ($Y$, $y(0)$, $y^\prime(0)$).')
+D.P(r'Use $N=2$ in the sheet’s general derivative row. The powers of $s$ go down ($s^2$, $s$, $1$) as the derivative order increases ($Y$, $y(0)$, $y^\prime(0)$). '
+    r'Plug the problem’s initial values into the terms evaluated at $0^-$.')
 D.WHY('Why does a derivative turn into sY?',
       r'Integrate $\int_0^\infty y^\prime e^{-st}\,dt$ by parts. You get $-y(0)+s\int_0^\infty ye^{-st}\,dt=sY-y(0)$. '
       r'That’s where the starting value comes from. Not needed on the exam.')
@@ -427,7 +431,7 @@ D.P(r'**Windows method (any pieces):** multiply each formula by its window, then
     r'$f=t$ on $(0,2)$ and $2$ after is $t\,[u(t)-u(t-2)]+2\,u(t-2)$.')
 
 D.H('E2 · The delay rule', level=2)
-D.P(r'A copy of $f$ that starts $a$ seconds late gets a factor $e^{-as}$.')
+D.P(r'Find the $g(t-t_0)$ row and set $t_0=a$. A causal copy delayed by $a$ gets a factor $e^{-as}$. The step $u(t-a)$ makes that delayed start explicit.')
 D.EQ(r'f(t-a)\,u(t-a)\ \longleftrightarrow\ e^{-as}F(s)', cites=D.cite('W9', 4))
 D.GRAPH('''
 title "Slide the delay $a$"
@@ -513,9 +517,9 @@ D.PR('W7 Practice 5 · Three windows',
 D.H('F · Impulses')
 kind('**Understand** · 15 min. Three facts, nothing else.')
 D.P(r'$\delta(t-a)$ is a **kick** at $t=a$: zero everywhere else, with area $1$. Think of a hammer hit.')
-D.P(r'**Fact 1, sifting:** inside an integral, $\delta(t-a)$ picks out the value at $a$, if $a$ is inside the limits.')
+D.P(r'**Fact 1, sifting.** Inside an integral, $\delta(t-a)$ picks out $f(a)$ if $a$ is inside the limits. Practise this rule from memory for integrals with impulses.')
 D.EQ(r'\int_{-\infty}^{\infty}f(t)\,\delta(t-a)\,dt=f(a)', cites=D.cite('W7', 2))
-D.P(r'**Fact 2, transform:**')
+D.P(r'**Fact 2, transform.** Start with the sheet’s $\delta(t)\leftrightarrow 1$ pair and apply the delay row.')
 D.EQ(r'\delta(t-a)\ \longleftrightarrow\ e^{-as}', cites=D.cite('W7', 3))
 D.P(r'**Fact 3:** the kick is the step’s slope, $\delta(t)=\frac{d}{dt}u(t)$. Part I uses this.')
 D.EX('W7 Practice 1(a) · Sift two kicks', r'Evaluate $I=\displaystyle\int_{-2}^{4}(t^3+4)\,[\delta(t)+4\delta(t-2)]\,dt$.',
@@ -595,7 +599,7 @@ D.PR('Like W8 Practice 6 · A pulse on a spring',
 
 # =====================================================================================================================
 D.H('H · Four more rules and a circuit')
-kind('**Memorize** · 30 min. One line each. They show up in "find the transform" questions.')
+kind('**Look up, then drill** · 30 min. Find each rule on the exam sheet and apply it in the practice problems.')
 D.T(['Rule', 'Time', 'Laplace'], [
     ['Derivative', r'$f^\prime(t)$', r'$sF(s)-f(0)$'],
     ['Integral', r'$\int_0^t f(x)\,dx$', r'$\dfrac{F(s)}{s}$'],
@@ -748,23 +752,23 @@ D.PR('A pulse through an exponential', r'Find the output for $h(t)=e^{-t}u(t)$ a
 
 # =====================================================================================================================
 D.H('J · Final run')
-D.CO('info', '**Exam conditions:** closed book, Casio 991 only. First write the table and rules from memory (3 min). '
-     'Then do these without opening a solution. Check your work only at the end.')
-D.P('**Every Laplace question is one of these:**')
-D.T(['Type', 'You see', 'The move'], [
-    ['Transform', r'$f(t)$, find $F(s)$', 'Table + rules ([A](#a), [B](#b), [E](#e), [H](#h))'],
-    ['Invert', r'$F(s)$, find $f(t)$', 'Partial fractions + table ([C](#c))'],
-    ['Solve an ODE', r'$y^{\prime\prime}+\dots$ with $y(0)$, $y^\prime(0)$', '5-step recipe ([D](#d))'],
-    ['Switch or kick', r'$u(t-a)$ or $\delta(t-a)$ on the right', 'Recipe + delayed copies ([G](#g))'],
-    ['Convolution', r'$h$ and $x$, or "use convolution"', r'$Y=XH$ or the integral ([I](#i))'],
-    ['Sifting', r'$\int f(t)\,\delta(t-a)\,dt$', 'Plug in the kick times ([F](#f))'],
-])
+D.CO('info', '**Exam conditions.** Use your Casio 991, scratch paper, and only the professor’s **Formula sheet** for reference. '
+     'Keep the solutions and the review card below closed until the timer ends.')
+D.P('Set a 60-minute timer and start at Final 1.')
+D.BOX('Review the question types after the timed run', '\n'.join([
+    '- **Transform.** Look up the pair and apply the rule ([A](#a), [B](#b), [E](#e), [H](#h)).',
+    '- **Invert.** Use partial fractions and match each term to a pair ([C](#c)).',
+    '- **Solve an ODE.** Use the 5-step recipe ([D](#d)).',
+    '- **Switch or kick.** Use the ODE recipe and delay each affected piece ([G](#g)).',
+    r'- **Convolution.** Use $Y=XH$ or the integral ([I](#i)).',
+    '- **Sifting.** Plug in the impulse times inside the integration limits ([F](#f)).',
+]))
 J = lambda title, prompt, steps, answer, diff='intermediate': D.PR(title, prompt, steps, answer, diff=diff,
                                                                     label=f'Final {getattr(D, "jn", 0) + 1}') or setattr(D, 'jn', getattr(D, 'jn', 0) + 1)
 J('Transforms', 'Find:\n\n' + r'**(a)** $\mathcal L\{3e^{-2t}\cos4t+t^2\}$' + '\n\n' + r'**(b)** $\mathcal L\{(t-1)u(t-1)\}$' + '\n\n' + r'**(c)** $\mathcal L\{\delta(t-4)\}$',
-  [S(r'**(a)** Shift rule on cos, table on $t^2$.', r'\frac{3(s+2)}{(s+2)^2+16}+\frac{2}{s^3}'),
-   S(r'**(b)** Already delayed: $t\to\frac1{s^2}$, times $e^{-s}$.', r'\frac{e^{-s}}{s^2}'),
-   S(r'**(c)** A kick at $4$.', r'e^{-4s}')],
+  [S(r'**(a)** Use the sheet’s damped cosine row with $\alpha=2$, $\omega_n=4$, then the power row with $n=2$.', r'\frac{3(s+2)}{(s+2)^2+16}+\frac{2}{s^3}'),
+   S(r'**(b)** Use the power row with $n=1$, then the delay row with $t_0=1$.', r'\frac{e^{-s}}{s^2}'),
+   S(r'**(c)** Use $\delta(t)\leftrightarrow 1$ and the delay row with $t_0=4$.', r'e^{-4s}')],
   r'\text{(a) }\frac{3(s+2)}{(s+2)^2+16}+\frac2{s^3}\quad\text{(b) }\frac{e^{-s}}{s^2}\quad\text{(c) }e^{-4s}', diff='introductory')
 J('Inverses', 'Invert:\n\n' + r'**(a)** $\dfrac{s+9}{(s+1)(s+3)}$' + '\n\n' + r'**(b)** $\dfrac{3s+1}{s^2+2s+5}$' + '\n\n' + r'**(c)** $\dfrac{e^{-2s}}{s(s+1)}$',
   [S(r'**(a)** Cover-up: $s=-1$ gives $\frac82=4$, $s=-3$ gives $\frac6{-2}=-3$.', r'4e^{-t}-3e^{-3t}'),
@@ -815,8 +819,8 @@ J('Ramp that levels off', r'$f(t)=t$ for $0<t<2$ and $f(t)=2$ after. Write $f$ w
   r'F(s)=\frac{1-e^{-2s}}{s^2}')
 
 # =====================================================================================================================
-D.H('K · Cheat sheet to memorize')
-D.P('Copy this onto paper from memory until you can do it in 3 minutes.')
+D.H('K · Quick review after practice')
+D.P('Use these tables to review the simplified pairs and rules after the timed run. Use the professor’s sheet during the run.')
 D.T(['Time', 'Laplace', 'Time', 'Laplace'], [
     [r'$1$', r'$\dfrac1s$', r'$\cos\omega t$', r'$\dfrac{s}{s^2+\omega^2}$'],
     [r'$t^n$', r'$\dfrac{n!}{s^{n+1}}$', r'$\sin\omega t$', r'$\dfrac{\omega}{s^2+\omega^2}$'],
