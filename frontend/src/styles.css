@@ -4060,7 +4060,7 @@ a.note-link {
 
 /* ELEC 221 circuits sheet: bigger panel, two sides as tabs, sections in columns when wide. */
 .formula-sheet-panel.is-circuits {
-  width: min(520px, calc(100vw - 24px));
+  width: min(600px, calc(100vw - 24px));
   max-height: min(78dvh, 760px);
   height: min(78dvh, 760px);
 }
@@ -4086,7 +4086,7 @@ a.note-link {
   border-radius: var(--r-sm, 6px);
   background: transparent;
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -4111,7 +4111,7 @@ a.note-link {
   border-radius: 999px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 11.5px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -4128,7 +4128,7 @@ a.note-link {
   overflow-x: hidden;
   padding: 0 10px 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   align-items: start;
   column-gap: 12px;
 }
@@ -4145,7 +4145,7 @@ a.note-link {
 .circuits-sheet-section h3 {
   margin: 0 0 4px;
   color: var(--accent-text);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -4157,10 +4157,10 @@ a.note-link {
 
 .circuits-sheet-row {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 108px 1fr;
   gap: 8px;
-  padding: 5px 0;
-  font-size: 14.5px;
+  padding: 7px 0;
+  font-size: 17px;
 }
 
 .circuits-sheet-row + .circuits-sheet-row {
@@ -4169,7 +4169,7 @@ a.note-link {
 
 .circuits-sheet-row dt {
   color: var(--ink-2);
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.35;
   padding-top: 2px;
@@ -4179,14 +4179,14 @@ a.note-link {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 12px;
+  gap: 6px 16px;
   margin: 0;
   min-width: 0;
 }
 
 .circuits-sheet-note {
   flex-basis: 100%;
-  color: var(--ink-3);
-  font-size: 11.5px;
+  color: var(--ink-2);
+  font-size: 13.5px;
   line-height: 1.35;
 }

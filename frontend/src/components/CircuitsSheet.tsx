@@ -160,7 +160,7 @@ export const CircuitsSheet = memo(function CircuitsSheet() {
                 <div key={row.k} className="circuits-sheet-row">
                   <dt>{row.k}</dt>
                   <dd>
-                    {row.f.map((latex) => <Tex key={latex} latex={latex} display={false} />)}
+                    {row.f.map((latex) => <Tex key={latex} latex={math`\displaystyle ${latex}`} display={false} />)}
                     {row.n && <span className="circuits-sheet-note">{row.n}</span>}
                   </dd>
                 </div>
