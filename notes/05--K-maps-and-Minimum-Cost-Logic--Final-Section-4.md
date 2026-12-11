@@ -1,301 +1,312 @@
 # 05 · K-maps and Minimum-Cost Logic — Final (Section 4)
 
-**Final exam, Section 4.** Fall 2025 **Q1 [5 marks]** was: K-map → minimum-cost POS with don't-cares, and name the prime and essential prime implicants. That one skill is most of this note. **About 2 hours.** VHDL and CAD tools are not tested.
+A K-map helps you answer one question: **which input bits can I ignore?** Start with two rows that give the same output. By the end you’ll use that same idea to solve Fall 2025 Q1.
 
-| Section | What the exam asks | Time |
+## 1. See one bit disappear
+
+Suppose the output is 1 for these two input rows.
+
+| Cell | $x_1$ | $x_2$ | $x_3$ | Output |
+|---|---:|---:|---:|---:|
+| $m_1$ | 0 | 0 | 1 | 1 |
+| $m_5$ | 1 | 0 | 1 | 1 |
+
+$x_1$ flips and the output stays 1. So for this pair you only need to check **$x_2=0$ and $x_3=1$**.
+
+The bar in $\bar x_2$ checks for a 0. The plain $x_3$ checks for a 1. Put them next to each other to say that both must hold.
+
+$$
+\underbrace{\bar x_2 x_3}_{\text{1 at both rows}}
+$$
+
+**Your turn.** Compare $m_2=010$ and $m_3=011$. If both outputs are 1, which bit can you ignore? Write the term for the pair.
+
+<details><summary>Check your answer</summary>
+
+$x_3$ changes. $x_1$ stays 0 and $x_2$ stays 1, so the term is $\bar x_1x_2$.
+
+</details>
+
+## 2. Put those rows on an exam map
+
+**PS3 Q1.** Here’s the full function the two pairs came from.
+
+$$
+f(x_1,x_2,x_3)=\sum m(1,2,3,5)
+$$
+
+Read that as “put 1 in cells 1, 2, 3 and 5.” Fill the other cells with 0. To place $m_5$, write $5$ as $101_2$. The first two bits $10$ give the **column**, and the last bit $1$ gives the **row**.
+
+| Cell numbers | $x_1x_2=00$ | $01$ | $11$ | $10$ |
+|---|---:|---:|---:|---:|
+| $x_3=0$ | 0 | 2 | 6 | 4 |
+| $x_3=1$ | 1 | 3 | 7 | 5 |
+
+This is the formula-sheet layout. The columns go $00,01,11,10$ so only one bit changes between neighbours. The last and first columns, $10$ and $00$, also differ by one bit. That’s why you can circle cells across the left and right edges.
+
+**Look for the two pairs you already solved.** Where do cells 1 and 5 touch?
+
+```digital
+{"kind":"kmap","title":"The first two pairs","variables":["x1","x2","x3"],"msb":"columns","ones":[1,2,3,5],"groups":[{"cells":[1,5],"label":"1 and 5 · across the edges"},{"cells":[2,3],"label":"2 and 3 · same column"}]}
+```
+
+One term lights up cells 1 and 5. The other lights up cells 2 and 3. Since either term can make the output 1, join them with OR ($+$).
+
+$$
+f=\bar x_2x_3+\bar x_1x_2
+$$
+
+This is called **SOP** (sum of products). Each group of 1s gives an AND term, and you OR the terms together.
+
+## 3. Grow groups, then see which ones you need
+
+**Why try for four?** If cells $0,1,4,5$ are all 1, you can circle the whole rectangle across the left and right edges. $x_1$ and $x_3$ both change within the rectangle. Only $x_2=0$ stays fixed, so four 1s give you the one term $\bar x_2$.
+
+```digital
+{"kind":"kmap","title":"Four cells, one fixed bit","variables":["x1","x2","x3"],"msb":"columns","ones":[0,1,4,5],"groups":[{"cells":[0,1,4,5],"label":"x2 stays 0"}]}
+```
+
+Groups must be rectangles with $1,2,4,8$ or $16$ cells. Edges can wrap and groups can overlap. A diagonal pair changes two bits at once. A group of three leaves out one of the four combinations, so you can’t drop both changing bits.
+
+**Prime means you can’t grow that group.** In the four-cell example, the pair $\{0,4\}$ fits inside the rectangle, so the pair is not prime. The full rectangle is a **prime implicant**. A pair somewhere else on a map can still be prime if it can’t grow.
+
+**Essential means one cell has nowhere else to go.** Back on PS3 Q1, the full list of prime groups is $\{1,5\},\{1,3\},\{2,3\}$. Cell 5 is in only the first pair, and cell 2 is in only the last pair. That makes those two pairs **essential prime implicants**. Together they cover all four 1s. The middle pair repeats coverage you already have.
+
+**Your turn.** In PS3 Q1, is $\{1,3\}$ a prime group? Is it essential?
+
+<details><summary>Check your answer</summary>
+
+It’s prime because it can’t grow. It’s not essential because cell 1 is also in $\{1,5\}$ and cell 3 is also in $\{2,3\}$.
+
+</details>
+
+## 4. Circle zeros instead
+
+Take the same PS3 Q1 map and look at zeros 0 and 4. They share $x_2=0$ and $x_3=0$. This time you want a term that **equals 0 at both cells**. The OR term $(x_2+x_3)$ does that, because it reads $0+0$ at each one.
+
+**Try reading the second zero pair, $\{6,7\}$.** Both cells have $x_1=x_2=1$. Put a bar on each so the OR reads $0+0$ in those cells.
+
+```digital
+{"kind":"kmap","title":"Same function, now grouping zeros","variables":["x1","x2","x3"],"msb":"columns","ones":[1,2,3,5],"groups":[{"cells":[0,4],"label":"0 and 4"},{"cells":[6,7],"label":"6 and 7"}],"target":0}
+```
+
+You want either zero group to force the answer to 0. Multiply the two factors. One zero factor makes the whole product zero.
+
+$$
+f=(x_2+x_3)(\bar x_1+\bar x_2)
+$$
+
+This is **POS** (product of sums). To fill a map from $\prod M(\ldots)$, put **0** in the listed cells. The same test for essential groups works here. Look for a required **zero** that only one prime group covers.
+
+| Inside the group | Circle 1s for SOP | Circle 0s for POS |
 |---|---|---|
-| 1. The exam map | Draw it in the formula-sheet layout (**required**) | 10 min |
-| 2. The words | Implicant, prime implicant (PI), essential PI (EPI), cover, cost | 10 min |
-| 3. Minimum SOP and POS | Group 1s for SOP, 0s for POS; list PIs and EPIs | 35 min |
-| 4. Don't-cares | Fall 2025 Q1 (= PS3 Q2) | 25 min |
-| 5. Cost and shared outputs | Count gates + inputs; share terms between $f$ and $g$ (PS3 Q5) | 20 min |
-| 6. Multilevel: factoring, fan-in, NAND-only | PS3 Q7, Q10, lecture factoring example | 20 min |
+| Bit stays 0 | Bar it | Leave it plain |
+| Bit stays 1 | Leave it plain | Bar it |
+| Bit changes | Leave it out | Leave it out |
 
-## 1. The exam map (formula-sheet layout)
+**Your turn.** On this same map, the third prime zero pair is $\{4,6\}$. Write its POS factor. Do you need the pair if you kept the two shown?
 
-> **Warning:** The final says: *"Karnaugh maps must use the formatting included in the datasheet, do not re-order the x values."* So: **$x_1x_2$ across the top**, **$x_3x_4$ (or $x_3$) down the side**, both in the order **00, 01, 11, 10**.
+<details><summary>Check your answer</summary>
 
-| $x_3x_4$ \ $x_1x_2$ | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| 00 | $m_0$ | $m_4$ | $m_{12}$ | $m_8$ |
-| 01 | $m_1$ | $m_5$ | $m_{13}$ | $m_9$ |
-| 11 | $m_3$ | $m_7$ | $m_{15}$ | $m_{11}$ |
-| 10 | $m_2$ | $m_6$ | $m_{14}$ | $m_{10}$ |
-
-| $x_3$ \ $x_1x_2$ | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| 0 | $m_0$ | $m_2$ | $m_6$ | $m_4$ |
-| 1 | $m_1$ | $m_3$ | $m_7$ | $m_5$ |
-
-**Fill it fast:** the top row is 0, 4, 12, 8; going down a column add 0, 1, 3, 2. The formula sheet has both maps, so copy them.
-
-- Groups are **rectangles of 1, 2, 4, 8 or 16** cells. Never 3 or 6, never diagonal.
-- **Wraparound:** the left and right edges touch; the top and bottom edges touch. The four corners are one group.
-- A group of $2^k$ cells removes $k$ variables: keep only the variables that **don't change** inside the group.
-- **SOP (circle the 1s):** variable stays 1 → plain, stays 0 → barred. Write a product, e.g. $\bar x_2\bar x_4$.
-- **POS (circle the 0s):** variable stays 0 → plain, stays 1 → barred. Write a sum, e.g. $(\bar x_2+x_3)$. (Opposite of SOP.)
-
-**Q1.** In the 4-variable map, which minterms are in the column $x_1x_2=11$? Which are in the bottom row $x_3x_4=10$?
-
-<details><summary>Answer</summary>
-
-Column 11: $m_{12},m_{13},m_{15},m_{14}$. Row 10: $m_2,m_6,m_{14},m_{10}$.
+$x_1=1$ and $x_3=0$ are fixed, so the factor is $(\bar x_1+x_3)$. Both zeros are already covered by the two groups in the picture.
 
 </details>
 
-**Q2.** A group of 0s covers $m_4,m_5,m_{12},m_{13}$. Write its POS factor.
+## 5. Use an X when it helps
 
-<details><summary>Answer</summary>
+Suppose $f=\prod M(0,4)+D(1,5)$. Cells 0 and 4 must be 0. Cells 1 and 5 can have either value. Mark them **X**. The other cells are 1.
 
-Those cells: $x_2=1$ and $x_3=0$ in all four; $x_1$ and $x_4$ change. POS: 1 → barred, 0 → plain: $(\bar x_2+x_3)$.
+On their own, zeros 0 and 4 give $(x_2+x_3)$. Include the two Xs and the group stretches across both rows. Now $x_3$ changes, so the factor is just $x_2$.
+
+```digital
+{"kind":"kmap","title":"Two zeros grow into four cells","variables":["x1","x2","x3"],"msb":"columns","ones":[2,3,6,7],"groups":[{"cells":[0,1,4,5],"label":"0 and 4 use X at 1 and 5"}],"dont_cares":[1,5],"target":0}
+```
+
+For SOP, you can use Xs with 1s. For POS, you can use Xs with 0s. Every group needs at least one required cell, and Xs can be left uncovered.
+
+**Your turn.** For $f=\sum m(0)+D(4)$ in three variables, what term do you get by using the X? Start by comparing $000$ with $100$.
+
+<details><summary>Check your answer</summary>
+
+Circle 0 and 4. $x_1$ changes, while $x_2=x_3=0$. So $f=\bar x_2\bar x_3$.
 
 </details>
 
-## 2. The words (they ask you to name them)
+## 6. Make the map one bit bigger
 
-| Word | Meaning on the map |
+A fourth input gives each row a **two-bit** label, $x_3x_4$. Copy the same $00,01,11,10$ order down the side. For example, $m_{13}=1101_2$ goes in column $11$, row $01$.
+
+| Cell numbers | $x_1x_2=00$ | $01$ | $11$ | $10$ |
+|---|---:|---:|---:|---:|
+| $x_3x_4=00$ | 0 | 4 | 12 | 8 |
+| $01$ | 1 | 5 | 13 | 9 |
+| $11$ | 3 | 7 | 15 | 11 |
+| $10$ | 2 | 6 | 14 | 10 |
+
+**Your turn.** If just the four corner cells are 1, can they make one group? Which bits stay fixed?
+
+<details><summary>Check your answer</summary>
+
+Yes. The top wraps to the bottom and the left wraps to the right. Across columns $00,10$, $x_2=0$ stays fixed. Across rows $00,10$, $x_4=0$ stays fixed. The four corners give $\bar x_2\bar x_4$.
+
+</details>
+
+## 7. Count cost when you choose a cover
+
+**Worked example.** Find the cheapest way to circle all six 1s in $f=\sum m(0,1,3,4,6,7)$.
+
+### 1. Fill the map and trace the pairs
+
+| $x_3$ ↓ / $x_1x_2$ → | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | **1** ($m_0$) | 0 ($m_2$) | **1** ($m_6$) | **1** ($m_4$) |
+| 1 | **1** ($m_1$) | **1** ($m_3$) | **1** ($m_7$) | 0 ($m_5$) |
+
+Start with cell 0. Look **down** and you see another 1 at cell 1. Look **left across the edge** and you see another 1 at cell 4. That gives pairs **0–1** and **0–4**. Scan the rest of the grid the same way.
+
+| Where to look | Pairs of neighbouring 1s |
 |---|---|
-| **Literal** | One appearance of a variable, e.g. $\bar x_1x_3$ has 2 literals |
-| **Implicant** | Any legal group of 1s (a single minterm is an implicant too) |
-| **Prime implicant (PI)** | A group that **cannot be made bigger** |
-| **Essential PI (EPI)** | A PI that covers some 1 that **no other PI covers**. It must be in the answer |
-| **Cover** | A set of implicants that covers every 1 = one implementation of $f$ |
-| **Cost** | **number of gates + number of gate inputs** (inputs and their complements are free unless told otherwise) |
+| Across the top row | **6–4**, **4–0** (wraps) |
+| Across the bottom row | **1–3**, **3–7** |
+| Down the columns | **0–1** in column $00$, **6–7** in column $11$ |
 
-**Cost counting:** each product term with 2+ literals is one AND gate (inputs = its literals); a single literal goes straight into the OR; the OR gate counts 1 + number of terms. Example: $\bar x_2x_3+\bar x_1x_2$ → two ANDs (2+2 inputs) + one OR (2 inputs) = 3 gates + 6 inputs = **9**.
+Every four-cell rectangle hits a 0 at cell 2 or cell 5. Each of the six pairs is as big as it can get. That’s what **prime pair** means here. Every 1 has two possible partners, so no single pair is forced.
 
-## 3. Minimum SOP and POS
+### 2. Pick three pairs that cover every 1
 
-1. Draw the map (formula-sheet layout), fill 1s and 0s.
-2. Circle **every prime implicant**: each 1 (for SOP) grown as large as possible.
-3. Mark the **EPIs**: look for a 1 inside only one circle. That circle is essential.
-4. If the EPIs cover every 1, done. Otherwise add the **cheapest** extra PIs (bigger group = fewer literals = cheaper).
-5. **POS:** do the same with the **0s**, then write sum terms. (Or: find the min SOP of $\bar f$ and apply De Morgan.)
-6. If asked for 'minimum cost', compute both and pick the cheaper one.
-
-**Q3 (PS3 Q1).** Find the minimum-cost SOP and POS for $f(x_1,x_2,x_3)=\sum m(1,2,3,5)$.
-
-<details><summary>PS3 Q1: answer</summary>
+Each pair covers two cells. For six 1s, you need at least three pairs. Try the two ways to pair cell 0. Each diagram circles all six 1s exactly once. Either choice is a **cover**.
 
 ```digital
-{"kind":"kmap","title":"PS3 Q1 SOP","variables":["x1","x2","x3"],"msb":"columns","ones":[1,2,3,5],"groups":[{"cells":[1,5],"label":"x2' x3"},{"cells":[2,3],"label":"x1' x2"}]}
+{"kind":"kmap","title":"Cover A · pair 0 with 1","variables":["x1","x2","x3"],"msb":"columns","ones":[0,1,3,4,6,7],"groups":[{"cells":[0,1],"label":"0–1"},{"cells":[3,7],"label":"3–7"},{"cells":[4,6],"label":"4–6"}]}
 ```
-
-1s: $m_1,m_5$ → $\bar x_2x_3$; $m_2,m_3$ → $\bar x_1x_2$. (A third PI, $\bar x_1x_3$ = $m_1,m_3$, is not needed.) Both chosen PIs are essential ($m_5$ and $m_2$).
-
-$$f=\bar x_2x_3+\bar x_1x_2\quad(\text{cost }9)$$
 
 ```digital
-{"kind":"kmap","title":"PS3 Q1 POS","variables":["x1","x2","x3"],"msb":"columns","ones":[1,2,3,5],"groups":[{"cells":[0,4],"label":"(x2 + x3)"},{"cells":[6,7],"label":"(x1' + x2')"}],"target":0}
+{"kind":"kmap","title":"Cover B · pair 0 with 4","variables":["x1","x2","x3"],"msb":"columns","ones":[0,1,3,4,6,7],"groups":[{"cells":[0,4],"label":"0–4 (wraps)"},{"cells":[1,3],"label":"1–3"},{"cells":[6,7],"label":"6–7"}]}
 ```
 
-0s: $m_0,m_4$ → $(x_2+x_3)$; $m_6,m_7$ → $(\bar x_1+\bar x_2)$.
+### 3. Turn the circles into gates and count
 
-$$f=(x_2+x_3)(\bar x_1+\bar x_2)\quad(\text{cost }9)$$
+In Cover A, pair **0–1** is $000$ and $001$. The last bit changes. The first two stay 0, so this pair gives $\bar x_1\bar x_2$. Read the other two circles in the same way.
 
-Same cost: either is minimum.
+| Circle in Cover A | Bits that stay fixed | Send this AND term into the final OR |
+|---|---|---|
+| 0–1 | $x_1=0,\ x_2=0$ | $\bar x_1\bar x_2$ |
+| 3–7 | $x_2=1,\ x_3=1$ | $x_2x_3$ |
+| 4–6 | $x_1=1,\ x_3=0$ | $x_1\bar x_3$ |
 
-</details>
+$$
+f=\bar x_1\bar x_2+x_2x_3+x_1\bar x_3
+$$
 
-**Q4 (lecture: no EPI).** Find all prime implicants, the EPIs, and a minimum SOP for $f(x_1,\ldots,x_4)=\sum m(0,2,4,5,10,11,13,15)$.
+| What you build | Gates | Gate inputs |
+|---|---:|---:|
+| Three 2-input ANDs | 3 | 6 |
+| One 3-input OR | 1 | 3 |
+| Total | **4** | **9** |
 
-<details><summary>Answer</summary>
+**Cost = gates + gate inputs = $4+9=13$.** Cover B also uses three 2-input ANDs and one 3-input OR, so both are minimum. This count assumes the input complements are already available.
 
-Every 1 has exactly two neighbours in two different pairs, so there are **8 PIs (all pairs) and no EPI**. Use the lecture's trick: **include** one PI, finish the cover; then **exclude** it and finish again; keep the cheaper. Here both give cost 21:
+## 8. Put it together · POS with don’t-cares (Fall 2025 Q1)
+
+**Your exam problem (5 marks, also PS3 Q2).** Draw the formula-sheet map. Find the minimum-cost POS and list all prime and essential prime groups.
+
+$$
+f(x_1,x_2,x_3,x_4)=\sum m(0,2,8,9,10,15)+D(1,3,6,7)
+$$
+
+Try it on paper first. Which cells must be 0? Pick one zero and grow its group before you look at the whole map.
+
+<details><summary>Walkthrough · from the filled grid to the final POS</summary>
+
+**Fill the map.** Put down the six 1s and four Xs. The cells left over are zeros $4,5,11,12,13,14$.
 
 ```digital
-{"kind":"kmap","title":"Cover 1","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[0,2,4,5,10,11,13,15],"groups":[{"cells":[0,2],"label":"x1'x2'x4'"},{"cells":[4,5],"label":"x1'x2x3'"},{"cells":[10,11],"label":"x1x2'x3"},{"cells":[13,15],"label":"x1x2x4"}]}
+{"kind":"kmap","title":"Fall 2025 Q1 · filled map","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[0,2,8,9,10,15],"groups":[],"dont_cares":[1,3,6,7],"target":0}
 ```
 
-$$f=\bar x_1\bar x_2\bar x_4+\bar x_1x_2\bar x_3+x_1\bar x_2x_3+x_1x_2x_4$$
+**Grow one group.** Start at zero 13. Cell 5 to its left is 0. Both cells directly above them are also 0 (4 and 12). That makes $\{4,5,12,13\}$. Every further expansion would include a 1, so this group is prime.
 
-or $f=\bar x_1\bar x_3\bar x_4+\bar x_2x_3\bar x_4+x_2\bar x_3x_4+x_1x_3x_4$ (same cost).
+**Find the other groups.** From zero 14, use X at 6 and grow into $\{4,6,12,14\}$ across the top and bottom edges. Zero 11 can pair with X at 3 across the left and right edges. From zero 5, you can also grow down the full column $\{4,5,6,7\}$ or left into $\{1,3,5,7\}$.
 
-</details>
+| Prime group | Zero covered only by this group | Keep in the minimum POS? |
+|---|---:|---|
+| $\{4,5,12,13\}$ | 13 | Yes |
+| $\{4,6,12,14\}$ | 14 | Yes |
+| $\{3,11\}$ | 11 | Yes |
+| $\{4,5,6,7\}$ | — | Already covered |
+| $\{1,3,5,7\}$ | — | Already covered |
 
-**Q5 (PS3 Q4).** Find a minimum-cost SOP **and** POS for the 4-variable $f$ that is 1 when **exactly two or three** inputs are 1. Which is cheaper?
-
-<details><summary>PS3 Q4: answer</summary>
-
-1s: $m_3,5,6,7,9,10,11,12,13,14$. 0s: $m_0,1,2,4,8$ (zero or one 1) and $m_{15}$ (four 1s).
-
-**SOP:** every PI is a 3-literal pair and **none is essential**; you need 6 of them, e.g.
-
-$$f=\bar x_1x_3x_4+\bar x_1x_2x_4+\bar x_1x_2x_3+x_1\bar x_2x_4+x_1x_3\bar x_4+x_1x_2\bar x_3$$
-
-cost $7+24=31$.
-
-**POS:** group the 0s. $m_0$ pairs with each of $m_1,m_2,m_4,m_8$; $m_{15}$ is alone.
-
-$$f=(x_1+x_2+x_3)(x_1+x_2+x_4)(x_1+x_3+x_4)(x_2+x_3+x_4)(\bar x_1+\bar x_2+\bar x_3+\bar x_4)$$
-
-cost $6+21=27$. All 5 POS PIs are essential. **POS is cheaper.**
-
-</details>
-
-## 4. Don't-cares (Fall 2025 Q1)
-
-- $D(\ldots)$ or $d$ = input rows that never happen. Mark them **d** on the map.
-- Use a d as 1 (SOP) or as 0 (POS) **only if it makes a group bigger**. You never have to cover a d.
-- Never circle a group of only d's. SOP and POS may use the same d differently — that's fine.
-
-**Q6 (Fall 2025 final Q1, 5 marks = PS3 Q2).** Using a K-map in the formula-sheet format, find the minimum-cost **POS** for $f(x_1,x_2,x_3,x_4)=\sum m(0,2,8,9,10,15)+D(1,3,6,7)$. Identify the prime implicants and the essential prime implicants.
-
-<details><summary>Fall 2025 Q1: answer</summary>
-
-**0s** are the rows not listed: $m_4,m_5,m_{11},m_{12},m_{13},m_{14}$. Use d's as 0 where they help.
+The first three are essential and cover all six zeros. The posted exam key draws those three groups. The full prime list also includes the last two, which use Xs and share their required zeros with the selected groups.
 
 ```digital
-{"kind":"kmap","title":"Fall 2025 Q1: group the 0s","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[0,2,8,9,10,15],"groups":[{"cells":[4,5,12,13],"label":"(x2' + x3)"},{"cells":[4,6,12,14],"label":"(x2' + x4)"},{"cells":[3,11],"label":"(x2 + x3' + x4')"}],"dont_cares":[1,3,6,7],"target":0}
+{"kind":"kmap","title":"Fall 2025 Q1 · essential groups","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[0,2,8,9,10,15],"groups":[{"cells":[4,5,12,13],"label":"13 forces this group"},{"cells":[4,6,12,14],"label":"14 forces this group"},{"cells":[3,11],"label":"11 forces this group"}],"dont_cares":[1,3,6,7],"target":0}
 ```
 
-1. $m_4,m_5,m_{12},m_{13}$: $x_2=1$, $x_3=0$ → $(\bar x_2+x_3)$
-2. $m_4,m_{12},m_{14}$ + d6: $x_2=1$, $x_4=0$ → $(\bar x_2+x_4)$
-3. $m_{11}$ + d3: $x_2=0$, $x_3=1$, $x_4=1$ → $(x_2+\bar x_3+\bar x_4)$
+**Read the factors.** In the first group, $x_2=1$ and $x_3=0$ stay fixed. Write $(\bar x_2+x_3)$ so that both inputs to the OR are 0. In the second group $x_2=1$ and $x_4=0$, giving $(\bar x_2+x_4)$. In the pair, $x_2=0$, $x_3=1$ and $x_4=1$, giving $(x_2+\bar x_3+\bar x_4)$.
 
-$$f=(\bar x_2+x_3)(x_2+\bar x_3+\bar x_4)(\bar x_2+x_4)$$
+$$
+f=(\bar x_2+x_3)(\bar x_2+x_4)(x_2+\bar x_3+\bar x_4)
+$$
 
-**PIs/EPIs:** each of these three is the only group covering one 0 ($m_5$, $m_{11}$, $m_{14}$), so **all three are essential prime implicants** (the exam key says the same).
-
-**For comparison, SOP** (group the 1s, use d1, d3, d7):
-
-```digital
-{"kind":"kmap","title":"Fall 2025 Q1: SOP","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[0,2,8,9,10,15],"groups":[{"cells":[0,1,8,9],"label":"x2'x3'"},{"cells":[0,2,8,10],"label":"x2'x4' (corners)"},{"cells":[7,15],"label":"x2x3x4"}],"dont_cares":[1,3,6,7]}
-```
-
-$$f=\bar x_2\bar x_3+\bar x_2\bar x_4+x_2x_3x_4$$
+Three OR gates and one AND gate give four gates. They take $2+2+3+3=10$ inputs, so the cost is $14$ with complemented inputs available.
 
 </details>
 
-**Q7 (lecture).** Lecture example: find the minimum SOP and POS of $f=\sum m(4,6,8,10,11,12,15)+D(3,5,7,9)$. Which d's did each one use as 1?
+## More practice · Compare SOP and POS
 
-<details><summary>Answer</summary>
+**Don’t-cares in SOP (PS3 Q2).** Reuse the map from Fall 2025 Q1, this time circling 1s. Find the minimum SOP and identify a wraparound group.
 
-**SOP** (use d3, d5, d7, d9 as 1):
+<details><summary>Solution · SOP with don’t-cares</summary>
 
-```digital
-{"kind":"kmap","title":"SOP","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[4,6,8,10,11,12,15],"groups":[{"cells":[3,7,11,15],"label":"x3x4"},{"cells":[4,5,6,7],"label":"x1'x2"},{"cells":[8,9,10,11],"label":"x1x2'"},{"cells":[8,12],"label":"x1x3'x4'"}],"dont_cares":[3,5,7,9]}
-```
-
-$$f=x_3x_4+\bar x_1x_2+x_1\bar x_2+x_1\bar x_3\bar x_4\quad(\text{cost }18)$$
-
-($x_2\bar x_3\bar x_4$ works instead of the last term.)
-
-**POS** (use d3, d5, d9 as 0, d7 as 1):
-
-```digital
-{"kind":"kmap","title":"POS","variables":["x1","x2","x3","x4"],"msb":"columns","ones":[4,6,8,10,11,12,15],"groups":[{"cells":[0,1,2,3],"label":"(x1 + x2)"},{"cells":[1,5,9,13],"label":"(x3 + x4')"},{"cells":[14],"label":"(x1'+x2'+x3'+x4)"}],"dont_cares":[3,5,7,9],"target":0}
-```
-
-$$f=(x_1+x_2)(x_3+\bar x_4)(\bar x_1+\bar x_2+\bar x_3+x_4)\quad(\text{cost }15)$$
-
-The two answers disagree on the d rows. That's allowed: those inputs never happen.
+Choose $\{0,2,8,10\}$ (the four corners), $\{0,1,8,9\}$, and $\{7,15\}$. Cells 9, 10 and 15 each force one of those groups. The result is $f=\bar x_2\bar x_4+\bar x_2\bar x_3+x_2x_3x_4$, also at cost 14.
 
 </details>
 
-**Q8 (variation).** Exam-style: minimum-cost POS of $f(x_1,x_2,x_3)=\sum m(0,2,3,4,5,7)$. Name the PIs and EPIs.
+**Which form is cheaper? (PS3 Q4).** Let $f=1$ when exactly two or three of its four input bits are 1. Find the minimum SOP and POS and compare costs.
 
-<details><summary>Answer</summary>
+<details><summary>Solution · Compare the two forms</summary>
 
-0s: $m_1$ (001) and $m_6$ (110). They are not adjacent, so each is its own group.
+The 1s are $3,5,6,7,9,10,11,12,13,14$. Every prime SOP pair covers one row with two 1s and one row with three 1s. There are six rows with two 1s, so you need at least six pairs. One cover is $\{3,7\},\{5,7\},\{6,7\},\{9,11\},\{10,14\},\{12,13\}$, for a cost of $7+24=31$.
 
-```digital
-{"kind":"kmap","title":"Two lonely zeros","variables":["x1","x2","x3"],"msb":"columns","ones":[0,2,3,4,5,7],"groups":[{"cells":[1],"label":"(x1+x2+x3')"},{"cells":[6],"label":"(x1'+x2'+x3)"}],"target":0}
-```
+For POS, pair 0 with each of $1,2,4,8$. Cell 15 stands alone. Each pair has a unique 0, so all five groups are essential.
 
-$$f=(x_1+x_2+\bar x_3)(\bar x_1+\bar x_2+x_3)\quad(\text{cost }11)$$
+$$
+\begin{aligned}
+f={}&(x_1+x_2+x_3)(x_1+x_2+x_4)(x_1+x_3+x_4)\\
+ &{}\cdot(x_2+x_3+x_4)(\bar x_1+\bar x_2+\bar x_3+\bar x_4)
+\end{aligned}
+$$
 
-Both PIs are essential. (The SOP needs 3 terms, cost 13, and has **no** EPIs: POS wins.)
-
-</details>
-
-## 5. Cost and shared outputs
-
-- **Cost = gates + gate inputs.** Complemented inputs are free unless the question says otherwise; then each NOT adds 2 (1 gate + 1 input).
-- **Two outputs $f$ and $g$:** an AND gate used by both outputs is built **once**. Sometimes a non-prime term is better because both can share it.
-- Compare: (cost of $f$ alone) + (cost of $g$ alone) vs. the combined circuit.
-
-**Q9.** Compare the cost of $f=x_1x_2+x_3$ and $g=x_1x_2+x_4$ built separately vs. sharing.
-
-<details><summary>Answer</summary>
-
-Separate: each is 1 AND (2 inputs) + 1 OR (2 inputs) = 6 → total **12**. Shared: one AND $x_1x_2$ (3) + two ORs (3 + 3) = **9**.
+The POS costs $6+21=27$ and saves 4.
 
 </details>
 
-**Q10 (PS3 Q5).** $f=\sum m(0,2,4,6,7,9)+D(10,11)$ and $g=\sum m(2,4,9,10,15)+D(0,13,14)$. Find the minimum-cost two-output circuit and compare it with $f$ and $g$ built separately.
+## More practice · Share gates and meet gate limits
 
-<details><summary>PS3 Q5: answer</summary>
+If $f=x_1x_2+x_3$ and $g=x_1x_2+x_4$, build $x_1x_2$ once and send it to both ORs. Two separate circuits cost $6+6=12$. Sharing gives three 2-input gates at cost 9. On two K-maps, a group can be worth keeping if both outputs can use it, even when one map could grow it.
 
-**Separately:** $f=\bar x_1\bar x_4+\bar x_1x_2x_3+x_1\bar x_2x_4$ (cost 15) and $g=\bar x_1\bar x_3\bar x_4+\bar x_2x_3\bar x_4+x_1\bar x_3x_4+x_1x_2x_4$ (cost 21). Total **36**.
+**Shared outputs (PS3 Q5).** Minimize the combined SOP implementation for $f=\sum m(0,2,4,6,7,9)+D(10,11)$ and $g=\sum m(2,4,9,10,15)+D(0,13,14)$. Compare with implementing each output separately.
 
-**Together:** give $f$ the same terms $g$ already needs, even though they are smaller groups:
+<details><summary>Solution · Shared outputs</summary>
 
-$$f=\bar x_1\bar x_3\bar x_4+\bar x_2x_3\bar x_4+\bar x_1x_2x_3+x_1\bar x_2\bar x_3x_4$$
+Separately, $f$ can use groups $\{0,2,4,6\},\{6,7\},\{9,11\}$ for cost 15. For $g$, use $\{0,4\},\{2,10\},\{9,13\},\{13,15\}$ for cost 21. Total 36.
 
-$$g=\bar x_1\bar x_3\bar x_4+\bar x_2x_3\bar x_4+x_1x_2x_3+x_1\bar x_2\bar x_3x_4$$
-
-Shared ANDs: $\bar x_1\bar x_3\bar x_4$, $\bar x_2x_3\bar x_4$, $x_1\bar x_2\bar x_3x_4$. ANDs: 5 gates, 3+3+3+3+4 = 16 inputs. ORs: 2 gates, 8 inputs. Total $7+24=$ **31** (saves 5). ($x_1x_2x_4$ works in place of $x_1x_2x_3$ in $g$.)
+Together, use shared groups $\{0,4\},\{2,10\},\{9\}$. In $f$, add $\{6,7\}$. In $g$, add $\{14,15\}$. The shared singleton at 9 lets you build the term for that cell just once, because each output needs it and their legal expansions differ. You build five AND gates and two OR gates, with $3+3+4+3+3+4+4=24$ inputs. Total $7+24=31$, saving 5.
 
 </details>
 
-## 6. Multilevel circuits: factoring, fan-in, NAND-only
+**Two-input gates (PS3 Q7).** Find a two-input-gate realization of $f=\sum m(0,3,4,7,9,10,13,14)$ using XOR or XNOR if useful. Fan-in means inputs per gate.
 
-- A min SOP/POS is a **two-level** circuit. If the gates have a **fan-in limit** (e.g. 2-input LUTs or gates), factor into more levels.
-- **Factoring** = pull out common literals (distributive law). Pros: fixes fan-in, often cheaper, fewer wires. Con: **more levels = longer delay**.
-- **Functional decomposition:** name a repeated sub-expression (like $x_3\oplus x_4$) and reuse it.
-- **NAND-only:** SOP → NAND–NAND (note 02). For 2-input NANDs, try the complement: a short $\bar f$ is often cheapest.
-- **Analyzing** a multilevel circuit: label each gate's output from the inputs forward, then simplify.
+<details><summary>Solution · Two-input gates</summary>
 
-**Q11 (lecture).** Lecture example: $f=x_1x_3x_6+x_1x_4x_5x_6+x_2x_3x_7+x_2x_4x_5x_7$. Factor it so every gate has fan-in 2. Compare cost with the SOP.
-
-<details><summary>Answer</summary>
-
-Factor $x_1x_6$ and $x_2x_7$, then the common $(x_3+x_4x_5)$:
-
-$$f=x_1x_6(x_3+x_4x_5)+x_2x_7(x_3+x_4x_5)=(x_1x_6+x_2x_7)(x_3+x_4x_5)$$
-
-Gates: AND $x_1x_6$, AND $x_2x_7$, OR; AND $x_4x_5$, OR with $x_3$; final AND = 6 gates, all 2-input → cost $6+12=$ **18**. SOP: 4 ANDs (3+4+3+4) + a 4-input OR = $5+18=$ **23**, and needs fan-in 4.
+Each 1 pairs with the row obtained by flipping $x_2$, so $x_2$ drops out. For $x_1=0$, $f=1$ when $x_3=x_4$ (XNOR). For $x_1=1$, that result flips. Use one XNOR and one XOR: $f=x_1\oplus(x_3\odot x_4)$.
 
 </details>
 
-**Q12 (PS3 Q7).** Find the simplest realization of $f=\sum m(0,3,4,7,9,10,13,14)$ with gates of fan-in at most 2.
+**Two-input NAND only (PS3 Q10).** Use only 2-input NAND gates for $f=\sum m(0,1,2,3,4,6,8,9,12)$. Hint: group the zeros first.
 
-<details><summary>PS3 Q7: answer</summary>
+<details><summary>Solution · Two-input NAND</summary>
 
-The K-map gives 4 PIs, all essential, and **$x_2$ never appears**:
-
-$$f=\bar x_1\bar x_3\bar x_4+\bar x_1x_3x_4+x_1\bar x_3x_4+x_1x_3\bar x_4=\bar x_1(x_3\odot x_4)+x_1(x_3\oplus x_4)$$
-
-That is $x_1$ XOR (the XNOR of $x_3,x_4$):
-
-$$f=x_1\oplus(x_3\odot x_4)$$
-
-**Two 2-input gates**: one XNOR and one XOR. (The SOP would cost 21 and needs fan-in 3 and 4.)
+The zeros group into $\bar f=x_2x_4+x_1x_3$. Use one NAND for each product and a third NAND to combine their outputs into $\bar f$. Tie both inputs of a fourth NAND to $\bar f$ to get $f$. Four gates and eight gate inputs cost 12.
 
 </details>
-
-**Q13 (PS3 Q10).** Find the minimum-cost circuit of **only two-input NAND gates** for $f=\sum m(0,1,2,3,4,6,8,9,12)$ (complements available). Hint: look at $\bar f$.
-
-<details><summary>PS3 Q10: answer</summary>
-
-The 0s are $m_5,7,10,11,13,14,15$. Group them: $\bar f=x_2x_4+x_1x_3$. So
-
-$$f=\overline{x_2x_4}\cdot\overline{x_1x_3}$$
-
-- NAND 1: $\overline{x_2x_4}$
-- NAND 2: $\overline{x_1x_3}$
-- NAND 3 of those two gives $\bar f$; NAND 4 (both inputs tied) inverts it to $f$.
-
-**4 two-input NAND gates** (cost 12). The SOP of $f$ needs 4 terms (cost 17).
-
-</details>
-
-## ★ Checklist
-
-- Draw both maps in the formula-sheet layout from memory (0 4 12 8 / 0 1 3 2).
-- Read a group as an SOP product **and** as a POS sum (opposite bar rules).
-- List all PIs, mark the EPIs, finish a minimum cover; say 'no EPI' when that happens.
-- Use don't-cares only when they enlarge a group (Fall 2025 Q1).
-- Compute cost = gates + inputs, and the saving from sharing terms.
-- Factor for fan-in 2; spot XOR/XNOR patterns; use $\bar f$ for NAND-only.

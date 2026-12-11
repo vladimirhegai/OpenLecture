@@ -1,51 +1,55 @@
 # 07 · Muxes, Shannon, Decoders — Final (Section 6)
 
-**Final exam, Section 6.** Fall 2025 had **Q3 [4 marks]** (a shifter from 2-to-1 muxes) and **Q4 [12 marks]** (Shannon's expansion → 2-to-1 mux → 4-to-1 mux). That's 16 marks, the biggest chunk of the exam. **About 2 hours.** Not tested: VHDL, ROM, SRAM/DRAM cells.
+Do the two past-final designs first: **Shannon expansion and mux wiring (Q4, 12 marks)** and **the right shifter (Q3, 4 marks)**. Then use the PS5 problems to practise picking selects, wiring a decoder and using LUTs.
 
-| Section | What the exam asks | Time |
+## Worked exam question · Shannon expansion and mux wiring
+
+A **mux** picks one data input. A 2-to-1 mux outputs $D_0$ when its select $s=0$ and $D_1$ when $s=1$. Shannon expansion gives you those two data inputs by plugging in $s=0$ and $s=1$.
+
+$$
+f=\bar s\,f|_{s=0}+s\,f|_{s=1}
+$$
+
+**Fall 2025 Q4.** For $f=w_1w_2+w_1w_3+w_2w_3$, expand about each variable. Then implement it with a 2-to-1 mux and with a 4-to-1 mux.
+
+**1. Plug in the select value.** Set $w_1=0$: the terms with $w_1$ vanish, so only $w_2w_3$ is left. Set $w_1=1$: you get $w_2+w_3+w_2w_3=w_2+w_3$. The last term is already covered by the OR.
+
+| Select | Data $D_0$ from setting select to 0 | Data $D_1$ from setting select to 1 |
 |---|---|---|
-| 1. Multiplexers | How a mux works; build $f$ from a mux (lecture, PS5 Q2) | 20 min |
-| 2. Shannon's expansion | **Fall 2025 Q4**, PS5 Q3–Q5 (on the formula sheet) | 40 min |
-| 3. Shifters and mux-based cells | **Fall 2025 Q3**, PS5 Q10, PS5 Q6 | 25 min |
-| 4. Decoders and demultiplexers | Implement $f$ with a decoder (PS5 Q1), decoder trees | 15 min |
-| 5. Encoders, 7-segment, comparators | Priority encoder table, comparator equations | 15 min |
+| $w_1$ | $w_2w_3$ | $w_2+w_3$ |
+| $w_2$ | $w_1w_3$ | $w_1+w_3$ |
+| $w_3$ | $w_1w_2$ | $w_1+w_2$ |
 
-## 1. Multiplexers
+**2. Write all three expansions.** Multiply the data-0 expression by the barred select and the data-1 expression by the plain select.
 
-| Mux | Output |
-|---|---|
-| 2-to-1 (select $s$) | $f=\bar s\,w_0+s\,w_1$ |
-| 4-to-1 (selects $s_1s_0$) | $f=\bar s_1\bar s_0w_0+\bar s_1s_0w_1+s_1\bar s_0w_2+s_1s_0w_3$ |
-| Bigger | Build from smaller ones: a 4-to-1 = three 2-to-1; a 16-to-1 = five 4-to-1 |
+$$
+\begin{aligned}
+f&=\bar w_1(w_2w_3)+w_1(w_2+w_3)\\
+ &=\bar w_2(w_1w_3)+w_2(w_1+w_3)\\
+ &=\bar w_3(w_1w_2)+w_3(w_1+w_2)
+\end{aligned}
+$$
 
-**Build any $f$ with a mux:** put some variables on the **selects**. For each select combination, look at the rows of the truth table and write what $f$ equals there: **0, 1, the remaining variable, or its complement**. A $2^{n-1}$-to-1 mux can make any function of $n$ variables.
+**3. Wire a 2-to-1 mux.** Pick any row from the table. Using $w_1$, connect AND($w_2,w_3$) to pin 0, OR($w_2,w_3$) to pin 1, and $w_1$ to the select pin.
 
-**Q1 (lecture).** Lecture: implement $f(A,B,C)=\sum m(0,2,6,7)$ with a 4-to-1 mux, selects $A,B$.
+```digital
+{"kind":"circuit","title":"f with one 2-to-1 mux (select w1)","nodes":[{"id":"a2","gate":"INPUT","x":80,"y":80,"label":"w2"},{"id":"a3","gate":"INPUT","x":80,"y":170,"label":"w3"},{"id":"w1","gate":"INPUT","x":80,"y":300,"label":"w1"},{"id":"AND","gate":"AND","x":280,"y":100},{"id":"OR","gate":"OR","x":280,"y":200},{"id":"M","gate":"MUX","x":480,"y":150},{"id":"f","gate":"OUTPUT","x":680,"y":150,"label":"f"}],"wires":[{"start":"a2.out","end":"AND.0"},{"start":"a3.out","end":"AND.1"},{"start":"a2.out","end":"OR.0"},{"start":"a3.out","end":"OR.1"},{"start":"AND.out","end":"M.0"},{"start":"OR.out","end":"M.1"},{"start":"w1.out","end":"M.2"},{"start":"M.out","end":"f.0"}]}
+```
 
-<details><summary>Answer</summary>
+**4. Wire a 4-to-1 mux.** Choose two selects. With $w_2$ as the high select bit and $w_3$ as the low select bit, pins $D_0,D_1,D_2,D_3$ correspond to $00,01,10,11$. Substitute both select bits into the original expression. For example, at $01$, $w_1w_2$ and $w_2w_3$ vanish, leaving $w_1w_3=w_1$.
 
-| $AB$ | rows | $f$ | data input |
-|---|---|---|---|
-| 00 | $m_0{=}1$, $m_1{=}0$ | $\bar C$ | $w_0=\bar C$ |
-| 01 | $m_2{=}1$, $m_3{=}0$ | $\bar C$ | $w_1=\bar C$ |
-| 10 | $m_4{=}0$, $m_5{=}0$ | 0 | $w_2=0$ |
-| 11 | $m_6{=}1$, $m_7{=}1$ | 1 | $w_3=1$ |
+| $w_2w_3$ | Pin | Connect |
+|---|---|---|
+| 00 | $D_0$ | 0 |
+| 01 | $D_1$ | $w_1$ |
+| 10 | $D_2$ | $w_1$ |
+| 11 | $D_3$ | 1 |
 
-$f=\bar A\bar B(\bar C)+\bar AB(\bar C)+A\bar B(0)+AB(1)$
+When one variable is left, each data input is one of $0,1,w,\bar w$. Read its two truth-table values in order: $00\to 0$, $11\to 1$, $01\to w$, $10\to\bar w$.
 
-</details>
+**Try it · Read a truth table into a mux (PS5 Q2).** Use the truth table to build $f=\bar w_1\bar w_3+\bar w_2w_3+\bar w_1w_2$ from one 2-to-1 mux and any other gates.
 
-**Q2.** Implement $f=w_1\oplus w_2$ with one 2-to-1 mux.
-
-<details><summary>Answer</summary>
-
-Select $w_1$: when $w_1=0$, $f=w_2$; when $w_1=1$, $f=\bar w_2$. So $w_0=w_2$, $w_1$-input $=\bar w_2$.
-
-</details>
-
-**Q3 (PS5 Q2).** Use the truth table to build $f=\bar w_1\bar w_3+\bar w_2w_3+\bar w_1w_2$ from one 2-to-1 mux and any other gates.
-
-<details><summary>PS5 Q2: answer</summary>
+<details><summary>Solution</summary>
 
 Truth table ($w_1w_2w_3$ = 000…111): 1 1 1 1 0 1 0 0.
 
@@ -55,66 +59,11 @@ Top half ($w_1=0$): all 1s → $f=1$. Bottom half ($w_1=1$): only 101 → $f=\ba
 
 </details>
 
-## 2. Shannon's expansion
+**Try it · Pick the cheaper select (PS5 Q3).** For $f(w_1,w_2,w_3)=\sum m(0,4,6,7)$, use Shannon's expansion to build $f$ from a 2-to-1 mux and any other gates.
 
-$$f=\bar w_1\,f_{\bar w_1}+w_1\,f_{w_1}\qquad f_{\bar w_1}=f(0,w_2,\ldots),\; f_{w_1}=f(1,w_2,\ldots)$$
+<details><summary>Solution</summary>
 
-1. **Cofactor:** set the chosen variable to 0 everywhere in $f$ and simplify → $f_{\bar w}$. Set it to 1 → $f_w$.
-2. Write $f=\bar w\,f_{\bar w}+w\,f_w$.
-3. **2-to-1 mux:** select = $w$, data 0 = $f_{\bar w}$, data 1 = $f_w$ (build the cofactors with gates).
-4. **4-to-1 mux:** expand on two variables → four cofactors, each must be 0, 1, a variable or its complement.
-5. Pick the variable that makes the cofactors **simplest** (try each; the exam may ask for all of them).
-
-**Q4 (Fall 2025 final Q4, 12 marks).** For $f(w_1,w_2,w_3)=w_1w_2+w_1w_3+w_2w_3$: (a) Use Shannon's expansion with respect to **each** of $w_1$, $w_2$, $w_3$. [4] (b) Realize $f$ with a 2-to-1 mux and other gates. [4] (c) Realize $f$ with a 4-to-1 mux. [4] (Complemented inputs are available.)
-
-<details><summary>Fall 2025 Q4: answer</summary>
-
-**(a)** Set $w_1=0$: $f=w_2w_3$. Set $w_1=1$: $f=w_2+w_3+w_2w_3=w_2+w_3$. The function is symmetric, so all three look alike:
-
-$$f=\bar w_1(w_2w_3)+w_1(w_2+w_3)$$
-
-$$f=\bar w_2(w_1w_3)+w_2(w_1+w_3)$$
-
-$$f=\bar w_3(w_1w_2)+w_3(w_1+w_2)$$
-
-**(b)** Use the first one: select $w_1$, data 0 = AND($w_2,w_3$), data 1 = OR($w_2,w_3$).
-
-```digital
-{"kind":"circuit","title":"f with one 2-to-1 mux (select w1)","nodes":[{"id":"a2","gate":"INPUT","x":80,"y":80,"label":"w2"},{"id":"a3","gate":"INPUT","x":80,"y":170,"label":"w3"},{"id":"w1","gate":"INPUT","x":80,"y":300,"label":"w1"},{"id":"AND","gate":"AND","x":280,"y":100},{"id":"OR","gate":"OR","x":280,"y":200},{"id":"M","gate":"MUX","x":480,"y":150},{"id":"f","gate":"OUTPUT","x":680,"y":150,"label":"f"}],"wires":[{"start":"a2.out","end":"AND.0"},{"start":"a3.out","end":"AND.1"},{"start":"a2.out","end":"OR.0"},{"start":"a3.out","end":"OR.1"},{"start":"AND.out","end":"M.0"},{"start":"OR.out","end":"M.1"},{"start":"w1.out","end":"M.2"},{"start":"M.out","end":"f.0"}]}
-```
-
-**(c)** Selects $w_2w_3$; read $f$ for each combination:
-
-| $w_2w_3$ | $f$ | data input |
-|---|---|---|
-| 00 | $0$ | 0 |
-| 01 | $w_1$ | $w_1$ |
-| 10 | $w_1$ | $w_1$ |
-| 11 | $1$ | 1 |
-
-$$f=\bar w_2\bar w_3(0)+\bar w_2w_3(w_1)+w_2\bar w_3(w_1)+w_2w_3(1)$$
-
-Matches the exam key.
-
-</details>
-
-**Q5 (lecture).** Lecture: $f=\bar w_1\bar w_3+w_1w_2+w_1w_3$. Expand on $w_1$ and build it with a 2-to-1 mux.
-
-<details><summary>Answer</summary>
-
-$w_1=0$: $f=\bar w_3$. $w_1=1$: $f=w_2+w_3$.
-
-$$f=\bar w_1(\bar w_3)+w_1(w_2+w_3)$$
-
-Mux select $w_1$: data 0 = $\bar w_3$, data 1 = OR($w_2,w_3$).
-
-</details>
-
-**Q6 (PS5 Q3).** For $f(w_1,w_2,w_3)=\sum m(0,4,6,7)$, use Shannon's expansion to build $f$ from a 2-to-1 mux and any other gates.
-
-<details><summary>PS5 Q3: answer</summary>
-
-Try each variable and keep the simplest:
+Compare two possible selects.
 
 - On $w_1$: $f=\bar w_1(\bar w_2\bar w_3)+w_1(w_2+\bar w_3)$ (needs 2 gates)
 - On $w_2$: rows with $w_2=0$ are 000, 001, 100, 101 → 1 0 1 0 → $\bar w_3$. Rows with $w_2=1$: 010, 011, 110, 111 → 0 0 1 1 → $w_1$.
@@ -125,9 +74,9 @@ $$f=\bar w_2\,\bar w_3+w_2\,w_1$$
 
 </details>
 
-**Q7 (PS5 Q4).** For $f=\bar w_2+w_1\bar w_3+w_1w_3$, use repeated Shannon expansion to find the minterms.
+**Try it · Expand to minterms (PS5 Q4).** For $f=\bar w_2+w_1\bar w_3+w_1w_3$, use repeated Shannon expansion to find the minterms.
 
-<details><summary>PS5 Q4: answer</summary>
+<details><summary>Solution</summary>
 
 On $w_1$: $f=\bar w_1(\bar w_2)+w_1(1)$.
 
@@ -139,34 +88,13 @@ $$f=\sum m(0,1,4,5,6,7)$$
 
 </details>
 
-**Q8 (PS5 Q5).** Give a circuit for $f=\bar w_1\bar w_2+\bar w_2\bar w_3+w_1w_2w_3$ with the **minimum number of 2-input LUTs**. Show each LUT's table.
+## Worked exam question · Right shifter
 
-<details><summary>PS5 Q5: answer</summary>
+**Fall 2025 Q3.** When $Shift=0$, output $Y=W$ and $k=0$. When $Shift=1$, shift $W=w_3w_2w_1w_0$ right by one bit and output the bit that falls off as $k$.
 
-Expand on $w_2$: $f_{\bar w_2}=\bar w_1+\bar w_3=\overline{w_1w_3}$ and $f_{w_2}=w_1w_3$. Let $g=w_1w_3$:
+Write the two versions of each output first. For example, $y_2$ takes $w_2$ when you hold and $w_3$ when you shift. So its mux takes $w_2$ on pin 0 and $w_3$ on pin 1. All five muxes share the select $Shift$.
 
-$$f=\bar w_2\,\bar g+w_2\,g=w_2\odot g$$
-
-**Two LUTs** (rows 00, 01, 10, 11):
-
-| LUT | Inputs | Stored | Does |
-|---|---|---|---|
-| 1 | $w_1,w_3$ | 0 0 0 1 | $g=w_1w_3$ |
-| 2 | $w_2,g$ | 1 0 0 1 | XNOR → $f$ |
-
-</details>
-
-## 3. Shifters and mux-based logic cells
-
-**Shifter rule:** one mux per output bit. Each data input is the bit that output should take for that control value. Bits shifted in from outside are **0**.
-
-**Q9 (Fall 2025 final Q3, 4 marks).** Design a circuit that shifts $W=w_3w_2w_1w_0$ one bit to the **right** when $Shift=1$: $y_3=0$, $y_2=w_3$, $y_1=w_2$, $y_0=w_1$, $k=w_0$. If $Shift=0$, $Y=W$ (and $k=0$).
-
-<details><summary>Fall 2025 Q3: answer</summary>
-
-Five 2-to-1 muxes, all with select $Shift$ (data 0 = no shift, data 1 = shifted):
-
-| Output | data 0 ($Shift=0$) | data 1 ($Shift=1$) |
+| Output | $D_0$ · hold | $D_1$ · shift right |
 |---|---|---|
 | $y_3$ | $w_3$ | 0 |
 | $y_2$ | $w_2$ | $w_3$ |
@@ -174,13 +102,11 @@ Five 2-to-1 muxes, all with select $Shift$ (data 0 = no shift, data 1 = shifted)
 | $y_0$ | $w_0$ | $w_1$ |
 | $k$ | 0 | $w_0$ |
 
-On paper: draw the five muxes side by side, $Shift$ into every select, and wire each data input from this table.
+Check with $W=1011$: the hold case gives $Y=1011,\ k=0$ and the shift case gives $Y=0101,\ k=1$.
 
-</details>
+**Try it · Left and right shifter (PS5 Q10).** Design a 4-bit shifter: shift right one bit when $Right=1$, left one bit when $Left=1$, no shift when both are 0 ($Right=Left=1$ never happens).
 
-**Q10 (PS5 Q10).** Design a 4-bit shifter: shift right one bit when $Right=1$, left one bit when $Left=1$, no shift when both are 0 ($Right=Left=1$ never happens).
-
-<details><summary>PS5 Q10: answer</summary>
+<details><summary>Solution</summary>
 
 One **4-to-1 mux per output**, selects $(Right, Left)$: 00 → no shift, 01 → left, 10 → right, 11 → don't care.
 
@@ -193,9 +119,48 @@ One **4-to-1 mux per output**, selects $(Right, Left)$: 00 → no shift, 01 → 
 
 </details>
 
-**Q11 (PS5 Q6).** Act 1 logic block: $i_1,i_2$ → OR gate → select of a final 2-to-1 mux. Its data 0 comes from an upper mux (data $i_3,i_4$, select $i_5$) and data 1 from a lower mux (data $i_6,i_7$, select $i_8$). Realize $f=w_1w_3+\bar w_1w_3+\bar w_2w_3+w_1\bar w_2$ (no NOT gates available).
+## Decoders and LUTs
 
-<details><summary>PS5 Q6: answer</summary>
+An active-high decoder turns an input number into one active output. With enable $E=1$, input $011$ turns on $y_3$ and leaves every other output low. At $E=0$ all outputs are low. Each $y_i$ is the minterm for row $i$, so wire the outputs named by $\sum m(\ldots)$ into an OR gate.
+
+**Build a bigger decoder.** For a 3-to-8 decoder, send the lower two address bits to two 2-to-4 decoders. Use the top bit to enable the low bank ($y_0$–$y_3$) when 0 and the high bank ($y_4$–$y_7$) when 1. For $101$, the top bit enables the high bank and the lower bits $01$ pick its second output, $y_5$.
+
+A **LUT** stores the output bits for addresses $00,01,10,11$. For example, a 2-input AND is stored as $0001$. For a larger function, try using each LUT to calculate a subexpression and feed its output to another LUT.
+
+**Try it · Decoder plus OR (PS5 Q1).** Show how $f(w_1,w_2,w_3)=\sum m(0,2,3,4,5,7)$ is built from a 3-to-8 decoder and an OR gate.
+
+<details><summary>Solution</summary>
+
+Connect $w_1w_2w_3$ to the decoder (MSB $w_1$), $En=1$. OR the outputs of the minterms:
+
+$$f=y_0+y_2+y_3+y_4+y_5+y_7$$
+
+(Equivalent: $f=\overline{y_1+y_6}$, a NOR of the two missing ones.)
+
+</details>
+
+**Try it · Minimize the LUT count (PS5 Q5).** Give a circuit for $f=\bar w_1\bar w_2+\bar w_2\bar w_3+w_1w_2w_3$ with the **minimum number of 2-input LUTs**. Show each LUT's table.
+
+<details><summary>Solution</summary>
+
+Expand on $w_2$: $f_{\bar w_2}=\bar w_1+\bar w_3=\overline{w_1w_3}$ and $f_{w_2}=w_1w_3$. Let $g=w_1w_3$:
+
+$$f=\bar w_2\,\bar g+w_2\,g=w_2\odot g$$
+
+**Two LUTs** (rows 00, 01, 10, 11):
+
+| LUT | Inputs | Stored | Does |
+|---|---|---|---|
+| 1 | $w_1,w_3$ | 0 0 0 1 | $g=w_1w_3$ |
+| 2 | $w_2,g$ | 1 0 0 1 | XNOR → $f$ |
+
+One 2-input LUT can only read two signals directly. Since changing any one of $w_1,w_2,w_3$ can change $f$, two LUTs are the minimum.
+
+</details>
+
+**Try it · Wire a mux-based logic cell (PS5 Q6).** Act 1 logic block: $i_1,i_2$ → OR gate → select of a final 2-to-1 mux. Its data 0 comes from an upper mux (data $i_3,i_4$, select $i_5$) and data 1 from a lower mux (data $i_6,i_7$, select $i_8$). Realize $f=w_1w_3+\bar w_1w_3+\bar w_2w_3+w_1\bar w_2$ (no NOT gates available).
+
+<details><summary>Solution</summary>
 
 Simplify: $w_1w_3+\bar w_1w_3=w_3$, which absorbs $\bar w_2w_3$:
 
@@ -209,112 +174,25 @@ $$f=w_3+w_1\bar w_2$$
 
 </details>
 
-## 4. Decoders and demultiplexers
+## Other Section 6 building blocks
 
-- **$n$-to-$2^n$ decoder:** $n$ inputs, $2^n$ outputs, plus enable $En$. When $En=1$, exactly one output is 1: the one whose number equals the input (**one-hot**). When $En=0$, all outputs are 0.
-- Each output is one **minterm**: $y_i=En\cdot m_i$. So **any function = decoder + an OR of its minterm outputs**.
-- **Decoder tree:** 3-to-8 = two 2-to-4 decoders; $w_2$ enables the top one when 0 (through a NOT) and the bottom one when 1. 4-to-16 = **five** 2-to-4 decoders (one in front drives the four enables).
-- **Demultiplexer** (1-to-$n$): a decoder with $En$ used as the data input; the select inputs choose which output gets it.
-- A 4-to-1 mux can be built from a 2-to-4 decoder + AND–OR (or tri-state buffers).
+- **Demultiplexer.** A decoder used to route one data bit to one output. Feed the bit into the enable and use the address to pick the output line.
+- **Encoder.** Turn a one-hot input into the number of the active line. A priority encoder handles more than one active line by choosing the highest-priority one and has a valid output.
+- **Code converter.** Write a truth-table column for each output and minimize each column. For an active-high BCD-to-seven-segment converter, input codes 10–15 can be don’t-cares.
+- **Magnitude comparator.** Find the first different bit starting at the most significant end. If that bit is 1 in $A$ and 0 in $B$, then $A>B$. If all bit pairs match, $A=B$.
 
-**Q12 (PS5 Q1).** Show how $f(w_1,w_2,w_3)=\sum m(0,2,3,4,5,7)$ is built from a 3-to-8 decoder and an OR gate.
+**Try it · Priority encoder.** A priority encoder has $w_3w_2w_1w_0=0110$. What are the encoded bits $y_1y_0$ and the valid bit $z$?
 
-<details><summary>PS5 Q1: answer</summary>
-
-Connect $w_1w_2w_3$ to the decoder (MSB $w_1$), $En=1$. OR the outputs of the minterms:
-
-$$f=y_0+y_2+y_3+y_4+y_5+y_7$$
-
-(Equivalent: $f=\overline{y_1+y_6}$, a NOR of the two missing ones.)
-
-</details>
-
-**Q13.** Write the truth table of a 2-to-4 decoder with enable.
-
-<details><summary>Answer</summary>
-
-| $En$ | $w_1$ | $w_0$ | $y_0$ | $y_1$ | $y_2$ | $y_3$ |
-|---|---|---|---|---|---|---|
-| 1 | 0 | 0 | 1 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 0 | 1 | 0 | 0 |
-| 1 | 1 | 0 | 0 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 0 | 0 | 0 | 1 |
-| 0 | x | x | 0 | 0 | 0 | 0 |
-
-</details>
-
-**Q14.** How many 2-to-4 decoders make a 4-to-16 decoder? A 3-to-8 decoder?
-
-<details><summary>Answer</summary>
-
-4-to-16: **five** (1 front + 4 outputs). 3-to-8: **two** ($w_2$ picks which is enabled).
-
-</details>
-
-## 5. Encoders, 7-segment, comparators
-
-- **Binary encoder** ($2^n$-to-$n$): the opposite of a decoder. Exactly one input is 1; the output is its number. 4-to-2: $y_1=w_2+w_3$, $y_0=w_1+w_3$.
-- **Priority encoder:** several inputs may be 1; the output is the **highest-priority** one ($w_3$ highest). $z=0$ means no input is 1.
-
-| $w_3$ | $w_2$ | $w_1$ | $w_0$ | $y_1$ | $y_0$ | $z$ |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | d | d | 0 |
-| 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| 0 | 0 | 1 | x | 0 | 1 | 1 |
-| 0 | 1 | x | x | 1 | 0 | 1 |
-| 1 | x | x | x | 1 | 1 | 1 |
-
-$$y_1=w_3+w_2\qquad y_0=w_3+\bar w_2w_1\qquad z=w_0+w_1+w_2+w_3$$
-
-**BCD-to-7-segment converter:** 4 inputs (a digit 0–9) → 7 outputs $a$–$g$, one per segment; inputs 10–15 are don't-cares. Each segment is its own 4-variable K-map problem.
-
-| Digit | a | b | c | d | e | f | g |
-|---|---|---|---|---|---|---|---|
-| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
-| 2 | 1 | 1 | 0 | 1 | 1 | 0 | 1 |
-| 3 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
-| 4 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
-| 5 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
-| 6 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
-| 7 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
-| 8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| 9 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
-
-**Comparator** ($A$ vs $B$, 4 bits): let $i_k=a_k\odot b_k$ (bit $k$ equal).
-
-$$A{=}B:\; i_3i_2i_1i_0\qquad A{>}B:\; a_3\bar b_3+i_3a_2\bar b_2+i_3i_2a_1\bar b_1+i_3i_2i_1a_0\bar b_0\qquad A{<}B=\overline{(A{=}B)+(A{>}B)}$$
-
-In words: scan from the MSB; the **first** bit where they differ decides.
-
-**Q15.** A priority encoder has $w_3w_2w_1w_0=0110$. What are $y_1y_0$ and $z$?
-
-<details><summary>Answer</summary>
+<details><summary>Solution</summary>
 
 Highest input that is 1 is $w_2$ → $y_1y_0=10$, $z=1$.
 
 </details>
 
-**Q16.** Compare $A=1011$ and $B=1001$ with the comparator equations.
+**Try it · Magnitude comparator.** Which is larger, $A=1011$ or $B=1001$? Identify the bit that decides.
 
-<details><summary>Answer</summary>
+<details><summary>Solution</summary>
 
-$i_3=1$, $i_2=1$; bit 1: $a_1=1$, $b_1=0$ → the term $i_3i_2a_1\bar b_1=1$ → **$A>B$**. (11 > 9.)
-
-</details>
-
-**Q17.** Use the segment table: write the minterms for segment $e$ with don't-cares for 10–15.
-
-<details><summary>Answer</summary>
-
-$e=1$ for digits 0, 2, 6, 8: $e=\sum m(0,2,6,8)+D(10,11,12,13,14,15)$. (K-map: $e=\bar w_2\bar w_0+w_1\bar w_0$ with $w_3w_2w_1w_0$ as the inputs.)
+Bits 3 and 2 match. Bit 1 is the first difference ($a_1=1$, $b_1=0$), so $A>B$.
 
 </details>
-
-## ★ Checklist
-
-- Write a 2-to-1 and 4-to-1 mux equation; build $f$ from a mux by reading the truth table per select value.
-- Do Shannon on any variable, then draw the 2-to-1 and 4-to-1 versions (Fall 2025 Q4).
-- Draw a shifter with one mux per output bit (Fall 2025 Q3).
-- Implement $f$ = decoder + OR; build bigger decoders from 2-to-4s.
-- Fill a priority encoder table; use the comparator equations.

@@ -11,16 +11,16 @@
 | **Dec 11** | [06 · Numbers and adders (Section 5)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/24cd951d-3484-4122-931d-a6e1bf806334) | ≈2 h |
 | **Dec 11** | [07 · Muxes, Shannon, decoders (Section 6)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/d89deb82-07b2-4f37-8601-a1ef1dca50e3) | ≈2 h |
 
-Each note ends with a **★ checklist**. When all four are done, redo the six Fall 2025 questions with only the formula sheet (≈45 min): they are inside the notes, answers hidden.
+Use the worked examples to learn each method. Then redo the six Fall 2025 questions with only the formula sheet (about 45 minutes).
 
 | Fall 2025 final question | Marks | Where |
 |---|---|---|
-| Q1 K-map minimum POS with don't-cares, PIs and EPIs | 5 | Note 05, Q6 |
-| Q2 decimal / binary / hex table | 3 | Note 06, Q1 |
-| Q3 right shifter from 2-to-1 muxes | 4 | Note 07, Q9 |
-| Q4 Shannon's expansion, 2-to-1 and 4-to-1 mux | 12 | Note 07, Q4 |
-| Q5 CMOS circuit: function and ON/OFF table | 6 | Note 04, Q5 (drawing rules: note 03) |
-| Q6 adder–subtractor: sum, C, V | 8 | Note 06, Q9 |
+| Q1 K-map minimum POS with don't-cares, PIs and EPIs | 5 | Note 05, POS with don’t-cares |
+| Q2 decimal / binary / hex table | 3 | Note 06, Convert between bases |
+| Q3 right shifter from 2-to-1 muxes | 4 | Note 07, Right shifter |
+| Q4 Shannon's expansion, 2-to-1 and 4-to-1 mux | 12 | Note 07, Shannon expansion and mux wiring |
+| Q5 CMOS circuit: function and ON/OFF table | 6 | Note 04, CMOS ON/OFF table |
+| Q6 adder–subtractor: sum, C, V | 8 | Note 06, Adder–subtractor |
 
 **Optional reference:** [Final Exam Study Notes (Sections 1–6)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/6482cfd8-3e61-4b98-84c3-32ff34039087) — the long all-in-one version. You don't need it if you finish 04–07.
 
