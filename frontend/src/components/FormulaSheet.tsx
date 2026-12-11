@@ -2,6 +2,7 @@ import { FileText, Grip, X } from "lucide-react";
 import { memo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useStored } from "../theme";
 import { Tex } from "./Markdown";
+import { CircuitsSheet } from "./CircuitsSheet";
 
 const FORMULA_SHEET_NOTES = new Set([
   "1e13b9a3-b8a2-43a7-bcb3-6d372b1f5249", // Laplace Transforms: Learn It in One Day
@@ -13,8 +14,32 @@ const FORMULA_SHEET_NOTES = new Set([
   "9bf29baf-3b13-47ba-8c36-13dca5f91c15", // Final 4 · Exam-Day Drill
 ]);
 
+// ELEC 221 notes get the circuits practice sheet instead of the Laplace table.
+const CIRCUIT_SHEET_NOTES = new Set([
+  "2279f3d6-eebb-4547-92b9-0d50c816ad5d", // Final · 1. RL/RC Review and Series RLC Circuits
+  "9cd472ac-3b7f-48c8-88ea-8fe060e2beb0", // Final · 2. Phasors and AC Circuit Analysis
+  "c1d30126-bab4-421d-aeee-a32a3a5c65f7", // Final · 3. AC Power
+  "fe21b4d2-da53-4e4c-a807-ae6c2b92bf28", // ELEC 221 Final Study Guide
+  "2ae55a00-a7d9-489d-943b-ab58ed5bf516", // Midterm 2 · 1. Inductors and Capacitors
+  "a452bb6a-a616-4582-a8f0-0ba9b36e8a9d", // Midterm 2 · 2. RL and RC Circuits
+  "27718ba2-258e-416a-b553-041c97f0ead7", // Midterm 2 · 3. Parallel RLC Circuits
+  "1cea65d8-43fa-4ff4-8cf6-4bbc2fe73bb4", // Midterm 2 Practice Questions
+  "3b092fdc-7ccd-4154-a1ba-66f4a3c89972", // Midterm 2 Practice Questions 2 (textbook)
+  "9b25cc14-ad3c-4306-886a-81065aafc951", // Practice Problems (midterm 1)
+  "4463001f-6e90-4e75-9c5e-d1e0ef74faa5", // Midterm Questions (midterm 1)
+]);
+
+export type SheetKind = "laplace" | "circuits";
+
+export function formulaSheetFor(noteId: string | undefined): SheetKind | null {
+  if (noteId === undefined) return null;
+  if (FORMULA_SHEET_NOTES.has(noteId)) return "laplace";
+  if (CIRCUIT_SHEET_NOTES.has(noteId)) return "circuits";
+  return null;
+}
+
 export function supportsFormulaSheet(noteId: string | undefined) {
-  return noteId !== undefined && FORMULA_SHEET_NOTES.has(noteId);
+  return formulaSheetFor(noteId) !== null;
 }
 const PANEL_ID = "exam-formula-sheet";
 const math = String.raw;
@@ -122,10 +147,10 @@ export function FormulaSheetButton({ open, onToggle }: { open: boolean; onToggle
   );
 }
 
-export function FormulaSheetPanel({ onClose }: { onClose: () => void }) {
+export function FormulaSheetPanel({ onClose, kind = "laplace" }: { onClose: () => void; kind?: SheetKind }) {
   const panel = useRef<HTMLElement>(null);
   const gesture = useRef<Gesture | null>(null);
-  const [saved, setSaved] = useStored<Frame | null>("ol-laplace-formula-sheet-bounds", null);
+  const [saved, setSaved] = useStored<Frame | null>(kind === "circuits" ? "ol-circuits-formula-sheet-bounds" : "ol-laplace-formula-sheet-bounds", null);
   const [preview, setPreview] = useState<Frame | null>(null);
   const frame = preview ?? saved;
 
@@ -163,7 +188,7 @@ export function FormulaSheetPanel({ onClose }: { onClose: () => void }) {
   return (
     <aside
       ref={panel}
-      className="formula-sheet-panel"
+      className={kind === "circuits" ? "formula-sheet-panel is-circuits" : "formula-sheet-panel"}
       id={PANEL_ID}
       aria-labelledby="exam-formula-sheet-title"
       style={frame ? {
@@ -196,13 +221,13 @@ export function FormulaSheetPanel({ onClose }: { onClose: () => void }) {
           onKeyDown={(event) => adjustWithKeyboard(event, "move")}
         >
           <Grip size={16} aria-hidden="true" />
-          <strong id="exam-formula-sheet-title">Exam formula sheet</strong>
+          <strong id="exam-formula-sheet-title">{kind === "circuits" ? "Circuits formula sheet" : "Exam formula sheet"}</strong>
         </button>
         <button className="icon-btn" type="button" aria-label="Close formula sheet" onClick={onClose}>
           <X size={17} aria-hidden="true" />
         </button>
       </header>
-      <FormulaList />
+      {kind === "circuits" ? <CircuitsSheet /> : <FormulaList />}
       <button
         className="formula-sheet-resize at-end"
         type="button"

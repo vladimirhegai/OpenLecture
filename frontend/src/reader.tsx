@@ -4,7 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import type { Block } from "./api";
 import { Blocks } from "./components/Blocks";
-import { FormulaSheetButton, FormulaSheetPanel, supportsFormulaSheet } from "./components/FormulaSheet";
+import { FormulaSheetButton, FormulaSheetPanel, formulaSheetFor } from "./components/FormulaSheet";
 import { useStored, useTheme } from "./theme";
 import "./styles.css";
 import "./reader.css";
@@ -34,7 +34,8 @@ function Reader() {
   const { dark, setPref } = useTheme();
   const course = catalog?.courses.find((item) => location.path.split("/")[2] === item.id);
   const note = catalog?.notes.find((item) => noteUrl(item) === location.path);
-  const hasFormulaSheet = supportsFormulaSheet(note?.id);
+  const sheetKind = formulaSheetFor(note?.id);
+  const hasFormulaSheet = sheetKind !== null;
   const matches = catalog?.notes.filter((item) => {
     const code = catalog.courses.find((entry) => entry.id === item.course_id)?.code ?? "";
     return `${item.title} ${item.folder} ${code}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
@@ -112,7 +113,7 @@ function Reader() {
           })}
           {catalog && query.trim() && !matches.length && <p className="reader-muted">No notes match your search.</p>}
         </nav>
-        {hasFormulaSheet && sheetOpen && <FormulaSheetPanel onClose={() => setSheetOpen(false)} />}
+        {hasFormulaSheet && sheetOpen && <FormulaSheetPanel kind={sheetKind ?? "laplace"} onClose={() => setSheetOpen(false)} />}
         <main className="reader-main" id="main">
           {error ? <p role="alert">{error}</p> : !catalog ? <p role="status">Loading notes…</p> : note ? (
             <article className="reader-note">

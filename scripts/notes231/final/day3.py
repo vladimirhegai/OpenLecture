@@ -1,7 +1,7 @@
 """Math Methods final, Day 3 (Dec 12, after Digital): every pre-tutorial + every weekly practice-sheet problem, in course order."""
 from lib import *
 
-TITLE = "Final 3 · Tutorial + Practice-Sheet Problems, Start to End (Dec 12)"
+TITLE = "Final 3 · Tutorial + Practice-Sheet Problems, Start to End (Sat Dec 12, after Digital)"
 
 B = []
 A = B.append
@@ -322,7 +322,7 @@ A(h("★ End of day"))
 A(ul([
     "All ★ problems done without peeking? Circle the ones you missed and redo **only those** tomorrow morning.",
     "Most-missed types to recheck: complex partial fractions (P8-2, P8-3), convolution intervals (PT8, P9-4), eigenvector signs (P10-1), variation of parameters integrals (P11-2, P11-4).",
-    "**Tomorrow (Final 4):** mixed drill with textbook and new problems.",
+    "**Sunday morning (Final 4):** mixed drill with textbook and new problems.",
 ]))
 
 if __name__ == "__main__":

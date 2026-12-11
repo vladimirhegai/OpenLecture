@@ -1,7 +1,7 @@
 """Math Methods final, Day 4 (Dec 13): mixed drill -- lecture examples, textbook-style and own problems, with reminders."""
 from lib import *
 
-TITLE = "Final 4 · Exam-Day Drill (Dec 13)"
+TITLE = "Final 4 · Exam-Day Drill (Sun Dec 13 morning)"
 
 B = []
 A = B.append

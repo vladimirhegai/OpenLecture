@@ -1,7 +1,7 @@
 """Math Methods final, Day 1 (Dec 10): Laplace + Linear speedrun. Quick early parts, deeper later parts."""
 from lib import *
 
-TITLE = "Final 1 · Laplace + Linear Speedrun (Dec 10)"
+TITLE = "Final 1 · Laplace + Linear Speedrun (Fri Dec 11)"
 
 B = []
 A = B.append
@@ -327,7 +327,7 @@ A(ul([
     "I can classify with tr/det and tell spiral direction (Q27).",
     "I know $u_1'=-y_2F/(a_2W)$, $u_2'=y_1F/(a_2W)$ (Q29–Q30).",
 ]))
-A(p("**Tomorrow (Final 2):** Euler and second-order Runge–Kutta, plus a short mixed review of today."))
+A(p("**Next (Final 2, same day):** Euler and second-order Runge–Kutta, plus a short mixed review of today."))
 
 if __name__ == "__main__":
     publish("day1", TITLE, B)

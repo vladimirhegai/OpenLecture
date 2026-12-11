@@ -1,7 +1,7 @@
 """Math Methods final, Day 2 (Dec 11): Euler + second-order Runge-Kutta, then a light Laplace/Linear review."""
 from lib import *
 
-TITLE = "Final 2 · Euler, Runge–Kutta + Light Review (Dec 11)"
+TITLE = "Final 2 · Euler, Runge–Kutta + Light Review (Fri Dec 11)"
 
 B = []
 A = B.append
