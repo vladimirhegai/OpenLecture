@@ -7,6 +7,10 @@ const FORMULA_SHEET_NOTES = new Set([
   "1e13b9a3-b8a2-43a7-bcb3-6d372b1f5249", // Laplace Transforms: Learn It in One Day
   "77d4b2e9-9cf0-431d-854c-7f580645c4bf", // End of day review (1)
   "f3002276-03ae-4e21-b73e-fc859664735c", // Final Study Guide
+  "a9a21190-4695-425a-8795-f06f4b4abda3", // Final 1 · Laplace + Linear Speedrun
+  "b4142ffa-7c87-411b-9ee6-c177cee2f986", // Final 2 · Euler, Runge–Kutta + Light Review
+  "2e8653e4-3d9e-4517-8551-b43916e58311", // Final 3 · Tutorial + Practice-Sheet Problems
+  "9bf29baf-3b13-47ba-8c36-13dca5f91c15", // Final 4 · Exam-Day Drill
 ]);
 
 export function supportsFormulaSheet(noteId: string | undefined) {

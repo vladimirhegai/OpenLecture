@@ -33,7 +33,7 @@ The checker does not prove that groups cover the entire function or that a solut
 {"kind":"kmap","title":"Wraparound group","variables":["A","B","C","D"],"ones":[0,2,8,10],"groups":[{"cells":[0,2,8,10],"label":"B=0 and D=0"}]}
 ```
 
-Variables are ordered MSB first; row variables are the first floor(n/2), columns are the rest.
+Variables are ordered MSB first; row variables are the first floor(n/2), columns are the rest. Add `"msb":"columns"` to put the first variables across the top instead (ELEC 271 formula-sheet layout: x1x2 across, x3x4 or x3 down).
 2–4 variables, Gray axes 00,01,11,10. `ones` contains minterm numbers; unspecified cells are zero.
 Optional `dont_cares:[...]` shows X. `target:0` groups zero cells for POS (default is 1 for SOP).
 Each group needs `cells` and a plain-text `label`. Up to 12 groups. Matching coloured outlines and legends identify groups.

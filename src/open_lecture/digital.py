@@ -125,6 +125,9 @@ class KMap(Model):
     dont_cares: list[int] = Field(default_factory=list, max_length=16)
     target: Literal[0, 1] = 1
     groups: list[Group] = Field(default_factory=list, max_length=12)
+    # "columns": the first (most significant) variables run across the top, as on the
+    # ELEC 271 formula sheet (x1x2 across, x3x4 down). Default "rows" keeps them down the side.
+    msb: Literal["rows", "columns"] = "rows"
 
     @model_validator(mode="after")
     def cells(self):
@@ -135,7 +138,7 @@ class KMap(Model):
             raise ValueError("Ones and don't-cares overlap")
         if any(v < 0 or v >= size for v in self.ones + self.dont_cares):
             raise ValueError("Minterm outside the map")
-        order = gray_order(len(self.variables))
+        order = gray_order(len(self.variables), self.msb == "columns")
         rows, cols = len(order), len(order[0])
         for g in self.groups:
             cells = set(g.cells)
@@ -298,9 +301,12 @@ def check_fences(text: str):
         parse(match[1])
 
 
-def gray_order(n):
+def gray_order(n, msb_columns=False):
+    """Minterm numbers of each cell, row by row. Rows always use n // 2 variables."""
     rb = n // 2
     cb = n - rb
+    if msb_columns:
+        return [[((c ^ (c >> 1)) << rb) | (r ^ (r >> 1)) for c in range(2**cb)] for r in range(2**rb)]
     return [[((r ^ (r >> 1)) << cb) | (c ^ (c >> 1)) for c in range(2**cb)] for r in range(2**rb)]
 
 
@@ -436,14 +442,16 @@ COLORS = ["#2563eb", "#dc2626", "#059669", "#9333ea", "#d97706", "#0891b2"]
 
 
 def kmap_svg(f):
-    order = gray_order(len(f.variables))
+    order = gray_order(len(f.variables), f.msb == "columns")
     rows, cols = len(order), len(order[0])
     svg = SVG(130 + cols * 85, 150 + rows * 68 + len(f.groups) * 23, f.title)
     rb = len(f.variables) // 2
-    svg.text(92, 30, "".join(f.variables[rb:]), anchor="start")
-    svg.text(65, 59, "".join(f.variables[:rb]), size=14)
+    cb = len(f.variables) - rb
+    col_vars, row_vars = (f.variables[:cb], f.variables[cb:]) if f.msb == "columns" else (f.variables[rb:], f.variables[:rb])
+    svg.text(92, 30, "".join(col_vars), anchor="start")
+    svg.text(65, 59, "".join(row_vars), size=14)
     for c in range(cols):
-        svg.text(130 + c * 85, 59, format(c ^ (c >> 1), f"0{len(f.variables) - rb}b"))
+        svg.text(130 + c * 85, 59, format(c ^ (c >> 1), f"0{cb}b"))
     for r, row in enumerate(order):
         svg.text(65, 100 + r * 68, format(r ^ (r >> 1), f"0{rb}b"))
         for c, m in enumerate(row):

@@ -1,6 +1,6 @@
-# 08 · Later · Latches, Flip-Flops, Registers, Counters, and Timing
+# 08 · Not on final · Latches, Flip-Flops, Registers, Counters
 
-**Later study — outside this midterm study set.** Keep this material for subsequent assessments; prioritize notes 01–03 now.
+**Not on the final exam.** The Nov 26 announcement says only problem sets 1 to 5 are included, and the Fall 2025 final has no sequential-circuit questions. Keep this note for reference, but spend your time on notes 04 to 07 and the Final Study Notes.
 
 This note develops the storage and timing tasks in Problem Set 6. The referenced textbook figure distinguishes a latch and two edge-triggered flip-flops; the supplied figure pages are available beside these notes.
 

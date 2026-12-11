@@ -171,3 +171,16 @@ def test_cmos_rows_hidden_halves_and_resistor_pullup():
     assert "Current flows" in nmos and "PUN" not in nmos
     with pytest.raises(DomainError):
         digital.parse(json.dumps({**nand, "inputs": {"x1": 2}}))
+
+
+def test_kmap_formula_sheet_layout_puts_msb_variables_across_the_top():
+    # ELEC 271 formula sheet: x1x2 across (00 01 11 10), x3x4 down.
+    assert digital.gray_order(4, True)[0] == [0, 4, 12, 8]
+    assert [row[0] for row in digital.gray_order(4, True)] == [0, 1, 3, 2]
+    assert digital.gray_order(3, True) == [[0, 2, 6, 4], [1, 3, 7, 5]]
+    # Column groups of the transposed map are still valid rectangles.
+    digital.check(json.dumps({"kind": "kmap", "variables": ["x1", "x2", "x3", "x4"], "msb": "columns",
+                              "ones": [0, 4, 12, 8], "groups": [{"cells": [0, 4, 12, 8], "label": "top row"}]}))
+    with pytest.raises(DomainError):
+        digital.check(json.dumps({"kind": "kmap", "variables": ["x1", "x2", "x3", "x4"], "msb": "columns",
+                                  "ones": [0, 4, 12, 1], "groups": [{"cells": [0, 4, 12, 1], "label": "L shape"}]}))

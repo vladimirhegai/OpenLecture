@@ -1,6 +1,6 @@
-# 09 · Later · Finite-State Machines and Sequential Design
+# 09 · Not on final · Finite-State Machines
 
-**Later study — outside this midterm study set.** Keep this material for subsequent assessments; prioritize notes 01–03 now.
+**Not on the final exam.** The Nov 26 announcement says only problem sets 1 to 5 are included, and the Fall 2025 final has no sequential-circuit questions. Keep this note for reference, but spend your time on notes 04 to 07 and the Final Study Notes.
 
 This note follows Problem Set 7. State-table equations and the sequence detector below are checked exhaustively; the supplied material does not include a separate Section 8 lecture.
 

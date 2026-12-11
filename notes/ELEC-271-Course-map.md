@@ -1,34 +1,31 @@
 # ELEC 271: Course map
 
-## October 29 midterm · study these three sections
+## Final exam: study plan
 
-**Thursday October 29, during class · 40 minutes · Weeks 1–5 only.** Week 6 after reading week is excluded. The instructor’s announcement controls the scope below.
+**Scope (prof's announcements):** Sections 1–6 and problem sets 1–5. **No VHDL.** Latches, flip-flops and FSMs (PS6–PS7) are not on it. Know the 2- and 3-input AND/OR/NOT/XOR/XNOR truth tables by heart (Dec 9).
 
-1. [01 · Binary Numbers — Midterm](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/a20960cb-7622-43c0-8daf-c706abd4b2e5)
-2. [02 · Introduction to Logic Circuits — Midterm](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/120cfcb1-7126-46ec-9e94-3780eabbd8cd)
-3. [03 · Implementation Technology — Midterm (Week 5)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/22833a28-26bd-49d0-abf5-658b3a0fe16b)
+| When | Study | Time |
+|---|---|---|
+| **Dec 10 (today)** | [04 · Implementation Technology (rest of Section 3)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/eb495e0b-1700-4b5f-8c8c-0bc5ed5654f2) — gate tables, CMOS ON/OFF table, noise margin, PLA/LUT/FPGA, tri-state | ≈1.5 h |
+| **Dec 11** | [05 · K-maps and minimum-cost logic (Section 4)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/94194019-710f-4708-a832-334dfe2a94ce) | ≈2 h |
+| **Dec 11** | [06 · Numbers and adders (Section 5)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/24cd951d-3484-4122-931d-a6e1bf806334) | ≈2 h |
+| **Dec 11** | [07 · Muxes, Shannon, decoders (Section 6)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/d89deb82-07b2-4f37-8601-a1ef1dca50e3) | ≈2 h |
 
-| Main note | What to study |
-|---|---|
-| Section 1 | Binary ↔ decimal ↔ hexadecimal, including fractions and limited precision. |
-| Section 2 | Description ↔ truth table ↔ function ↔ gates; complements; Venn and timing diagrams; canonical SOP/POS; NAND–NAND and NOR–NOR conversions. |
-| Section 3 — Week 5 | NMOS/PMOS switches, NMOS and CMOS gates, transistor counts, drawing CMOS from a function, and recovering a function from CMOS. |
+Each note ends with a **★ checklist**. When all four are done, redo the six Fall 2025 questions with only the formula sheet (≈45 min): they are inside the notes, answers hidden.
 
-**PS2: study Q1 and Q3–Q5. Skip Q2 and Q6–Q8 for this midterm.** These exclusions do not remove general Boolean-algebra or CMOS skills from the announced topic list.
+| Fall 2025 final question | Marks | Where |
+|---|---|---|
+| Q1 K-map minimum POS with don't-cares, PIs and EPIs | 5 | Note 05, Q6 |
+| Q2 decimal / binary / hex table | 3 | Note 06, Q1 |
+| Q3 right shifter from 2-to-1 muxes | 4 | Note 07, Q9 |
+| Q4 Shannon's expansion, 2-to-1 and 4-to-1 mux | 12 | Note 07, Q4 |
+| Q5 CMOS circuit: function and ON/OFF table | 6 | Note 04, Q5 (drawing rules: note 03) |
+| Q6 adder–subtractor: sum, C, V | 8 | Note 06, Q9 |
 
-After the three sections, attempt the supplied previous-year midterm with a 40-minute limit. Use its solutions to check reasoning and notation; use this announcement to decide what is examinable this year.
+**Optional reference:** [Final Exam Study Notes (Sections 1–6)](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/6482cfd8-3e61-4b98-84c3-32ff34039087) — the long all-in-one version. You don't need it if you finish 04–07.
 
-## Later study · not part of the current midterm study set
+**Not on the final:** [08](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/11731286-840b-48ab-aec2-532865e6dcc1) and [09](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/a693d4b9-a30c-4e29-b5e1-ee1f0ec71380) (sequential circuits), all VHDL, ROM and SRAM/DRAM slides.
 
-- [04 · Later · VHDL, Voltage Levels, and Implementation Extras](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/eb495e0b-1700-4b5f-8c8c-0bc5ed5654f2)
-- [05 · Later · Karnaugh Maps and Logic Optimization](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/94194019-710f-4708-a832-334dfe2a94ce)
-- [06 · Later · Signed Numbers and Arithmetic Circuits](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/24cd951d-3484-4122-931d-a6e1bf806334)
-- [07 · Later · Multiplexers, Decoders, and Combinational Building Blocks](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/d89deb82-07b2-4f37-8601-a1ef1dca50e3)
-- [08 · Later · Latches, Flip-Flops, Registers, Counters, and Timing](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/11731286-840b-48ab-aec2-532865e6dcc1)
-- [09 · Later · Finite-State Machines and Sequential Design](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/a693d4b9-a30c-4e29-b5e1-ee1f0ec71380)
+## Midterm (done)
 
-Later notes retain VHDL, voltage margins, programmable logic, other number bases, K-maps, arithmetic circuits, building blocks, storage/timing, and FSMs for subsequent assessments. Their presence does not indicate scope for a future exam.
-
-## Sources
-
-The three main notes use the supplied Sections 1–3 lectures, relevant tutorials/problem sets and solutions, the previous-year midterm, and the instructor announcement supplied in chat. Later sections are marked when based on problem sets without corresponding supplied lectures. The existing 20 unique PDFs were retained; the announcement is also indexed as a text source.
+[01 · Binary Numbers](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/a20960cb-7622-43c0-8daf-c706abd4b2e5) · [02 · Logic Circuits](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/120cfcb1-7126-46ec-9e94-3780eabbd8cd) · [03 · Implementation Technology, CMOS](http://127.0.0.1:8000/courses/d0b18428-9c03-4bbf-87af-7a1169d667ab/docs/22833a28-26bd-49d0-abf5-658b3a0fe16b). Sections 1–2 and the CMOS half of Section 3 come back on the final; review them only if time is left (01 for Fall 2025 Q2, 03 for Q5).
