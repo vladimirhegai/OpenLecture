@@ -327,7 +327,7 @@ A(ul([
     "I can classify with tr/det and tell spiral direction (Q27).",
     "I know $u_1'=-y_2F/(a_2W)$, $u_2'=y_1F/(a_2W)$ (Q29–Q30).",
 ]))
-A(p("**Next (Final 2, same day):** Euler and second-order Runge–Kutta, plus a short mixed review of today."))
+A(p("**Next (Final 2, Saturday after Digital):** Euler and second-order Runge–Kutta, plus a short mixed review of today."))
 
 if __name__ == "__main__":
     publish("day1", TITLE, B)
