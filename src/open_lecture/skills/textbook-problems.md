@@ -21,6 +21,6 @@ Every practice problem comes from a source and cites it. Never invent an unsourc
   1. The statement in one to three short sentences, with every value the problem needs.
   2. The circuit drawn with a ` ```schematic ` fence (see the `schematic` skill), with the figure's node labels, voltage polarities and current arrows. Check it with `schematic_check`. Never write the circuit out as an element list in prose.
   3. What to find, as a numbered list when there are several parts.
-- `steps`: your full solution as 3–10 steps (`explanation` plus an optional displayed `latex` equation each), as in `weekly-notes`. Show the method choice, the equations, and the algebra. The textbook has no solutions, so work each one out yourself and verify resistive DC answers with `circuit_simulate`.
+- `steps`: your full solution as 3–10 steps (`explanation` plus an optional displayed `latex` equation each), as in `weekly-notes`. Write each explanation in the `writing-style` voice: the first step says which method and why it fits, and every step says what you do in one plain sentence. Show the method choice, the equations, and the algebra. The textbook has no solutions, so work each one out yourself and verify resistive DC answers with `circuit_simulate`.
 - `answer`: the final results with units, one per part, each starting with **(a)**, **(b)** … when there are parts.
 - For a problem from a course PDF (tutorial, assessment problems), cite that source's page note, and follow its official solution if the PDF has one.

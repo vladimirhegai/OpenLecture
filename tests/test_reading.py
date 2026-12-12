@@ -34,7 +34,7 @@ def test_settings_and_background_routes(client, course):
     assert client.get("/api/v1/settings").json()["reading_model"]["model"] == "gpt-6-luna"
     choice = {"provider": "claude", "model": "claude-sonnet-5-5", "effort": "high"}
     assert client.put("/api/v1/settings", json={"reading_model": choice}).json()["reading_model"] == choice
-    assert {s["name"] for s in client.get("/api/v1/skills").json()} >= {"weekly-notes", "source-reading"}
+    assert {s["name"] for s in client.get("/api/v1/skills").json()} >= {"weekly-notes", "source-reading", "writing-style"}
     response = client.post(
         f"/api/v1/courses/{course}/weeks/1/generate", json={"provider": "codex", "model": "gpt-6.1-sol"}
     )

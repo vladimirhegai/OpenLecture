@@ -282,6 +282,8 @@ def week_prompt(ws, course_id, week, regenerate):
         "",
         skill("weekly-notes"),
         "",
+        skill("writing-style"),
+        "",
         skill("textbook-problems"),
         "",
         skill("schematic"),

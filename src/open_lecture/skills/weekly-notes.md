@@ -82,7 +82,7 @@ Cite sparingly. Readers see one source line per section, not a source on every b
 
 ## Writing rules
 
-- Write in plain, direct language for a second-year engineering student. Define every symbol on first use.
+- Follow the `writing-style` skill: write like one student explaining to another, in plain full sentences, with an example next to every rule. Define every symbol on first use.
 - All math in LaTeX: `$...$` inline in text, `equation` blocks for displayed results.
 - Use readable stacked fractions for mathematical ratios in inline math: `$\dfrac{di}{dt}$`, `$\dfrac{v}{R}$`, `$\dfrac{V_{Th}}{R_{Th}}$`. Use `\frac` for fractions inside exponents so those remain compact. Keep unit ratios compact with a slash, e.g. `$\mathrm{V}=\mathrm{J/C}$` and `$\mathrm{W}=\mathrm{J/s}$`. Preserve a slash when it is part of a name or a literal source quotation rather than a mathematical ratio.
 - Explanations beyond the sources are welcome, but never invent course facts (deadlines, what the instructor said, data).

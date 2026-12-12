@@ -1,12 +1,15 @@
 ---
 name: student-explanations
-description: How to write explanations in study notes so a struggling student understands them on the first read — plain talk, organised layout, examples that show the why, short vs long examples, logical flow. Use whenever writing or rewriting any study-note text (ELEC 221/226/231/271 notes, midterm notes, problem solutions, callouts, table cells).
+description: The default voice for all Open Lecture writing (one student explaining to another). How to write explanations in study notes so a struggling student understands them on the first read — plain talk, organised layout, examples that show the why, short vs long examples, logical flow. Use whenever writing or rewriting any study-note text (ELEC 221/226/231/271 notes, midterm notes, problem solutions, callouts, table cells).
 ---
 
 # Writing explanations students actually understand
 
 The reader is a student who finds this course hard, studying for an exam. They learn from **examples and pictures**,
 not definitions. If they have to read a sentence twice, the sentence failed.
+
+This is the **default voice for everything in Open Lecture**: notes, practice solutions, chat answers. The app's agent
+reads the same rules from `src/open_lecture/skills/writing-style.md`; keep the two in step when you change either.
 
 ## 1. Talk like a TA at a whiteboard, not a textbook
 
@@ -79,7 +82,21 @@ section. A study note is still a study note: if a section scrolls on for pages, 
 - Transitions are short and plain: "So…", "But…", "That's where … comes in."
 - End a section when the job is done: no summary paragraph, no "in conclusion".
 
-## 6. Self-check before you hand it over
+## 6. Practice notes and solutions
+
+The user's preferred way to study for an exam is a practice note. The full rules are in
+`src/open_lecture/skills/writing-style.md` (sections 4–5). In short:
+- Course problems first, worded exactly as the source (tutorials, lectures, problem sets, past exams, textbook).
+  New problems only as *added variation*s that sound like the tutorial.
+- Interleave topics in rounds that get a little harder each time; never two of the same kind in a row.
+- One simple method per topic, listed once at the top, reused in every solution.
+- Worked diagrams wherever the professor expects a drawing; no decorative figures.
+- Each solution: **Approach** (which method, and why) → **Working** → **Final answer** (quote block) → optional
+  **Sanity check** / **Takeaway**.
+- No telegraph shorthand ("Switch rule. T1,T2 PMOS: ON at 0."). Write full sentences:
+  "T1 and T2 are on top and have the little bubble, so they're PMOS. They turn ON when their input is 0."
+
+## 7. Self-check before you hand it over
 
 Read every paragraph and ask:
 - Would a tired student get this on the **first** read? If not, split it or add an example.

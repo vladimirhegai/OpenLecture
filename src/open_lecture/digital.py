@@ -51,9 +51,14 @@ class Node(Model):
     # Step-by-step and live-input views: draw this part in the accent colour / show its output bit.
     highlight: bool = False
     value: Literal[0, 1] | None = None
+    # BLOCK only: names written beside each input pin (e.g. a 4-to-1 mux "0","1","2","3","s1","s0"),
+    # extra outputs (wired as "N.out0", "N.out1", ...) and their names.
+    pins: list[Annotated[str, Field(max_length=8)]] = Field(default_factory=list, max_length=8)
+    outputs: int = Field(default=1, ge=1, le=8)
+    outlabels: list[Annotated[str, Field(max_length=8)]] = Field(default_factory=list, max_length=8)
 
     @model_validator(mode="after")
-    def pins(self):
+    def pins_(self):
         if self.gate in {"NOT", "BUF", "OUTPUT"}:
             self.inputs = 1
         elif self.gate in {"MUX", "DFF", "TFF", "LATCH"}:
@@ -64,6 +69,10 @@ class Node(Model):
             self.inputs = 0
         if self.gate != "INPUT" and self.inputs == 0:
             raise ValueError("A gate needs at least one input")
+        if self.gate != "BLOCK" and (self.pins or self.outlabels or self.outputs != 1):
+            raise ValueError("pins, outputs and outlabels are for BLOCK nodes only")
+        if len(self.pins) > self.inputs or len(self.outlabels) > self.outputs:
+            raise ValueError("More pin names than pins")
         return self
 
 
@@ -86,7 +95,7 @@ class Circuit(Model):
         nodes = {n.id: n for n in self.nodes}
         if len(nodes) != len(self.nodes):
             raise ValueError("Node IDs must be unique")
-        if any(n.gate not in {"INPUT", "OUTPUT"} and n.y < max(25, n.inputs * 11) + 30 for n in self.nodes):
+        if any(n.gate not in {"INPUT", "OUTPUT"} and n.y < max(25, n.inputs * 11, n.outputs * 11) + 30 for n in self.nodes):
             raise ValueError("Move gates down to leave room for their inputs and labels")
         driven = set()
         for w in self.wires:
@@ -96,7 +105,8 @@ class Circuit(Model):
                     raise ValueError(f"Unknown node {name}")
                 node = nodes[name]
                 valid = (
-                    pin == "out" and node.gate != "OUTPUT"
+                    node.gate != "OUTPUT"
+                    and (pin == "out" or (pin[3:].isdigit() and pin.startswith("out") and int(pin[3:]) < node.outputs))
                     if output
                     else (pin.isdigit() and int(pin) < node.inputs)
                 )
@@ -226,6 +236,9 @@ class Network(Model):
     """A labelled transistor leaf or a series/parallel combination."""
 
     gate: Name | None = None
+    # Leaf only: transistor names as the question gives them (e.g. "T3"); plabel names the PMOS twin in the PUN.
+    label: Annotated[str, Field(max_length=6)] | None = None
+    plabel: Annotated[str, Field(max_length=6)] | None = None
     series: list["Network"] | None = Field(default=None, min_length=2, max_length=8)
     parallel: list["Network"] | None = Field(default=None, min_length=2, max_length=8)
 
@@ -345,22 +358,23 @@ def attributes(attrs):
     return " ".join(f'{k.replace("_", "-")}="{escape(str(v), quote=True)}"' for k, v in attrs.items())
 
 
-def pin(node, number=None):
+def pin(node, number=None, out=None):
     if number is None:
-        return node.x + 48, node.y
+        k = int(out[3:]) if out and out[3:].isdigit() else (node.outputs - 1) / 2
+        return node.x + 48, node.y + (k - (node.outputs - 1) / 2) * 20
     return node.x - 48, node.y + (number - (node.inputs - 1) / 2) * 20
 
 
 def circuit_svg(f):
     width = max(n.x for n in f.nodes) + 120
-    height = max(n.y + max(50, n.inputs * 11) for n in f.nodes) + 45
+    height = max(n.y + max(50, n.inputs * 11, n.outputs * 11) for n in f.nodes) + 45
     svg = SVG(width, height, f.title)
     nodes = {n.id: n for n in f.nodes}
     # Draw wires first. Explicit endpoints define connectivity; crossings are not junctions.
     for w in f.wires:
-        a, _, _ = w.start.partition(".")
+        a, _, o = w.start.partition(".")
         b, _, p = w.end.partition(".")
-        x, y = pin(nodes[a])
+        x, y = pin(nodes[a], out=o)
         xx, yy = pin(nodes[b], int(p))
         via = w.via or [((x + xx) / 2, y), ((x + xx) / 2, yy)]
         points = [(x, y), *via, (xx, yy)]
@@ -372,7 +386,7 @@ def circuit_svg(f):
         svg.add('<polyline points="' + " ".join(f"{px:g},{py:g}" for px, py in points) + f'"{style}/>')
     for n in f.nodes:
         x, y, gate = n.x, n.y, n.gate
-        h = max(25, n.inputs * 11)
+        h = max(25, n.inputs * 11, n.outputs * 11)
         ink = "#1d4ed8" if n.highlight else "#0f172a"
         paint = ' stroke="#2563eb" stroke-width="2.6" fill="#dbeafe"' if n.highlight else ' fill="#f8fafc"'
         if gate == "INPUT":
@@ -388,7 +402,9 @@ def circuit_svg(f):
         for i in range(n.inputs):
             px, py = pin(n, i)
             svg.line(px, py, x - 10, py)
-        svg.line(x + 29, y, x + 48, y)
+        for k in range(n.outputs):
+            _, py = pin(n, out=f"out{k}")
+            svg.line(x + 29, py, x + 48, py)
         if gate in {"AND", "NAND"}:
             d = f"M{x - 28},{y - h} L{x},{y - h} C{x + 43},{y - h} {x + 43},{y + h} {x},{y + h} L{x - 28},{y + h} Z"
             svg.add(f'<path d="{d}"{paint}/>')
@@ -420,7 +436,14 @@ def circuit_svg(f):
                     svg.text(x - 21, py + 5, label, 12, "start")
                 svg.text(x + 26, y + 5, "Y" if gate == "MUX" else "Q", 12, "end")
             else:
-                svg.text(x + 4, y + 5, n.label or n.id, 12)
+                for i, label in enumerate(n.pins):
+                    _, py = pin(n, i)
+                    svg.text(x - 21, py + 5, label, 12, "start")
+                for k, label in enumerate(n.outlabels):
+                    _, py = pin(n, out=f"out{k}")
+                    svg.text(x + 30, py + 5, label, 12, "end")
+                if not n.pins and not n.outlabels:
+                    svg.text(x + 4, y + 5, n.label or n.id, 12)
         if gate in {"NOT", "NAND", "NOR", "XNOR"}:
             svg.circle(x + 35, y, 5, fill="white", **({"stroke": "#2563eb"} if n.highlight else {}))
         if gate not in {"MUX", "DFF", "TFF", "JKFF", "LATCH", "BLOCK"}:
@@ -576,15 +599,19 @@ def fsm_svg(f):
     return svg.finish()
 
 
+def leaf_text(n):
+    return f"{n.label} ({n.gate})" if n.label else n.gate
+
+
 def dual(n):
     if n.gate:
-        return n
+        return Network(gate=n.gate, label=n.plabel, plabel=n.label)
     return Network(**{"parallel" if n.series else "series": [dual(c) for c in n.series or n.parallel]})
 
 
 def dimensions(n):
     if n.gate:
-        return max(110, len(n.gate) * 16 + 60), 70
+        return max(110, len(leaf_text(n)) * 11 + 60 if n.label else len(n.gate) * 16 + 60), 70
     sizes = [dimensions(c) for c in n.series or n.parallel]
     return (
         (max(w for w, h in sizes), sum(h for w, h in sizes))
@@ -650,10 +677,10 @@ def cmos_svg(f):
                 svg.circle(mid - 23, sy, 4, fill="white", **body)
             if state:
                 color = GREEN if on(n, pmos) else "#64748b"
-                svg.text(mid - 41, sy, f"{n.gate}={env.get(n.gate, 0)}", 17, "end", color)
+                svg.text(mid - 41, sy, (f"{n.label}: " if n.label else "") + f"{n.gate}={env.get(n.gate, 0)}", 17, "end", color)
                 svg.text(mid - 41, sy + 16, "on" if on(n, pmos) else "off", 13, "end", color)
             else:
-                svg.text(mid - 41, sy + 6, n.gate, 17, "end", "#1d4ed8" if accent else "#0f172a")
+                svg.text(mid - 41, sy + 6, leaf_text(n), 17, "end", "#1d4ed8" if accent else "#0f172a")
         elif n.series:
             total = sum(dimensions(c)[1] for c in n.series)
             yy = y

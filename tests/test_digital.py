@@ -184,3 +184,25 @@ def test_kmap_formula_sheet_layout_puts_msb_variables_across_the_top():
     with pytest.raises(DomainError):
         digital.check(json.dumps({"kind": "kmap", "variables": ["x1", "x2", "x3", "x4"], "msb": "columns",
                                   "ones": [0, 4, 12, 1], "groups": [{"cells": [0, 4, 12, 1], "label": "L shape"}]}))
+
+
+def test_block_pins_outputs_and_transistor_labels():
+    import json
+    dec = {"kind": "circuit", "title": "Decoder", "nodes": [
+        {"id": "w1", "gate": "INPUT", "x": 60, "y": 120},
+        {"id": "D", "gate": "BLOCK", "x": 220, "y": 140, "inputs": 2, "outputs": 4,
+         "pins": ["w1", "w0"], "outlabels": ["y0", "y1", "y2", "y3"]},
+        {"id": "F", "gate": "OR", "x": 400, "y": 140},
+        {"id": "f", "gate": "OUTPUT", "x": 520, "y": 140}],
+        "wires": [{"start": "w1.out", "end": "D.0"}, {"start": "w1.out", "end": "D.1"},
+                  {"start": "D.out1", "end": "F.0"}, {"start": "D.out3", "end": "F.1"}, {"start": "F.out", "end": "f.0"}]}
+    svg = digital.render_svg(json.dumps(dec))
+    assert "y3" in svg and "w0" in svg
+    bad = dict(dec, wires=dec["wires"] + [{"start": "D.out4", "end": "F.2"}])
+    with pytest.raises(Exception):
+        digital.parse(json.dumps(bad))
+    nand = {"kind": "cmos", "pdn": {"series": [{"gate": "x1", "label": "T3", "plabel": "T1"},
+                                               {"gate": "x2", "label": "T4", "plabel": "T2"}]},
+            "inputs": {"x1": 1, "x2": 0}}
+    svg = digital.render_svg(json.dumps(nand))
+    assert "T1: x1=1" in svg and "T4: x2=0" in svg

@@ -14,6 +14,11 @@ NOTE_RECIPE = [
     "Clearly labeled original practice and collapsible solutions",
     "Common mistakes, limiting cases, and a retrieval-practice summary",
 ]
+WRITING_STYLE = (
+    "Write like one student explaining to another: plain full sentences, short words, 'you', one idea per line, "
+    "plain words before jargon, and what -> example -> why for every rule. Solutions go Approach, Working, Final "
+    "answer, then an optional check or takeaway. Read the writing-style skill before writing any note."
+)
 
 
 def list_packs():
@@ -79,4 +84,5 @@ class ProfileService:
             "note_recipe": NOTE_RECIPE,
             "course_packs": [pack for pack in list_packs() if pack["id"] in profile["pack_ids"]],
             "provenance_rule": "A syllabus establishes course scope, not detailed lecture coverage or tutorial questions.",
+            "writing_style": WRITING_STYLE,
         }

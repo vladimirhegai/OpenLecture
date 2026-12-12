@@ -69,10 +69,10 @@ Each block finishes something, so the day never ends half-done.
 
 **Morning (until 12:30)**
 
-- Redo the six Fall 2025 questions with only the formula sheet (about 45 min). They are inside notes 04–07, answers hidden; the ELEC 271 course map says where each one is.
-- Then the 75-min mock in {L(D['PP'], 'Final Practice Problems (exam-style)')}: Q2, Q8, Q11, Q14, Q17, Q21. New numbers, same six question types.
-- Fix only what you got wrong, using each note's ★ checklist. Stop at 12:30, eat, go.
-- Friday night, if you finish Math early: any section of the practice note (about 30 min each).
+- {L(D['PP'], 'Final Practice Problems (exam-style)')}: keep going round by round from where you stopped (each round is 30–40 min and mixes all six topics). All 36 are the prof's own problems.
+- If time is left: the "last year's paper" list at the bottom of that note (Q14, Q3, Q12, Q29, Q1, Q4 + Q10), formula sheet only.
+- Stop at 12:30, eat, go.
+- Friday night, if you finish Math early: Rounds 1–2 of the practice note (about 35 min each).
 
 **After the exam · Math (about 4 h)**
 
@@ -212,8 +212,8 @@ def update_digital_map():
         ["**Fri Dec 11 morning**", f"[05 · K-maps and minimum-cost logic (Section 4)]({base}{D['05'][1]})", "≈2 h"],
         ["**Fri Dec 11 morning**", f"[06 · Numbers and adders (Section 5)]({base}{D['06'][1]})", "≈1.5 h"],
         ["**Fri Dec 11 afternoon**", f"[07 · Muxes, Shannon, decoders (Section 6)]({base}{D['07'][1]})", "≈1.5 h"],
-        ["**Sat Dec 12 morning**", "Six Fall 2025 questions with the formula sheet (table below), then the mock in "
-         f"[Final Practice Problems]({base}{D['PP'][1]}) (Q2, Q8, Q11, Q14, Q17, Q21), then fix mistakes. Stop 12:30", "≈3 h"],
+        ["**Sat Dec 12 morning**", f"[Final Practice Problems]({base}{D['PP'][1]}): round by round (6 mixed rounds of the "
+         "prof's own problems, 30–40 min each), then last year's paper list at its bottom. Stop 12:30", "≈3 h"],
     ])
     api(path, {"expected_revision": d["revision"], "actor": "agent",
                "operations": [{"op": "replace", "block_id": t["id"], "block": new}]}, "PATCH")

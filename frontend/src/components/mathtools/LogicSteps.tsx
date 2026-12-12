@@ -35,10 +35,10 @@ import { ToolError } from "./Stepper";
  * transistor gate inputs and shows which network conducts.
  */
 
-type Node = { id: string; gate: string; x: number; y: number; label?: string; inputs?: number; highlight?: boolean; value?: 0 | 1 };
+type Node = { id: string; gate: string; x: number; y: number; label?: string; inputs?: number; outputs?: number; highlight?: boolean; value?: 0 | 1 };
 type Wire = { start: string; end: string; via?: [number, number][]; highlight?: boolean; value?: 0 | 1 };
 type Gates = { kind: "circuit"; title?: string; nodes: Node[]; wires: Wire[] };
-type Network = { gate?: string; series?: Network[]; parallel?: Network[] };
+type Network = { gate?: string; label?: string; plabel?: string; series?: Network[]; parallel?: Network[] };
 type Cmos = {
   kind: "cmos";
   title?: string;
@@ -250,7 +250,7 @@ function view(s: Step, inputs?: Record<string, number>): Circuit {
 
 /** digital.dimensions: the room one transistor network takes up. */
 function dimensions(n: Network): [number, number] {
-  if (n.gate) return [Math.max(110, n.gate.length * 16 + 60), 70];
+  if (n.gate) return [Math.max(110, n.label ? `${n.label} (${n.gate})`.length * 11 + 60 : n.gate.length * 16 + 60), 70];
   const sizes = (n.series ?? n.parallel ?? []).map(dimensions);
   return n.series
     ? [Math.max(...sizes.map((d) => d[0])), sizes.reduce((a, d) => a + d[1], 0)]
@@ -258,7 +258,7 @@ function dimensions(n: Network): [number, number] {
 }
 
 function dual(n: Network): Network {
-  if (n.gate) return n;
+  if (n.gate) return { gate: n.gate, label: n.plabel, plabel: n.label };
   return n.series ? { parallel: n.series.map(dual) } : { series: (n.parallel ?? []).map(dual) };
 }
 
@@ -272,7 +272,7 @@ function size(c: Circuit) {
   const pins = (n: Node) => (n.gate === "INPUT" ? 0 : ["NOT", "BUF", "OUTPUT"].includes(n.gate) ? 1 : n.inputs ?? 2);
   return {
     w: Math.max(...c.nodes.map((n) => n.x)) + 120,
-    h: Math.max(...c.nodes.map((n) => n.y + Math.max(50, pins(n) * 11))) + 45,
+    h: Math.max(...c.nodes.map((n) => n.y + Math.max(50, pins(n) * 11, (n.outputs ?? 1) * 11))) + 45,
   };
 }
 
