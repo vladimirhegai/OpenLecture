@@ -231,7 +231,8 @@ ground 0,0
 5. **§7 GENERAL:** $s=-2500\pm\sqrt{2500^2-2000^2}=-1000,\,-4000$.
 6. **§7 CONSTANTS:** $A_1+A_2=15\,\mathrm{m}$, $\;-1000A_1-4000A_2=0\Rightarrow A_1=20\,\mathrm{m},\ A_2=-5\,\mathrm{m}$.
 7. **§7 OTHER VARIABLE:** same KVL: $v_o=5000\,i_o+L\frac{di_o}{dt}$. Check: $v_o(0)=80-5=75$ ✓.
-- $\boxed{i_o=20e^{-1000t}-5e^{-4000t}\,\mathrm{mA},\ \ v_o=80e^{-1000t}-5e^{-4000t}\,\mathrm{V}}$
+- $\boxed{i_o=20e^{-1000t}-5e^{-4000t}\,\mathrm{mA}}$
+- $\boxed{v_o=80e^{-1000t}-5e^{-4000t}\,\mathrm{V}}$
 '''),
         ex('B5', 'P8.53 · Series step, critical', r'''
 $v_s$ drops from $200\,\mathrm{V}$ to $100\,\mathrm{V}$ at $t=0$. Find $v_o(t)$.
