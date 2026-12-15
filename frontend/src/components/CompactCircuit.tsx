@@ -244,7 +244,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
         if (e.kind === "C" && !/^C/i.test(tag)) tag = `C ${tag}`;
         if (isSourceI) tag = `${tag} ${dirArrow(e.x1, e.y1, e.x2, e.y2)}`;
         if (isSwitch) {
-          const act = e.action === "open" ? "↗open" : e.action === "close" ? "↘close" : "";
+          const act = e.action === "open" ? "opens" : e.action === "close" ? "closes" : "";
           tag = tag ? `SW ${tag}${act ? ` ${act}` : ""}` : `SW${act ? ` ${act}` : ""}`;
         }
 
