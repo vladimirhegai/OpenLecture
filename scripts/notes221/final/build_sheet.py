@@ -200,6 +200,9 @@ near(0.25 * 300, 75.0)
 # ==============================================================================
 
 from sheet_content import SIDE1_COLUMNS, SIDE1_SECTIONS, SIDE2_COLUMNS, SIDE2_SECTIONS  # noqa: E402
+from sheet_content import SIDE3_COLUMNS, SIDE4_COLUMNS  # noqa: E402
+from sheet_worked_dc import SIDE3_SECTIONS  # noqa: E402  (pages 3-4: worked textbook examples)
+from sheet_worked_ac import SIDE4_SECTIONS  # noqa: E402
 
 # 12d (pf 0.95)
 near(8000 * (0.75 - math.tan(math.acos(0.95))) / (2 * math.pi * 60 * 240 ** 2) * 1e6, 155.2, rel=1e-3)
@@ -231,7 +234,8 @@ def validate_text(label, text):
 
 
 def check_columns():
-    for secs, cols in ((SIDE1_SECTIONS, SIDE1_COLUMNS), (SIDE2_SECTIONS, SIDE2_COLUMNS)):
+    for secs, cols in ((SIDE1_SECTIONS, SIDE1_COLUMNS), (SIDE2_SECTIONS, SIDE2_COLUMNS),
+                       (SIDE3_SECTIONS, SIDE3_COLUMNS), (SIDE4_SECTIONS, SIDE4_COLUMNS)):
         ids = [x['id'] for x in secs] + [it['tag'] for x in secs for it in x['items'] if it['kind'] == 'ex']
         flat = [c for col in cols for c in col]
         assert sorted(flat) == sorted(ids), f'column layout mismatch: missing {set(ids)-set(flat)}, unknown {set(flat)-set(ids)}'
@@ -240,7 +244,7 @@ def check_columns():
 def main():
     check_columns()
     n_sch = n_ex = 0
-    for side in (SIDE1_SECTIONS, SIDE2_SECTIONS):
+    for side in (SIDE1_SECTIONS, SIDE2_SECTIONS, SIDE3_SECTIONS, SIDE4_SECTIONS):
         for sec in side:
             for item in sec['items']:
                 if item['kind'] in ('md', 'ex'):
@@ -282,6 +286,11 @@ def main():
         f'export const SHEET_SIDE2: SheetSection[] = {json.dumps(SIDE2_SECTIONS, ensure_ascii=False, indent=2)};\n'
         f'\nexport const SHEET_COLUMNS1: string[][] = {json.dumps(SIDE1_COLUMNS, ensure_ascii=False)};\n'
         f'export const SHEET_COLUMNS2: string[][] = {json.dumps(SIDE2_COLUMNS, ensure_ascii=False)};\n'
+        '\n/** Pages 3-4: worked textbook examples. */\n'
+        f'export const SHEET_SIDE3: SheetSection[] = {json.dumps(SIDE3_SECTIONS, ensure_ascii=False, indent=2)};\n\n'
+        f'export const SHEET_SIDE4: SheetSection[] = {json.dumps(SIDE4_SECTIONS, ensure_ascii=False, indent=2)};\n'
+        f'export const SHEET_COLUMNS3: string[][] = {json.dumps(SIDE3_COLUMNS, ensure_ascii=False)};\n'
+        f'export const SHEET_COLUMNS4: string[][] = {json.dumps(SIDE4_COLUMNS, ensure_ascii=False)};\n'
     )
     with open(OUT_TS, 'w', encoding='utf-8') as f:
         f.write(ts)

@@ -4492,6 +4492,7 @@ a.note-link {
 }
 
 .paper-btn {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -4584,6 +4585,18 @@ a.note-link {
 
 .paper-cols.side2-cols {
   font-size: 7.2pt;
+}
+
+/* Pages 3-4: worked examples, a bit roomier, with slightly bigger circuits. */
+.paper-cols.worked-cols {
+  column-count: auto;
+  font-size: 7.2pt;
+  line-height: 1.24;
+}
+
+.paper-cols.worked-cols .compact-circuit {
+  max-height: 62px;
+  margin: 2.5px auto;
 }
 
 /* Fixed layout: each column lists its own cards, so no card is split between columns. */

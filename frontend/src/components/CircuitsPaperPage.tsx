@@ -1,7 +1,16 @@
-import { Move, Printer, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { Download, Move, Printer, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { filterSections, SectionsContent } from "./CircuitsSheet";
-import { SHEET_COLUMNS1, SHEET_COLUMNS2, SHEET_SIDE1, SHEET_SIDE2 } from "./circuitsSheetData";
+import {
+  SHEET_COLUMNS1,
+  SHEET_COLUMNS2,
+  SHEET_COLUMNS3,
+  SHEET_COLUMNS4,
+  SHEET_SIDE1,
+  SHEET_SIDE2,
+  SHEET_SIDE3,
+  SHEET_SIDE4,
+} from "./circuitsSheetData";
 
 type Offset = { x: number; y: number };
 type Offsets = Record<string, Offset>;
@@ -40,6 +49,8 @@ export function CircuitsPaperPage() {
 
   const side1 = filterSections(SHEET_SIDE1, coreOnly);
   const side2 = filterSections(SHEET_SIDE2, coreOnly);
+  const side3 = filterSections(SHEET_SIDE3, coreOnly);
+  const side4 = filterSections(SHEET_SIDE4, coreOnly);
 
   useEffect(() => {
     document.title = "ELEC 221 Final Formula Sheet · Letter Paper";
@@ -194,9 +205,17 @@ export function CircuitsPaperPage() {
               <ZoomIn size={13} />
             </button>
           </div>
-          <button type="button" className="paper-btn is-primary" onClick={() => window.print()}>
-            <Printer size={13} /> Print 2 pages
+          <button type="button" className="paper-btn" onClick={() => window.print()}>
+            <Printer size={13} /> Print 4 pages
           </button>
+          <a
+            className="paper-btn is-primary"
+            href="/ELEC221-formula-sheet-2up.pdf"
+            download="ELEC221-formula-sheet-2up.pdf"
+            title="One sheet of paper: pages 1-2 on the front, 3-4 on the back, two-sided (flip on short edge)"
+          >
+            <Download size={13} /> Save PDF (2 per side, 2-sided)
+          </a>
         </div>
       </header>
 
@@ -227,6 +246,24 @@ export function CircuitsPaperPage() {
               </div>
             </div>
           </div>
+
+          {/* PAGES 3-4: worked textbook examples */}
+          {[
+            { n: 3, sections: side3, columns: SHEET_COLUMNS3, title: "WORKED TEXTBOOK EXAMPLES · DC", tags: "SOURCE TRANSFORMS · NODAL · MESH · THÉVENIN & NORTON" },
+            { n: 4, sections: side4, columns: SHEET_COLUMNS4, title: "WORKED TEXTBOOK EXAMPLES · TRANSIENTS & AC", tags: "RL/RC · RLC · AC ANALYSIS · AC POWER" },
+          ].map((pg) => (
+            <div className="paper-sheet" data-side={pg.n} key={pg.n}>
+              <div className="paper-printable">
+                <div className="paper-page-hdr">
+                  <span>ELEC 221 FINAL · PAGE {pg.n}: {pg.title}</span>
+                  <span>{pg.tags}</span>
+                </div>
+                <div className={`paper-cols side${pg.n}-cols worked-cols is-fixed`}>
+                  <SectionsContent sections={pg.sections} wrapCard={wrapCard} columns={pg.columns} />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </main>
     </div>

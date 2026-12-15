@@ -76,6 +76,13 @@ def main():
     for config in (FRONTEND / "reader" / "deploy").iterdir():
         shutil.copyfile(config, DEPLOY / config.name)
     print(f"Built {note_count} notes across {course_count} courses with {sum(map(len, drawings.values()))} diagrams.")
+    # Print-ready formula sheet PDFs (the sheet's "Save PDF" button links to them).
+    try:
+        import build_sheet_pdf
+
+        build_sheet_pdf.main()
+    except (Exception, SystemExit) as error:  # the notes still deploy; the PDF link will be missing
+        print(f"WARNING: formula sheet PDF not built ({error}). The sheet's Save PDF button will 404.")
 
 
 if __name__ == "__main__":

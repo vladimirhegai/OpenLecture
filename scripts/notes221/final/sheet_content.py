@@ -519,3 +519,15 @@ SIDE2_COLUMNS = [
     ['s12', '12b'],
     ['10b', '10d', '12a', '12c', '12d', '12e', '12f', 's11'],
 ]
+
+# Pages 3-4 (worked textbook examples, in sheet_worked_dc.py / sheet_worked_ac.py).
+SIDE3_COLUMNS = [
+    ['w1', 'A1', 'A2', 'w2', 'A3'],
+    ['w3', 'A4', 'A5', 'w4', 'A6'],
+    ['A7', 'A8', 'A9'],
+]
+SIDE4_COLUMNS = [
+    ['v1', 'B1', 'B2', 'B3'],
+    ['v2', 'B4', 'B6', 'v3', 'B7'],
+    ['v4', 'B9', 'B10', 'B12'],
+]

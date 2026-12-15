@@ -356,3 +356,194 @@ export const SHEET_SIDE2: SheetSection[] = [
 
 export const SHEET_COLUMNS1: string[][] = [["s2", "s3", "s5", "s6", "6a"], ["s4", "4a", "4b", "7c", "7d"], ["s7", "7a", "7b"]];
 export const SHEET_COLUMNS2: string[][] = [["s8", "s9", "s10", "10a", "10c"], ["s12", "12b"], ["10b", "10d", "12a", "12c", "12d", "12e", "12f", "s11"]];
+
+/** Pages 3-4: worked textbook examples. */
+export const SHEET_SIDE3: SheetSection[] = [
+  {
+    "id": "w1",
+    "title": "W1 · Simplify first: Δ–Y and source transformations",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "A1",
+        "title": "P3.58 · Δ → Y on a bridge",
+        "md": "Find $v$ across the $2\\,\\mathrm{A}$ source.\n```schematic\nI1 0,0 -> 0,3 \"$2\\,\\mathrm{A}$\" v_rev=\"$v$\"\nwire 0,3 -> 0,5\nR1 0,5 -> 8,5 \"$28\\,\\Omega$\"\nwire 8,5 -> 8,3\nR2 0,3 -> 4,3 \"$20\\,\\Omega$\"\nR3 4,3 -> 8,3 \"$10\\,\\Omega$\"\nR4 4,3 -> 4,0 \"$5\\,\\Omega$\"\nR5 8,3 -> 8,0 \"$105\\,\\Omega$\"\nwire 0,0 -> 4,0\nwire 4,0 -> 8,0\n```\n1. **Spot it (§2):** no two resistors are in series or parallel. The top $28, 20, 10\\,\\Omega$ make a triangle (Δ). Sum $=58\\,\\Omega$.\n2. **Δ → Y (§2):** each arm = the 2 sides touching that corner over 58. Left $\\frac{28\\cdot20}{58}=9.655$, middle $\\frac{20\\cdot10}{58}=3.448$, right $\\frac{28\\cdot10}{58}=4.828\\,\\Omega$.\n3. **Combine:** the middle and right arms now sit in series with the $5$ and the $105$: $3.448+5=8.448$ and $4.828+105=109.83$. Those two are in parallel: $7.845\\,\\Omega$.\n4. **Total:** $R_{\\text{in}}=9.655+7.845=17.5\\,\\Omega$, so $v=2(17.5)$.\n\n$\\boxed{v=35\\,\\mathrm{V}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "A2",
+        "title": "P4.62 · Source transformations",
+        "md": "Use source transformations to find $v_o$. Work in $\\mathrm{k\\Omega}$ and $\\mathrm{mA}$ so the powers of 10 cancel.\n```schematic\nI1 0,3 -> 0,0 \"$2.5\\,\\mathrm{mA}$\"\nwire 0,3 -> 2,3\nR1 2,3 -> 2,0 \"$8\\,\\mathrm{k\\Omega}$\"\nR2 2,3 -> 4.5,3 \"$24\\,\\mathrm{k\\Omega}$\" v=\"$v_o$\"\nR3 4.5,3 -> 4.5,0 \"$80\\,\\mathrm{k\\Omega}$\"\nR4 4.5,3 -> 7,3 \"$15\\,\\mathrm{k\\Omega}$\"\nV1 7,3 -> 9.5,3 \"$40\\,\\mathrm{V}$\"\nR5 9.5,3 -> 9.5,0 \"$5\\,\\mathrm{k\\Omega}$\"\nwire 9.5,3 -> 11.5,3\nI2 11.5,0 -> 11.5,3 \"$12\\,\\mathrm{mA}$\"\nwire 0,0 -> 11.5,0\nlabel 2,3 \"$a$\" above\nlabel 4.5,3 \"$b$\" above\n```\n1. **Left, I → V (§4 Norton row):** $2.5(8)=20\\,\\mathrm{V}$ in series with $8\\,\\mathrm{k}$. The arrow points down, so the $+$ is at the bottom. Add the $24\\,\\mathrm{k}$ in series: $32\\,\\mathrm{k}$.\n2. **Right, I → V:** $12(5)=60\\,\\mathrm{V}$ ($+$ on top) in series with $5\\,\\mathrm{k}$. Stack the chain: $15+5=20\\,\\mathrm{k}$ and $40+60=100\\,\\mathrm{V}$, $+$ toward $b$.\n3. **Both back to I sources:** left $\\frac{20}{32}=0.625\\,\\mathrm{mA}$ down $\\parallel 32\\,\\mathrm{k}$. Right $\\frac{100}{20}=5\\,\\mathrm{mA}$ up $\\parallel 20\\,\\mathrm{k}$.\n4. **Everything is now in parallel at $b$:** net $5-0.625=4.375\\,\\mathrm{mA}$ up, $R=32\\parallel80\\parallel20=\\frac{32}{3}\\,\\mathrm{k}$. So $V_b=4.375\\cdot\\frac{32}{3}=46.67\\,\\mathrm{V}$.\n5. **Undo to get $v_o$:** $v_o$ was inside the $32\\,\\mathrm{k}$ branch, so go back to it. Current from $b$ down to the $-20\\,\\mathrm{V}$: $\\frac{46.67+20}{32}=2.083\\,\\mathrm{mA}$, flowing $b\\to a$. That's against the $v_o$ marks: $v_o=-24(2.083)$.\n\n$\\boxed{v_o=-50\\,\\mathrm{V}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "w2",
+    "title": "W2 · Nodal with a supernode",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "A3",
+        "title": "P4.27 · Dependent V source between two nodes",
+        "md": "Find $v$. The source between $b$ and $c$ is $i_x$ volts (so $1\\,\\Omega\\cdot i_x$).\n```schematic\nI1 0,0 -> 0,3 \"$4.8\\,\\mathrm{A}$\"\nwire 0,3 -> 2.5,3\nR1 2.5,3 -> 2.5,0 \"$7.5\\,\\Omega$\" i=\"$i_x$\"\nR2 2.5,3 -> 5,3 \"$2.5\\,\\Omega$\"\nR3 5,3 -> 5,0 \"$10\\,\\Omega$\" v=\"$v$\"\nE1 7.5,3 -> 5,3 \"$i_x$\"\nR4 7.5,3 -> 7.5,0 \"$2.5\\,\\Omega$\"\nR5 7.5,3 -> 10,3 \"$1\\,\\Omega$\"\nV1 10,3 -> 10,0 \"$12\\,\\mathrm{V}$\"\nwire 10,0 -> 0,0\nlabel 2.5,3 \"$a$\" above\nlabel 5,3 \"$b$\" above\nlabel 7.5,3 \"$c$\" above\nground 0,0\n```\n1. **Known node (§3):** the $12\\,\\mathrm{V}$ goes to ground, so the node right of the $1\\,\\Omega$ is $12\\,\\mathrm{V}$. No KCL there.\n2. **Control (§3 dependent):** $i_x=\\frac{V_a}{7.5}$.\n3. **Supernode constraint (§3):** the $+$ is at $c$, so $V_c-V_b=i_x=\\frac{V_a}{7.5}$. Being dependent doesn't change anything: still a supernode.\n4. **KCL at $a$:** $4.8=\\frac{V_a}{7.5}+\\frac{V_a-V_b}{2.5}$, so $4V_a-3V_b=36$, or $V_a=9+0.75V_b$.\n5. **One KCL around $\\{b,c\\}$:** $\\frac{V_b-V_a}{2.5}+\\frac{V_b}{10}+\\frac{V_c}{2.5}+\\frac{V_c-12}{1}=0$. Times 10: $-4V_a+5V_b+14V_c=120$.\n6. **Solve:** step 3 gives $V_c=1.1V_b+1.2$. Plug both in: $17.4V_b=139.2$. Check: $V_a=15$, $V_c=10$, $i_x=2$, and $10-8=2$ ✓.\n\n$\\boxed{v=V_b=8\\,\\mathrm{V}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "w3",
+    "title": "W3 · Mesh: supermesh and dependent sources",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "A4",
+        "title": "AP 4.12 · Supermesh",
+        "md": "Find the power in the $1\\,\\Omega$. Meshes all clockwise: $I_a$ bottom-left, $I_b$ top, $I_c$ bottom-right.\n```schematic\nV1 0,2 -> 0,0 \"$10\\,\\mathrm{V}$\"\nI1 0,2 -> 3,2 \"$2\\,\\mathrm{A}$\"\nwire 0,2 -> 0,4\nR1 0,4 -> 6,4 \"$2\\,\\Omega$\"\nwire 6,4 -> 6,2\nR2 3,2 -> 6,2 \"$2\\,\\Omega$\"\nR3 3,2 -> 3,0 \"$2\\,\\Omega$\"\nV2 6,0 -> 6,2 \"$6\\,\\mathrm{V}$\"\nR4 6,0 -> 3,0 \"$1\\,\\Omega$\"\nwire 3,0 -> 0,0\nground 0,0\n```\n1. **Supermesh constraint (§3):** the $2\\,\\mathrm{A}$ sits on the wall between $I_a$ and $I_b$. Its arrow points right: $I_a$ goes with it, $I_b$ against. So $I_a-I_b=2$.\n2. **One KVL around the outside of $a$+$b$ (§3):** skip the $2\\,\\mathrm{A}$ wall. $-10+2I_b+2(I_b-I_c)+2(I_a-I_c)=0$.\n3. **Mesh $c$:** $2(I_c-I_b)-6+1\\cdot I_c+2(I_c-I_a)=0$.\n4. **Solve:** put $I_a=I_b+2$ in both: $6I_b-4I_c=6$ and $-4I_b+5I_c=10$. So $I_b=5$, $I_c=6$, $I_a=7\\,\\mathrm{A}$.\n5. **Power:** only $I_c$ goes through the $1\\,\\Omega$: $p=6^2(1)$.\n\n$\\boxed{p_{1\\Omega}=36\\,\\mathrm{W}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "A5",
+        "title": "P4.47 · Dependent source watching a shared branch",
+        "md": "Find $i_\\Delta$ and the power the $8\\,\\mathrm{mA}$ source delivers. Use $\\mathrm{k\\Omega}$ and $\\mathrm{mA}$ ($200\\,\\Omega=0.2\\,\\mathrm{k}$).\n```schematic\nI1 0,0 -> 0,3 \"$8\\,\\mathrm{mA}$\"\nR1 0,3 -> 3.5,3 \"$980\\,\\Omega$\"\nR2 3.5,3 -> 3.5,0 \"$3.3\\,\\mathrm{k\\Omega}$\" i_rev=\"$i_\\Delta$\"\nR3 3.5,3 -> 7.5,3 \"$1.8\\,\\mathrm{k\\Omega}$\"\nE1 7.5,3 -> 7.5,0 \"$200i_\\Delta$\"\nR4 7.5,0 -> 3.5,0 \"$4.7\\,\\mathrm{k\\Omega}$\"\nwire 3.5,0 -> 0,0\nlabel 0,3 \"$s$\" above\nground 0,0\n```\n1. **Known mesh (§3):** the $8\\,\\mathrm{mA}$ is on the outside edge, so $I_1=8\\,\\mathrm{mA}$ (clockwise). Only $I_2$ is unknown.\n2. **Control (§3 dependent):** $i_\\Delta$ points **up** in the shared $3.3\\,\\mathrm{k}$. $I_2$ goes up there, $I_1$ goes down: $i_\\Delta=I_2-I_1$ (not $I_1-I_2$!).\n3. **KVL mesh 2:** $1.8I_2+0.2(I_2-I_1)+4.7I_2+3.3(I_2-I_1)=0$, so $10I_2=3.5(8)=28$ and $I_2=2.8\\,\\mathrm{mA}$.\n4. **Answer (a):** $i_\\Delta=2.8-8=-5.2\\,\\mathrm{mA}$.\n5. **Source voltage:** walk from $s$ down to ground: $0.98(8)+3.3(5.2)=7.84+17.16=25\\,\\mathrm{V}$.\n6. **Power:** the $8\\,\\mathrm{mA}$ leaves its $+$ end, so it delivers $25(8)$.\n\n$\\boxed{i_\\Delta=-5.2\\,\\mathrm{mA},\\ \\ p_{8\\mathrm{mA}}=200\\,\\mathrm{mW}\\text{ delivered}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "w4",
+    "title": "W4 · Thévenin, Norton & max power",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "A6",
+        "title": "AP 4.20 · Case B: open, then short",
+        "md": "Find the Thévenin equivalent at $a$–$b$. $i_\\Delta$ is the current down the $40\\,\\Omega$.\n```schematic\nR1 0,3 -> 0,0 \"$60\\,\\Omega$\"\nwire 0,3 -> 2,3\nI1 2,0 -> 2,3 \"$4\\,\\mathrm{A}$\"\nR2 2,3 -> 4,3 \"$20\\,\\Omega$\"\nE1 4,3 -> 6,3 \"$160i_\\Delta$\"\nR3 6,3 -> 6,0 \"$80\\,\\Omega$\"\nwire 6,3 -> 9,3\nR4 9,3 -> 9,0 \"$40\\,\\Omega$\" i=\"$i_\\Delta$\"\nwire 9,3 -> 10.5,3\nwire 0,0 -> 10.5,0\nterminal 10.5,3 \"$a$\" right\nterminal 10.5,0 \"$b$\" right\n```\n1. **Which case (§4):** one independent + one dependent source → **Case B**.\n2. **Clean up (§4 Norton row):** $4\\,\\mathrm{A}\\parallel60\\,\\Omega$ → $240\\,\\mathrm{V}$ in series with $60$. Plus the $20$: $240\\,\\mathrm{V}$ behind $80\\,\\Omega$.\n3. **Open:** the $80\\,\\Omega$ and $40\\,\\Omega$ both sit across $a$–$b$, so their top is $V_a$. Control: $i_\\Delta=\\frac{V_a}{40}$, so the source is $160i_\\Delta=4V_a$.\n4. **KCL at $a$:** $\\frac{240-4V_a-V_a}{80}=\\frac{V_a}{80}+\\frac{V_a}{40}$, so $240-5V_a=3V_a$ and $V_{oc}=30\\,\\mathrm{V}$.\n5. **Short:** $V_a=0$, so $i_\\Delta=0$ and the $160i_\\Delta$ becomes a wire. The $80$ and $40$ are shorted out. All current goes into the short: $I_{sc}=\\frac{240}{80}=3\\,\\mathrm{A}$.\n6. **$R_{Th}=V_{oc}/I_{sc}$:** $\\frac{30}{3}$. Don't turn the dependent source off to get $R_{Th}$.\n\n$\\boxed{V_{Th}=30\\,\\mathrm{V},\\ R_{Th}=10\\,\\Omega}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "A7",
+        "title": "AP 4.19 · Norton with a dependent source",
+        "md": "Find the Norton equivalent at $a$–$b$. Use $\\mathrm{k\\Omega}$ and $\\mathrm{mA}$; meshes clockwise: $I_1$ left, $I_2$ right, $I_3$ top.\n```schematic\nV1 0,3 -> 0,0 \"$280\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$2\\,\\mathrm{k\\Omega}$\" i=\"$i_\\Delta$\"\nR2 3,3 -> 3,0 \"$2\\,\\mathrm{k\\Omega}$\"\nR3 3,3 -> 6,3 \"$2\\,\\mathrm{k\\Omega}$\"\nR4 6,3 -> 6,0 \"$5.6\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 3,5.2\nF1 3,5.2 -> 6,5.2 \"$0.2i_\\Delta$\"\nwire 6,5.2 -> 6,3\nwire 6,3 -> 8,3\nterminal 8,3 \"$a$\" right\nwire 0,0 -> 8,0\nterminal 8,0 \"$b$\" right\n```\n1. **Which case (§4):** independent + dependent → **Case B** ($I_{sc}$ and $V_{oc}$).\n2. **Known mesh (§3):** the top source is on the outside edge: $I_3=0.2i_\\Delta$, and $i_\\Delta=I_1$. So $I_3=0.2I_1$.\n3. **Mesh 1 (same both times):** $-280+2I_1+2(I_1-I_2)=0$.\n4. **Short:** the $5.6\\,\\mathrm{k}$ is shorted out. Mesh 2: $2(I_2-I_1)+2(I_2-0.2I_1)=0$, so $I_2=0.6I_1$. Then $4I_1-1.2I_1=280$: $I_1=100$, $I_{sc}=I_2=60\\,\\mathrm{mA}$.\n5. **Open:** mesh 2 gets the $+5.6I_2$ term: $9.6I_2=2.4I_1$, so $I_2=0.25I_1$. Then $3.5I_1=280$: $I_1=80$, $I_2=20\\,\\mathrm{mA}$, $V_{oc}=20(5.6)=112\\,\\mathrm{V}$.\n6. **$R_N=V_{oc}/I_{sc}$:** $\\frac{112}{60\\,\\mathrm{mA}}=1.867\\,\\mathrm{k\\Omega}$.\n\n$\\boxed{I_N=60\\,\\mathrm{mA}\\text{ (arrow up into }a),\\ R_N=1.867\\,\\mathrm{k\\Omega}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "A8",
+        "title": "P4.80 · Case C: 1 A test source",
+        "md": "Find the Thévenin equivalent at $a$–$b$. $i_\\Delta$ is the current in the $12\\,\\Omega$.\n```schematic\nE1 0,3 -> 0,0 \"$10i_\\Delta$\"\nwire 0,3 -> 0,5\nR1 0,5 -> 8,5 \"$6\\,\\Omega$\"\nwire 8,5 -> 8,3\nR2 0,3 -> 4,3 \"$10\\,\\Omega$\"\nR3 8,3 -> 4,3 \"$12\\,\\Omega$\" i=\"$i_\\Delta$\"\nR4 4,3 -> 4,0 \"$2.5\\,\\Omega$\"\nwire 8,3 -> 10,3\nwire 0,0 -> 10,0\nterminal 10,3 \"$a$\" right\nterminal 10,0 \"$b$\" right\nlabel 0,3 \"$x$\" left\nlabel 4,3 \"$m$\" above\nground 0,0\n```\n1. **Which case (§4):** only a dependent source → **Case C**. Nothing drives it, so $V_{Th}=0$.\n2. **Test source:** push $1\\,\\mathrm{A}$ into $a$. Unknowns: $V_a$ and $i_\\Delta$.\n3. **Write nodes with them:** $V_x=10i_\\Delta$. The $12\\,\\Omega$ goes $a\\to m$: $V_m=V_a-12i_\\Delta$.\n4. **KCL at $m$:** $-i_\\Delta+\\frac{V_m-V_x}{10}+\\frac{V_m}{2.5}=0$. Times 10 and plug in: $5V_a=80i_\\Delta$, so $i_\\Delta=\\frac{V_a}{16}$.\n5. **KCL at $a$ (the $1\\,\\mathrm{A}$ comes in):** $1=\\frac{V_a-V_x}{6}+i_\\Delta=\\frac{V_a}{16}+\\frac{V_a}{16}=\\frac{V_a}{8}$, so $V_a=8\\,\\mathrm{V}$.\n6. **$R_{Th}=V_a/1\\,\\mathrm{A}$.** Check: $i_\\Delta=0.5$, $V_m=2$, $V_x=5$, KCL at $m$: $-0.5-0.3+0.8=0$ ✓.\n\n$\\boxed{V_{Th}=0,\\ R_{Th}=8\\,\\Omega}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "A9",
+        "title": "P4.91 · Max power with a dependent source",
+        "md": "Find $R_L$ for max power and $p_{\\max}$. The $480\\,\\mathrm{V}$ and the $20i_\\beta$ both have $+$ at the **bottom**. Meshes clockwise: $I_1$ left, $I_2$ right, $I_3$ top.\n```schematic\nV1 0,0 -> 0,4 \"$480\\,\\mathrm{V}$\"\nR1 0,4 -> 4,4 \"$6\\,\\Omega$\" i=\"$i_\\beta$\"\nR2 4,4 -> 4,0 \"$40\\,\\Omega$\"\nR3 6,4 -> 8,4 \"$8\\,\\Omega$\"\nE1 8,0 -> 8,4 \"$20i_\\beta$\"\nR4 0,0 -> 4,0 \"$4\\,\\Omega$\"\nR5 6,0 -> 8,0 \"$2\\,\\Omega$\"\nwire 0,4 -> 0,6\nR6 0,6 -> 8,6 \"$4\\,\\Omega$\"\nwire 8,6 -> 8,4\nwire 4,4 -> 6,4\nwire 4,0 -> 6,0\nRL 5,4 -> 5,0 \"$R_L$\"\nlabel 4,4 \"$p$\" above\nground 4,0\n```\n1. **Pull out $R_L$ (§4):** independent + dependent → **Case B**. Control: $i_\\beta=I_1-I_3$ (the $6\\,\\Omega$ is shared by meshes 1 and 3).\n2. **Open, 3 KVLs:** $50I_1-40I_2-6I_3=-480$, $\\;-60I_1+50I_2+12I_3=0$, $\\;-6I_1-8I_2+18I_3=0$. The $+480$ is because clockwise goes up through the source from $+$ to $-$.\n3. **Solve:** $I_1=-99.6$, $I_2=-100.8\\,\\mathrm{A}$. Down the $40\\,\\Omega$: $I_1-I_2=1.2\\,\\mathrm{A}$, so $V_{oc}=40(1.2)=48\\,\\mathrm{V}$.\n4. **Short $p$ to ground:** the $40\\,\\Omega$ is shorted (§4 walk rule: $R$ across a wire), so drop its terms: $10I_1-6I_3=-480$, $\\;-20I_1+10I_2+12I_3=0$, mesh 3 same.\n5. **Solve:** $I_1=-92$, $I_2=-96\\,\\mathrm{A}$. The short carries $I_{sc}=I_1-I_2=4\\,\\mathrm{A}$.\n6. **§4 Max power:** $R_{Th}=\\frac{48}{4}=12\\,\\Omega=R_L$, and $p_{\\max}=\\frac{V_{Th}^2}{4R_{Th}}=\\frac{48^2}{4(12)}$.\n\n$\\boxed{R_L=12\\,\\Omega,\\ p_{\\max}=48\\,\\mathrm{W}}$",
+        "core": true
+      }
+    ]
+  }
+];
+
+export const SHEET_SIDE4: SheetSection[] = [
+  {
+    "id": "v1",
+    "title": "Worked · RL / RC (§6)",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "B1",
+        "title": "P7.1 · RL natural response + energy %",
+        "md": "Closed a long time, opens at $t=0$. Find $i(t)$ and the % of the starting energy gone after $5\\,\\mathrm{ms}$.\n```schematic\nV1 0,3 -> 0,0 \"$120\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$3\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$30\\,\\Omega$\"\nR3 3,3 -> 6,3 \"$6\\,\\Omega$\"\nS1 6,3 -> 8,3 \"$t=0$\" state=closed action=open\nL1 8,0 -> 8,3 \"$8\\,\\mathrm{mH}$\" i=\"$i$\"\nwire 8,3 -> 10,3\nR4 10,3 -> 10,0 \"$2\\,\\Omega$\"\nwire 10,0 -> 0,0\nground 0,0\n```\n1. **§6 Before:** $L$ = wire, so it shorts out the $2\\,\\Omega$. The source sees $3+(30\\parallel 6)=8\\,\\Omega$, so $15\\,\\mathrm{A}$ leaves it. Divider: $15\\cdot\\frac{30}{36}=12.5\\,\\mathrm{A}$ goes **down** through $L$. The arrow $i$ points **up**, so $i(0)=-12.5\\,\\mathrm{A}$.\n2. **§6 Final:** the switch cuts the source off. No source left, so $i_f=0$.\n3. **§6 Time constant:** $L$ only sees the $2\\,\\Omega$. $\\tau=\\frac{8\\,\\mathrm{m}}{2}=4\\,\\mathrm{ms}$.\n4. **§6 Write it:** $i=0+(-12.5-0)e^{-t/0.004}=-12.5e^{-250t}\\,\\mathrm{A}$.\n5. **§6 Extras (energy gone):** start $=\\frac12(8\\mathrm{m})(12.5^2)=0.625\\,\\mathrm{J}$. Gone by $5\\,\\mathrm{ms}$: $1-e^{-2(5)/4}=0.918$. Use $2t/\\tau$ because energy goes with $i^2$.\n- $\\boxed{i=-12.5e^{-250t}\\,\\mathrm{A},\\ \\ 91.8\\%\\text{ gone}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "B2",
+        "title": "P7.52 · RC, Thévenin the far side first",
+        "md": "At $a$ a long time, moves to $b$ at $t=0$. Find $v_C(t)$ and $i(t)$.\n```schematic\nV1 0,3 -> 0,0 \"$120\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$10\\,\\mathrm{k\\Omega}$\"\nS1 3,3 -> 5,3 \"$a$\" state=closed action=open\nS2 7,3 -> 5,3 \"$b$\" action=close\nC1 5,3 -> 5,0 \"$40\\,\\mathrm{nF}$\" v=\"$v_C$\" i=\"$i$\"\nR2 7,3 -> 10,3 \"$12.5\\,\\mathrm{k\\Omega}$\"\nR3 10,3 -> 10,0 \"$150\\,\\mathrm{k\\Omega}$\"\nR4 10,3 -> 13,3 \"$50\\,\\mathrm{k\\Omega}$\"\nV2 13,0 -> 13,3 \"$200\\,\\mathrm{V}$\"\nwire 13,0 -> 0,0\nground 0,0\n```\n1. **§6 Before:** at $a$, $C$ = open, no current in $10\\,\\mathrm{k}$. So $v_C(0)=120\\,\\mathrm{V}$.\n2. **§6 Final:** Thévenin of everything right of $b$ (§4). The $200\\,\\mathrm{V}$ has $+$ at the **bottom**, so it's $-200$ at the top. Divider: $V_{Th}=-200\\cdot\\frac{150}{150+50}=-150\\,\\mathrm{V}=v_f$.\n3. **§6 Time constant:** source off: $R_{Th}=12.5\\mathrm{k}+(50\\mathrm{k}\\parallel 150\\mathrm{k})=50\\,\\mathrm{k\\Omega}$. $\\tau=(50\\mathrm{k})(40\\mathrm{n})=2\\,\\mathrm{ms}$.\n4. **§6 Write it:** $v_C=-150+[120-(-150)]e^{-500t}=-150+270e^{-500t}\\,\\mathrm{V}$.\n5. **§6 Other variable:** $i$ goes into the $+$ side, so $i=C\\frac{dv_C}{dt}=(40\\mathrm{n})(270)(-500)e^{-500t}$.\n- $\\boxed{v_C=-150+270e^{-500t}\\,\\mathrm{V},\\ \\ i=-5.4e^{-500t}\\,\\mathrm{mA}}$\n- Switch back $b\\to a$ instead? Now $C$ only sees $10\\,\\mathrm{k}$: $\\tau=0.4\\,\\mathrm{ms}$, $v_C=120-270e^{-2500t}\\,\\mathrm{V}$.",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "B3",
+        "title": "P7.77 · RC, two switch times",
+        "md": "$C$ starts empty. Switch 1 closes at $t=0$, switch 2 at $3\\,\\mu\\mathrm{s}$. Find $v_o(t)$.\n```schematic\nI1 0,0 -> 0,3 \"$3\\,\\mathrm{mA}$\"\nwire 0,3 -> 2,3\nR1 2,3 -> 2,0 \"$2\\,\\mathrm{k\\Omega}$\"\nS1 2,3 -> 4,3 \"$t=0$\" action=close\nC1 4,3 -> 4,0 \"$5\\,\\mathrm{nF}$\" v=\"$v_o$\"\nS2 4,3 -> 6,3 \"$3\\,\\mu\\mathrm{s}$\" action=close\nR2 6,3 -> 9,3 \"$8\\,\\mathrm{k\\Omega}$\"\nV1 9,0 -> 9,3 \"$12\\,\\mathrm{V}$\"\nwire 9,0 -> 0,0\nground 0,0\n```\n1. **§6 Before:** empty, so $v_o(0)=0$.\n2. **Interval 1, final & $\\tau$:** $C$ sees $3\\,\\mathrm{mA}$ into $2\\,\\mathrm{k\\Omega}$: $v_f=(3\\mathrm{m})(2\\mathrm{k})=6\\,\\mathrm{V}$. $\\tau_1=(2\\mathrm{k})(5\\mathrm{n})=10\\,\\mu\\mathrm{s}$.\n3. **§6 Write it:** $v_o=6-6e^{-100\\,000t}\\,\\mathrm{V}$. At $3\\,\\mu\\mathrm{s}$: $6-6e^{-0.3}=1.555\\,\\mathrm{V}$. That's the new start.\n4. **§6 Two switch times, new final:** $C$ = open again. The $12\\,\\mathrm{V}$ has $+$ at the **bottom**. KCL at the top: $-3\\mathrm{m}+\\frac{v}{2\\mathrm{k}}+\\frac{v+12}{8\\mathrm{k}}=0\\Rightarrow v_f=2.4\\,\\mathrm{V}$.\n5. **New $\\tau$:** sources off, $R_{Th}=2\\mathrm{k}\\parallel 8\\mathrm{k}=1.6\\,\\mathrm{k\\Omega}$, $\\tau_2=8\\,\\mu\\mathrm{s}$.\n6. **§6 Write it with $t_0=3\\,\\mu\\mathrm{s}$:** $v_o=2.4+(1.555-2.4)e^{-(t-3\\mu)/8\\mu}$.\n- $\\boxed{v_o=2.4-0.845\\,e^{-125\\,000(t-3\\,\\mu\\mathrm{s})}\\,\\mathrm{V},\\ t\\ge 3\\,\\mu\\mathrm{s}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "v2",
+    "title": "Worked · Second-Order RLC (§7)",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "B4",
+        "title": "P8.45 · Series, no source, over",
+        "md": "Closed a long time, opens at $t=0$. Find $i_o(t)$, then $v_o(t)$.\n```schematic\nV1 0,4 -> 0,0 \"$120\\,\\mathrm{V}$\"\nR1 0,4 -> 3,4 \"$3\\,\\mathrm{k\\Omega}$\"\nS1 3,4 -> 6,4 \"$t=0$\" state=closed action=open\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o$\"\nL1 6,2 -> 6,0 \"$1\\,\\mathrm{H}$\"\nwire 6,4 -> 9,4\nC1 9,4 -> 9,0 \"$250\\,\\mathrm{nF}$\" v=\"$v_o$\" flip\nwire 9,0 -> 0,0\nground 0,0\n```\n1. **§7 BEFORE:** $L$ = wire, $C$ = open. $i_o(0)=\\frac{120}{3\\mathrm{k}+5\\mathrm{k}}=15\\,\\mathrm{mA}$. $v_o(0)=120\\cdot\\frac{5}{8}=75\\,\\mathrm{V}$.\n2. **§7 SHAPE:** after the switch, $5\\,\\mathrm{k}$, $L$, $C$ make one loop: **series**. $\\omega_0=\\frac{1}{\\sqrt{1(250\\mathrm{n})}}=2000$, $\\alpha=\\frac{5000}{2(1)}=2500$ → **Over**.\n3. **§7 CHOOSE:** series, no source → $x=i_o$, $x_f=0$. (The current is the one thing all three share.)\n4. **§7 START:** $i_o(0^+)=15\\,\\mathrm{mA}$. Slope $=\\frac{v_L(0^+)}{L}$. KVL round the loop: $v_L=v_o-5000\\,i_o=75-75=0$, so slope $=0$.\n5. **§7 GENERAL:** $s=-2500\\pm\\sqrt{2500^2-2000^2}=-1000,\\,-4000$.\n6. **§7 CONSTANTS:** $A_1+A_2=15\\,\\mathrm{m}$, $\\;-1000A_1-4000A_2=0\\Rightarrow A_1=20\\,\\mathrm{m},\\ A_2=-5\\,\\mathrm{m}$.\n7. **§7 OTHER VARIABLE:** same KVL: $v_o=5000\\,i_o+L\\frac{di_o}{dt}$. Check: $v_o(0)=80-5=75$ ✓.\n- $\\boxed{i_o=20e^{-1000t}-5e^{-4000t}\\,\\mathrm{mA},\\ \\ v_o=80e^{-1000t}-5e^{-4000t}\\,\\mathrm{V}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "B6",
+        "title": "P8.27 · Parallel step, charged C (Norton first)",
+        "md": "Open a long time, closes at $t=0$. Find $i_o(t)$.\n```schematic\nV1 0,3 -> 0,0 \"$30\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$800\\,\\Omega$\"\nC1 3,3 -> 3,0 \"$6.25\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nS1 3,3 -> 6,3 \"$t=0$\" action=close\nL1 6,3 -> 6,0 \"$25\\,\\mathrm{H}$\" i=\"$i_o$\" v=\"$v_o$\"\nwire 6,0 -> 0,0\nground 0,0\n```\n1. **§7 BEFORE:** switch open. $C$ = open, no current, so $v_C(0)=30\\,\\mathrm{V}$. $L$ is cut off: $i_o(0)=0$.\n2. **Norton (§4):** after the switch, $R$, $C$, $L$ all sit between the top wire and ground, but the $800\\,\\Omega$ is in **series** with the $30\\,\\mathrm{V}$. Swap it: $\\frac{30}{800}=37.5\\,\\mathrm{mA}$ in parallel with $800\\,\\Omega$. Now it's a plain parallel RLC.\n3. **§7 SHAPE:** $\\omega_0=\\frac{1}{\\sqrt{25(6.25\\mu)}}=80$, $\\alpha=\\frac{1}{2(800)(6.25\\mu)}=100$ → **Over**.\n4. **§7 CHOOSE:** parallel **with** source → $x=i_o$ (the $L$ current), $x_f=37.5\\,\\mathrm{mA}$ ($L$ = wire at the end, it takes all of $I_N$).\n5. **§7 START:** $i_o(0^+)=0$. Slope $=\\frac{v_C(0^+)}{L}=\\frac{30}{25}=1.2\\,\\mathrm{A/s}$ ($L$ and $C$ share the same voltage).\n6. **§7 GENERAL:** $s=-100\\pm\\sqrt{100^2-80^2}=-40,\\,-160$.\n7. **§7 CONSTANTS:** $A_1+A_2=0-0.0375$, $\\;-40A_1-160A_2=1.2\\Rightarrow A_1=-40\\,\\mathrm{m},\\ A_2=2.5\\,\\mathrm{m}$.\n- $\\boxed{i_o=37.5-40e^{-40t}+2.5e^{-160t}\\,\\mathrm{mA}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "v3",
+    "title": "Worked · AC Circuits (§10)",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "B7",
+        "title": "P9.26 · AC current divider",
+        "md": "$i_s=0.2\\cos 5000t\\,\\mathrm{A}$. Find $v_o(t)$ across the $240\\,\\Omega$.\n```schematic\nI1 0,0 -> 0,3 \"$0.2\\angle 0^\\circ$\"\nwire 0,3 -> 3.5,3\nR1 3.5,3 -> 3.5,1.5 \"$240\\,\\Omega$\" v=\"$v_o$\" i=\"$\\mathbf{I}_1$\"\nC1 3.5,1.5 -> 3.5,0 \"$-j80\\,\\Omega$\"\nwire 3.5,3 -> 7,3\nR2 7,3 -> 7,1.5 \"$80\\,\\Omega$\"\nL1 7,1.5 -> 7,0 \"$j240\\,\\Omega$\"\nwire 7,0 -> 0,0\nground 0,0\n```\n1. **§10 Phasors:** already $+\\cos$: $\\mathbf{I}_s=0.2\\angle 0^\\circ$.\n2. **§10 Impedances:** given. Branch 1: $Z_1=240-j80$. Branch 2: $Z_2=80+j240$.\n3. **§10 Solve like DC:** current divider, the **other** branch on top (§9):\n$$\\mathbf{I}_1=0.2\\cdot\\frac{80+j240}{(240-j80)+(80+j240)}=0.2\\cdot\\frac{80+j240}{320+j160}$$\n   Divide: $\\frac{80+j240}{320+j160}=0.5+j0.5$. So $\\mathbf{I}_1=0.1+j0.1=0.1414\\angle 45^\\circ\\,\\mathrm{A}$.\n   Ohm: $\\mathbf{V}_o=240\\,\\mathbf{I}_1=24+j24=33.94\\angle 45^\\circ\\,\\mathrm{V}$.\n4. **§10 Back to time:** $\\boxed{v_o=33.94\\cos(5000t+45^\\circ)\\,\\mathrm{V}}$",
+        "core": true
+      }
+    ]
+  },
+  {
+    "id": "v4",
+    "title": "Worked · AC Power (§12)",
+    "core": true,
+    "items": [
+      {
+        "kind": "ex",
+        "tag": "B9",
+        "title": "P10.17 · One load: P, Q, |S|, pf",
+        "md": "$v=90\\cos 2500t\\,\\mathrm{V}$ across $1350\\,\\Omega$ in parallel with $405\\,\\mathrm{mH}$. Find $P$, $Q$, $\\lvert S\\rvert$, pf.\n```schematic\nV1 0,2 -> 0,0 \"$90\\cos 2500t$\"\nwire 0,2 -> 3,2\nR1 3,2 -> 3,0 \"$1350\\,\\Omega$\"\nwire 3,2 -> 5.5,2\nL1 5.5,2 -> 5.5,0 \"$405\\,\\mathrm{mH}$\"\nwire 5.5,0 -> 0,0\nground 0,0\n```\n1. **§12 Step 1:** written $V_m\\cos$, no \"rms\" → **peak**. Keep the ½.\n2. **§12 Step 2 ($Z$ and its $V$ row):** both parts see the full $90\\,\\mathrm{V}$, so do each one alone.\n   - $R$: only $P$. $\\;P=\\frac12\\cdot\\frac{90^2}{1350}=3\\,\\mathrm{W}$.\n   - $L$: $X_L=2500(0.405)=1012.5\\,\\Omega$. $\\;Q=\\frac12\\cdot\\frac{90^2}{1012.5}=4\\,\\mathrm{VAR}$.\n3. **§12 Step 3:** it's an $L$, so $Q$ is $+$ → **lagging**.\n4. **§12 Step 4:** add: $S=3+j4\\,\\mathrm{VA}$. $\\lvert S\\rvert=\\sqrt{3^2+4^2}=5\\,\\mathrm{VA}$.\n5. **§12 Step 5:** $\\text{pf}=\\frac{P}{\\lvert S\\rvert}=\\frac35$.\n- $\\boxed{P=3\\,\\mathrm{W},\\ Q=4\\,\\mathrm{VAR},\\ \\lvert S\\rvert=5\\,\\mathrm{VA},\\ \\text{pf}=0.6\\text{ lag}}$",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "B10",
+        "title": "P10.32(a) · Source voltage behind a feeder",
+        "md": "A load takes $24+j7\\,\\mathrm{kVA}$ at $125\\angle 0^\\circ\\,\\mathrm{V}$ rms through a line of $6+j48\\,\\mathrm{m\\Omega}$. Find $\\lvert\\mathbf{V}_s\\rvert$.\n```schematic\nV1 0,2 -> 0,0 \"$\\mathbf{V}_s$\"\nR1 0,2 -> 3.5,2 \"$6+j48\\,\\mathrm{m\\Omega}$\" i=\"$\\mathbf{I}$\"\nX1 3.5,2 -> 3.5,0 \"$24+j7\\,\\mathrm{kVA}$\" v=\"$125\\angle 0^\\circ$\"\nwire 3.5,0 -> 0,0\nground 0,0\n```\n1. **§12 Step 1:** says rms → no ½.\n2. **§12 Steps 2–4:** $S$ is handed to you: $S=24\\,000+j7000$ ($Q>0$, lagging). Only one load, nothing to add.\n3. **§12 Step 5 (line current):** $\\mathbf{I}=\\left(\\frac{S}{\\mathbf{V}}\\right)^*=\\left(\\frac{24\\,000+j7000}{125}\\right)^*=192-j56\\,\\mathrm{A}$. Conjugate flips the $j$.\n4. **§12 Step 5 (source voltage):** drop on the line: $(0.006+j0.048)(192-j56)=3.84+j8.88\\,\\mathrm{V}$.\n   $\\mathbf{V}_s=\\mathbf{V}_L+Z_{\\text{line}}\\mathbf{I}=125+3.84+j8.88=128.84+j8.88$.\n- $\\boxed{\\lvert\\mathbf{V}_s\\rvert=129.1\\,\\mathrm{V}\\text{ rms}}$\n- Trap: don't add sizes ($125+\\lvert\\text{drop}\\rvert$). Add the phasors, then take the size.",
+        "core": true
+      },
+      {
+        "kind": "ex",
+        "tag": "B12",
+        "title": "P10.45 · Max power, dependent source (rms)",
+        "md": "Find the $Z_L$ that takes the most average power, and that power.\n```schematic\nV1 0,3 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$5\\,\\Omega$\"\nC1 2,3 -> 4,3 \"$-j10\\,\\Omega$\"\nG1 4,0 -> 4,3 \"$\\mathbf{V}_\\sigma / 5$\"\nR2 4,3 -> 7,3 \"$10\\,\\Omega$\"\nL1 7,0 -> 7,3 \"$j5\\,\\Omega$\" v=\"$\\mathbf{V}_\\sigma$\"\nwire 7,3 -> 10,3\nX1 10,3 -> 10,0 \"$Z_L$\" flip\nwire 10,0 -> 0,0\nlabel 4,3 \"$1$\" above\nlabel 7,3 \"$2$\" above\nground 0,0\n```\n1. **§12 Step 1:** says rms → Max power row with $4R_{Th}$.\n2. **Thévenin case B (§4, §10):** a dependent source is in there, so open, then short. Never turn it off.\n3. **Open ($Z_L$ out):** $\\mathbf{V}_\\sigma$ has $+$ at the bottom, so $\\mathbf{V}_\\sigma=-\\mathbf{V}_2$.\n   Node 2: $\\frac{\\mathbf{V}_1-\\mathbf{V}_2}{10}=\\frac{\\mathbf{V}_2}{j5}\\Rightarrow\\mathbf{V}_1=(1-j2)\\mathbf{V}_2$.\n   Node 1: $\\frac{250-\\mathbf{V}_1}{5-j10}-\\frac{\\mathbf{V}_2}{5}=\\frac{\\mathbf{V}_2}{j5}\\Rightarrow 250-\\mathbf{V}_1=(-1-j3)\\mathbf{V}_2\\Rightarrow 250=-j5\\mathbf{V}_2$.\n   So $\\mathbf{V}_{Th}=\\mathbf{V}_2=j50\\,\\mathrm{V}$.\n4. **Short:** $\\mathbf{V}_2=0$, so $\\mathbf{V}_\\sigma=0$ and the dependent source is $0$. $\\mathbf{I}_{sc}=\\frac{250}{5-j10+10}=11.54+j7.69\\,\\mathrm{A}$.\n5. **$Z_{Th}$:** $\\frac{j50}{11.54+j7.69}=2+j3\\,\\Omega$. **Load:** $Z_L=Z_{Th}^*=2-j3\\,\\Omega$ (the $j$ parts cancel).\n6. **Power:** rms, so $4R$, not $8R$: $P_{\\max}=\\frac{\\lvert j50\\rvert^2}{4(2)}$.\n- $\\boxed{Z_L=2-j3\\,\\Omega,\\ \\ P_{\\max}=312.5\\,\\mathrm{W}}$",
+        "core": true
+      }
+    ]
+  }
+];
+export const SHEET_COLUMNS3: string[][] = [["w1", "A1", "A2", "w2", "A3"], ["w3", "A4", "A5", "w4", "A6"], ["A7", "A8", "A9"]];
+export const SHEET_COLUMNS4: string[][] = [["v1", "B1", "B2", "B3"], ["v2", "B4", "B6", "v3", "B7"], ["v4", "B9", "B10", "B12"]];
