@@ -49,7 +49,7 @@ const { chromium } = require(process.argv[2]);
   await page.waitForSelector('.paper-sheet[data-side="4"] .paper-col', { timeout: 30000 });
   await page.waitForTimeout(1500);
   await page.emulateMedia({ media: 'print' });
-  await page.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: out, printBackground: true, preferCSSPageSize: true });
   await browser.close();
 })().catch((e) => { console.error('SHEET_PDF_ERROR ' + (e && e.stack || e)); process.exit(1); });
 """
@@ -96,17 +96,12 @@ def two_up():
         raise SystemExit(f"build_sheet_pdf: expected 4 sheet pages, got {src.page_count}. Check the sheet fits each page.")
     inch = 72
     sheet_w, sheet_h = 11 * inch, 8.5 * inch
-    scale = 0.62  # a bit under half size, so the outer edges clear a printer's ~0.25 in dead zone
-    w, h = 8.5 * inch * scale, 11 * inch * scale
-    gap = sheet_w - 2 * w - 2 * 0.12 * inch
-    top = (sheet_h - h) / 2
     out = fitz.open()
     for first in (0, 2):
         page = out.new_page(width=sheet_w, height=sheet_h)
-        left = fitz.Rect(0.12 * inch, top, 0.12 * inch + w, top + h)
-        right = fitz.Rect(left.x1 + gap, top, left.x1 + gap + w, top + h)
-        page.show_pdf_page(left, src, first)
-        page.show_pdf_page(right, src, first + 1)
+        # Each sheet page is already half-sheet shaped, with its own margins, so the halves meet with no gap.
+        page.show_pdf_page(fitz.Rect(0, 0, sheet_w / 2, sheet_h), src, first)
+        page.show_pdf_page(fitz.Rect(sheet_w / 2, 0, sheet_w, sheet_h), src, first + 1)
     # Ask the printer for two-sided, flipped on the short edge (right for landscape), at 100% size.
     cat = out.pdf_catalog()
     out.xref_set_key(cat, "ViewerPreferences", "<</Duplex/DuplexFlipShortEdge/PrintScaling/None/NumCopies 1>>")

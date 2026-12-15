@@ -35,10 +35,43 @@ function cleanTex(s: string): string {
     .replace(/\\alpha/g, "α")
     .replace(/\\omega/g, "ω")
     .replace(/\\parallel/g, "∥")
+    .replace(/\\sigma/g, "σ")
+    .replace(/\\theta/g, "θ")
+    .replace(/\\(cos|sin)\b/g, "$1")
+    .replace(/\\(?:mathbf|boldsymbol|mathit|textbf)\{([^}]+)\}/g, "$1")
     .replace(/\\text\{([^}]+)\}/g, "$1")
-    .replace(/_\{([^}]+)\}/g, "_$1")
+    .replace(/\\([{}])/g, "$1")
+    .replace(/\\[ ;:!]/g, " ")
+    .replace(/_\{([^}]+)\}/g, "\u0001$1\u0002")
+    .replace(/_([A-Za-z0-9Ͱ-Ͽ])/g, "\u0001$1\u0002")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** Label text with real subscripts: "R\u0001Th\u0002" draws R with a small, lowered "Th". */
+function sub(text: string | undefined) {
+  if (!text || !text.includes("\u0001")) return text;
+  let lowered = false;
+  return text.split(/(\u0001[^\u0002]*\u0002)/).map((part, k) => {
+    if (part.startsWith("\u0001")) {
+      lowered = true;
+      return (
+        <tspan key={k} dy="0.3em" fontSize="75%">
+          {part.slice(1, -1)}
+        </tspan>
+      );
+    }
+    if (!part) return null;
+    const back = lowered;
+    lowered = false;
+    return back ? (
+      <tspan key={k} dy="-0.3em">
+        {part}
+      </tspan>
+    ) : (
+      part
+    );
+  });
 }
 
 function parseSchematic(source: string) {
@@ -215,7 +248,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
           tag = tag ? `SW ${tag}${act ? ` ${act}` : ""}` : `SW${act ? ` ${act}` : ""}`;
         }
 
-        const boxW = Math.max(24, tag.length * 5.2 + 7);
+        const boxW = Math.max(24, tag.replace(/[\u0001\u0002]/g, "").length * 5.2 + 7);
         const boxH = 14.5;
 
         // Polarity markers for V/E sources: + near (x1,y1), - near (x2,y2)
@@ -251,7 +284,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
               fill="#000"
               fontFamily="system-ui, -apple-system, sans-serif"
             >
-              {tag}
+              {sub(tag)}
             </text>
             {isSourceV && (
               <>
@@ -287,7 +320,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
                 fontStyle="italic"
                 fill="#111"
               >
-                {e.i ? `${e.i}${dirArrow(e.x1, e.y1, e.x2, e.y2)}` : `${e.iRev}${dirArrow(e.x2, e.y2, e.x1, e.y1)}`}
+                {sub(e.i ? `${e.i}${dirArrow(e.x1, e.y1, e.x2, e.y2)}` : `${e.iRev}${dirArrow(e.x2, e.y2, e.x1, e.y1)}`)}
               </text>
             )}
             {vLabel && (
@@ -301,7 +334,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
                   fontStyle="italic"
                   fill="#111"
                 >
-                  {vLabel}
+                  {sub(vLabel)}
                 </text>
                 {!horiz && (
                   <>
@@ -344,7 +377,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
           fontWeight={800}
           fill="#000"
         >
-          {l.text}
+          {sub(l.text)}
         </text>
       ))}
 
@@ -354,7 +387,7 @@ export const CompactCircuit = memo(function CompactCircuit({ source }: { source:
           <circle cx={mapX(t.x)} cy={mapY(t.y)} r={2.4} fill="#fff" stroke="#111" strokeWidth={1.1} />
           {t.text && (
             <text x={mapX(t.x) + 5.5} y={mapY(t.y) + 3} fontSize={8.8} fontWeight={800} fill="#000">
-              {t.text}
+              {sub(t.text)}
             </text>
           )}
         </g>

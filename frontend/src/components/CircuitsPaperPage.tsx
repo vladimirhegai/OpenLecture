@@ -155,7 +155,7 @@ export function CircuitsPaperPage() {
       <header className="paper-toolbar">
         <div className="paper-toolbar-left">
           <strong>ELEC 221 Final Formula Sheet</strong>
-          <span className="paper-meta">US Letter (8.5″ × 11″) · 0.25″ printer margin · Monochrome</span>
+          <span className="paper-meta">Prints 2 pages per side of one Letter sheet · Monochrome</span>
         </div>
         <div className="paper-toolbar-mid">
           <span className={`paper-fill${fill1 && fill1 > 100 ? " is-over" : ""}`}>

@@ -4532,16 +4532,23 @@ a.note-link {
   transform-origin: top center;
 }
 
-/* Exact US Letter paper: 8.5in x 11in (816px x 1056px at 96dpi) with 0.25in visible printer margin */
+/* Each page is half of a landscape Letter sheet, drawn at 1/0.647 size: 8.5in x 13.14in here
+   prints as exactly 5.5in x 8.5in in the 2-up PDF. Outer padding clears the printer's dead zone
+   (0.34in -> 0.22in on paper); the inner edge, where two pages meet, stays thin. */
 .paper-sheet {
   width: 8.5in;
-  height: 11in;
-  padding: 0.25in;
+  height: 13.136in;
+  padding: 0.34in 0.12in 0.34in 0.34in;
   box-sizing: border-box;
   background: #ffffff;
   color: #111111;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
   position: relative;
+}
+
+.paper-sheet[data-side="2"],
+.paper-sheet[data-side="4"] {
+  padding: 0.34in 0.34in 0.34in 0.12in;
 }
 
 .paper-printable {
@@ -4579,12 +4586,12 @@ a.note-link {
   column-count: 3;
   column-gap: 8px;
   column-rule: 0.5px solid #cccccc;
-  font-size: 7.1pt;
+  font-size: 8.1pt;
   line-height: 1.22;
 }
 
 .paper-cols.side2-cols {
-  font-size: 7.4pt;
+  font-size: 8.2pt;
 }
 
 /* Pages 1-2: tighter gaps between cards so the text can be a size bigger. */
@@ -4613,13 +4620,17 @@ a.note-link {
 /* Pages 3-4: worked examples, a bit roomier, with slightly bigger circuits. */
 .paper-cols.worked-cols {
   column-count: auto;
-  font-size: 7.2pt;
+  font-size: 8.2pt;
   line-height: 1.24;
 }
 
 .paper-cols.worked-cols .compact-circuit {
-  max-height: 62px;
+  max-height: 70px;
   margin: 2.5px auto;
+}
+
+.paper-cols.side3-cols {
+  font-size: 8.4pt;
 }
 
 /* Fixed layout: each column lists its own cards, so no card is split between columns. */
@@ -4704,7 +4715,7 @@ a.note-link {
 }
 
 .paper-cols .compact-circuit {
-  max-height: 46px;
+  max-height: 52px;
   width: auto;
   margin: 1.5px auto;
 }
@@ -4744,7 +4755,7 @@ a.note-link {
 
 @media print {
   @page {
-    size: letter portrait;
+    size: 8.5in 13.136in;
     margin: 0;
   }
   html,
