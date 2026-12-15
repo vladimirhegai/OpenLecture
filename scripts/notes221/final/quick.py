@@ -142,6 +142,52 @@ VR11 = I5 * 30; VL11 = I5 * 40j
 assert near(abs(VR11), 83.205) and near(ang(VR11), -33.69) and near(abs(VL11), 110.94) and near(ang(VL11), 56.31)
 assert near(VR11 + VL11 + Vc5, 100)
 
+def phasor_graphs():
+    """Two to-scale phasor pictures for Q11 (coordinates come from the checked phasors)."""
+    f = lambda z: (round(z.real, 2), round(z.imag, 2))
+    i_dir = I5 / abs(I5) * 30          # I has its own unit (A): draw it 30 long, only its angle matters
+    ix, iy = f(i_dir); rx, ry = f(VR11); lx, ly = f(VL11); cx, cy = f(Vc5)
+    t1x, t1y = f(VR11 + VL11)          # tip of V_R + V_L
+    r = lambda v: round(v, 1)
+    # V_C runs back along V_L's own line, so draw it 5 units to the side (along I) to keep both visible
+    sh = I5 / abs(I5) * 5
+    ox, oy = f(VR11 + VL11 + sh); ex_, ey = f(100 + sh)
+    assert near(VR11 + VL11 + Vc5, 100) and near(abs(VL11 + Vc5), 55.47)
+    g1 = f"""```graph
+title "Steps 1–2: every phasor drawn from the origin"
+x -45 125 label="Re"
+y -65 105 label="Im"
+equal
+arrow "{ix}" "{iy}" label="$\\mathbf{{I}}$ (only its direction matters)" color=0 dash
+arrow "{rx}" "{ry}" label="$\\mathbf{{V}}_R=83.2\\angle -33.7^\\circ$ (along $\\mathbf{{I}}$)" color=1
+arrow "{lx}" "{ly}" label="$\\mathbf{{V}}_L=110.9\\angle 56.3^\\circ$ ($90^\\circ$ ahead of $\\mathbf{{I}}$)" color=2
+arrow "{cx}" "{cy}" label="$\\mathbf{{V}}_C=55.5\\angle -123.7^\\circ$ ($90^\\circ$ behind $\\mathbf{{I}}$)" color=3
+text "{r(rx + 6)}" "{r(ry - 4)}" "$\\mathbf{{V}}_R$"
+text "{r(lx + 8)}" "{r(ly + 4)}" "$\\mathbf{{V}}_L$"
+text "{r(cx - 9)}" "{r(cy - 4)}" "$\\mathbf{{V}}_C$"
+text "{r(ix + 4)}" "{r(iy + 7)}" "$\\mathbf{{I}}$"
+caption "$\\mathbf{{V}}_L$ and $\\mathbf{{V}}_C$ sit on one straight line through the origin, pointing opposite ways. Both are at right angles to $\\mathbf{{I}}$."
+```"""
+    g2 = f"""```graph
+title "Step 3: tip-to-tail, they land on $\\mathbf{{V}}_s$"
+x -10 140 label="Re"
+y -60 60 label="Im"
+equal
+arrow "{rx}" "{ry}" label="1. $\\mathbf{{V}}_R$ from the origin" color=1
+arrow "{t1x}" "{t1y}" x0="{rx}" y0="{ry}" label="2. $\\mathbf{{V}}_L$ starts at $\\mathbf{{V}}_R$'s tip" color=2
+arrow "{ex_}" "{ey}" x0="{ox}" y0="{oy}" label="3. $\\mathbf{{V}}_C$ starts at $\\mathbf{{V}}_L$'s tip and runs back down the same line" color=3
+arrow "100" "0" label="$\\mathbf{{V}}_s=100\\angle 0^\\circ$ (origin to the last tip)" color=4
+text "{r(rx / 2 - 8)}" "{r(ry / 2 - 6)}" "$\\mathbf{{V}}_R$"
+text "{r(rx + (t1x - rx) * 0.3 - 9)}" "{r(ry + (t1y - ry) * 0.3 + 3)}" "$\\mathbf{{V}}_L$"
+text "{r((t1x + 100) / 2 + 13)}" "{r(t1y / 2 - 4)}" "$\\mathbf{{V}}_C$"
+text "50" "6" "$\\mathbf{{V}}_s$"
+caption "$\\mathbf{{V}}_C$ really lies right on top of $\\mathbf{{V}}_L$'s line. It's nudged sideways here so you can see both. It cancels the top half of $\\mathbf{{V}}_L$ and ends at $100\\angle 0^\\circ$. The arrows make a closed loop with $\\mathbf{{V}}_s$: that's KVL drawn as arrows."
+```"""
+    return g1, g2
+
+
+G11A, G11B = phasor_graphs()
+
 # ---------------------------------------------------------------- the note
 P('''
 **How to use this:** set a timer for each problem. Keep the formula sheet open beside you and **say which sheet step you're on** as you write it, like on the exam. Then open the solution and check your steps, not just the answer.
@@ -370,7 +416,13 @@ Sketch $\mathbf{I}$, $\mathbf{V}_R$, $\mathbf{V}_L$, $\mathbf{V}_C$, and show th
    - $R$: **in phase** with $\mathbf{I}$. $\mathbf{V}_R=30\mathbf{I}=83.2\angle -33.69^\circ$. Same direction as $\mathbf{I}$.
    - $L$: $\mathbf{V}_L$ **leads** $\mathbf{I}$ by $90^\circ$ (turn counter-clockwise). $\mathbf{V}_L=110.9\angle 56.31^\circ$.
    - $C$: $\mathbf{V}_C$ **lags** $\mathbf{I}$ by $90^\circ$ (turn clockwise). $\mathbf{V}_C=55.5\angle -123.69^\circ$.
+
+''' + G11A + r'''
+
 3. **§11 tip-to-tail (KVL):** draw $\mathbf{V}_R$ from the origin. Put $\mathbf{V}_L$'s tail at $\mathbf{V}_R$'s tip, then $\mathbf{V}_C$'s tail at $\mathbf{V}_L$'s tip. The last tip lands on $100\angle 0^\circ$: that's $\mathbf{V}_s$.
+
+''' + G11B + r'''
+
 4. **Check:** $\mathbf{V}_L$ and $\mathbf{V}_C$ point exactly opposite ($180^\circ$ apart), so together they're just $110.9-55.5=55.5$ along $\mathbf{V}_L$'s direction. That's why the circuit acts inductive overall.
 
 What the exam can ask: "draw the phasor diagram" means exactly this. Mark each arrow with its length and angle, and make the right angles look right.
