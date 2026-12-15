@@ -1,7 +1,7 @@
 import { Move, Printer, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { filterSections, SectionsContent } from "./CircuitsSheet";
-import { SHEET_SIDE1, SHEET_SIDE2 } from "./circuitsSheetData";
+import { SHEET_COLUMNS1, SHEET_COLUMNS2, SHEET_SIDE1, SHEET_SIDE2 } from "./circuitsSheetData";
 
 type Offset = { x: number; y: number };
 type Offsets = Record<string, Offset>;
@@ -209,8 +209,8 @@ export function CircuitsPaperPage() {
                 <span>ELEC 221 FINAL · SIDE 1: DC → RLC</span>
                 <span>Δ–Y · NODE/MESH · THÉVENIN · L &amp; C · RL/RC · RLC</span>
               </div>
-              <div className="paper-cols side1-cols" ref={content1Ref}>
-                <SectionsContent sections={side1} wrapCard={wrapCard} />
+              <div className="paper-cols side1-cols is-fixed" ref={content1Ref}>
+                <SectionsContent sections={side1} wrapCard={wrapCard} columns={SHEET_COLUMNS1} />
               </div>
             </div>
           </div>
@@ -220,10 +220,10 @@ export function CircuitsPaperPage() {
             <div className="paper-printable" ref={page2InnerRef}>
               <div className="paper-page-hdr">
                 <span>ELEC 221 FINAL · SIDE 2: AC</span>
-                <span>PHASORS · IMPEDANCE · AC ANALYSIS · PHASOR DIAGRAMS · POWER</span>
+                <span>PHASORS · IMPEDANCE · AC ANALYSIS · POWER</span>
               </div>
-              <div className="paper-cols side2-cols" ref={content2Ref}>
-                <SectionsContent sections={side2} wrapCard={wrapCard} />
+              <div className="paper-cols side2-cols is-fixed" ref={content2Ref}>
+                <SectionsContent sections={side2} wrapCard={wrapCard} columns={SHEET_COLUMNS2} />
               </div>
             </div>
           </div>

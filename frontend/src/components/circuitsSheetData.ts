@@ -56,7 +56,7 @@ export const SHEET_SIDE1: SheetSection[] = [
       },
       {
         "kind": "md",
-        "md": "All equal: $R_Y = R_\\Delta/3$. Works the same with $Z$ in AC.\n\n```schematic\nR1 0,2 -> 2,2 \"$R_1$\"\nR2 2,2 -> 4,3 \"$R_2$\"\nR3 2,2 -> 4,1 \"$R_3$\"\nlabel 0,2 \"$a$\" left\nlabel 4,3 \"$b$\" right\nlabel 4,1 \"$c$\" right\nRa 7,3 -> 7,1 \"$R_a$\"\nRb 5,2 -> 7,1 \"$R_b$\"\nRc 5,2 -> 7,3 \"$R_c$\"\nlabel 5,2 \"$a$\" left\nlabel 7,3 \"$b$\" right\nlabel 7,1 \"$c$\" right\n```",
+        "md": "```schematic\nR1 0,2 -> 2,2 \"$R_1$\"\nR2 2,2 -> 4,3 \"$R_2$\"\nR3 2,2 -> 4,1 \"$R_3$\"\nlabel 0,2 \"$a$\" left\nlabel 4,3 \"$b$\" right\nlabel 4,1 \"$c$\" right\nRa 7,3 -> 7,1 \"$R_a$\"\nRb 5,2 -> 7,1 \"$R_b$\"\nRc 5,2 -> 7,3 \"$R_c$\"\nlabel 5,2 \"$a$\" left\nlabel 7,3 \"$b$\" right\nlabel 7,1 \"$c$\" right\n```",
         "core": true
       }
     ]
@@ -261,26 +261,12 @@ export const SHEET_SIDE2: SheetSection[] = [
   },
   {
     "id": "s11",
-    "title": "11 · Phasor Diagrams",
+    "title": "11 · Phasor Pictures",
     "core": true,
     "items": [
       {
         "kind": "md",
-        "md": "A phasor diagram is just KVL or KCL drawn as arrows. Each phasor $M\\angle\\theta$ is an arrow of length $M$ at angle $\\theta$.\n\n1. **Pick the reference ($0^\\circ$):** series circuit → $\\mathbf{I}$ (it's shared). Parallel → $\\mathbf{V}$ (it's shared).\n2. **Draw each element** relative to its current:\n   - $\\mathbf{V}_R$ points the **same way** as $\\mathbf{I}$.\n   - $\\mathbf{V}_L$ is $90^\\circ$ **ahead** of $\\mathbf{I}$ (turn counter-clockwise).\n   - $\\mathbf{V}_C$ is $90^\\circ$ **behind** $\\mathbf{I}$ (turn clockwise).\n3. **Add tip to tail.** The arrow from the first tail to the last tip is the sum (e.g. $\\mathbf{V}_s$).\n\n**What they ask:**\n- \"Find $\\mathbf{V}_s$\": add the line drop to the load voltage, $\\mathbf{V}_s=\\mathbf{V}_L+Z_{\\text{line}}\\mathbf{I}$.\n- \"What does a parallel $C$ do?\": $\\mathbf{I}_C$ points opposite $\\mathbf{I}_L$, so the line current gets smaller.\n- Bridge where $R$ sweeps $0\\to\\infty$: the tip moves on a semicircle, so $|\\mathbf{V}_o|$ stays $\\frac{1}{2}|\\mathbf{V}_s|$ and only the angle changes.",
-        "core": true
-      },
-      {
-        "kind": "ex",
-        "tag": "11a",
-        "title": "Series RL: the right triangle",
-        "md": "- $100\\angle 0^\\circ\\,\\mathrm{V}$ across $30\\,\\Omega$ in series with $j40\\,\\Omega$.\n1. $\\mathbf{I}=\\frac{100}{30+j40}=2\\angle -53.13^\\circ$.\n2. $\\mathbf{V}_R=30\\mathbf{I}=60\\angle -53.13^\\circ$ (along $\\mathbf{I}$). $\\;\\mathbf{V}_L=j40\\mathbf{I}=80\\angle 36.87^\\circ$ ($90^\\circ$ ahead).\n3. Tip to tail, $60$ and $80$ at right angles close on $\\mathbf{V}_s=100\\angle 0^\\circ$: a 60-80-100 triangle.",
-        "core": true
-      },
-      {
-        "kind": "ex",
-        "tag": "11b",
-        "title": "Line + load + parallel C (P9.85)",
-        "md": "- Line $0.2+j1.6\\,\\Omega$ feeds $22\\,\\Omega\\parallel j22\\,\\Omega$ held at $\\mathbf{V}_L=440\\angle 0^\\circ$.\n1. **Without C:** $\\mathbf{I}=\\frac{440}{22}+\\frac{440}{j22}=20-j20\\,\\mathrm{A}$. Line drop $(0.2+j1.6)\\mathbf{I}=36+j28$. $\\;\\mathbf{V}_s=476+j28=\\boxed{476.8\\angle 3.37^\\circ\\,\\mathrm{V}}$.\n2. **Add $-j22$ across the load:** $\\mathbf{I}_C=+j20$ cancels the $-j20$, so $\\mathbf{I}=20\\angle 0^\\circ$. Drop $=4+j32$, $\\;\\mathbf{V}_s=\\boxed{445.2\\angle 4.12^\\circ\\,\\mathrm{V}}$.\n- On the diagram: $\\mathbf{I}_C$ points straight up, $\\mathbf{I}_L$ straight down. They cancel, so the line current shrinks to just $\\mathbf{I}_R$.",
+        "md": "Each phasor $M\\angle\\theta$ is an arrow: length $M$, angle $\\theta$. Draw each voltage against the current $\\mathbf{I}$ through that element:\n- $\\mathbf{V}_R$ points the **same way** as $\\mathbf{I}$.\n- $\\mathbf{V}_L$ is $90^\\circ$ **ahead** of $\\mathbf{I}$ (turn counter-clockwise).\n- $\\mathbf{V}_C$ is $90^\\circ$ **behind** $\\mathbf{I}$ (turn clockwise).\n\nAdding phasors = putting arrows **tip to tail**. That's just KVL drawn out.",
         "core": true
       }
     ]
@@ -292,7 +278,7 @@ export const SHEET_SIDE2: SheetSection[] = [
     "items": [
       {
         "kind": "md",
-        "md": "**First: peak or rms?** \"$V_m\\cos(\\dots)$\" is peak. \"$240\\,\\mathrm{V}$ rms\" or a wall/kVA problem is rms.\n\n$$\nS=\\tfrac{1}{2}\\mathbf{V}\\mathbf{I}^*\\ \\text{(peak)}\\qquad S=\\mathbf{V}_{\\text{rms}}\\mathbf{I}_{\\text{rms}}^*\\ \\text{(rms)}\n$$\n\n- $S=P+jQ$. $P$ in W, $Q$ in VAR, $|S|$ in VA.\n- One element: $S=|I_{\\text{rms}}|^2Z=\\frac{|V_{\\text{rms}}|^2}{Z^*}$. A resistor takes only $P$. $L$: $Q>0$. $C$: $Q<0$.\n- $\\text{pf}=\\cos(\\theta_v-\\theta_i)=\\frac{P}{|S|}$. **Lagging** = inductive = $Q>0$. **Leading** = capacitive = $Q<0$.\n- From $P$ and pf: $Q=\\pm P\\tan(\\cos^{-1}\\text{pf})$. From $|S|$ and pf: $P=|S|\\,\\text{pf}$.\n- Current from $S$: $\\mathbf{I}=(S/\\mathbf{V})^*$. Impedance from $S$: $Z=\\frac{|V|^2}{S^*}$.\n- Check: $\\sum S_{\\text{delivered}}=\\sum S_{\\text{absorbed}}$.\n\n**Loads on a line**\n1. **Each load's $S$**, then add them.\n2. **Line current:** $\\mathbf{I}=(S/\\mathbf{V})^*$.\n3. **Line loss:** $|I|^2R_{\\text{line}}$. **Source:** $\\mathbf{V}_s=\\mathbf{V}_L+Z_{\\text{line}}\\mathbf{I}$.",
+        "md": "#### 1. PEAK OR RMS? (decide this first)\n- $v=V_m\\cos(\\dots)$, or a phasor with no \"rms\" → **peak**.\n- \"$240\\,\\mathrm{V}$ rms\", wall power, loads rated in kW or kVA → **rms**.\n\n| | Peak | rms |\n|---|---|---|\n| Complex power | $S=\\tfrac12\\mathbf{V}\\mathbf{I}^*$ | $S=\\mathbf{V}\\mathbf{I}^*$ |\n| Max power | $\\frac{\\lvert V_{Th}\\rvert^2}{8R_{Th}}$ | $\\frac{\\lvert V_{Th}\\rvert^2}{4R_{Th}}$ |\n\nWhy the ½: $\\text{rms}=\\text{peak}/\\sqrt2$, and two of those $\\sqrt2$'s make a 2.\n\n#### 2. GET EACH LOAD'S $S=P+jQ$\n- $P$ (W) = real power, the part that actually heats things.\n- $Q$ (VAR) = reactive power, energy bouncing in and out of $L$ and $C$.\n- $\\lvert S\\rvert$ (VA) = apparent power. A \"$20\\,\\mathrm{kVA}$\" rating means $\\lvert S\\rvert$, not $P$.\n\nThe question hands you the load in one of these forms:\n\n| You're given | Get $S$ |\n|---|---|\n| $\\mathbf{V}$ and $\\mathbf{I}$ | make both $+\\cos$, then $S=\\mathbf{V}\\mathbf{I}^*$ |\n| $P$ and pf | $\\theta=\\cos^{-1}\\text{pf}$, $\\;Q=P\\tan\\theta$ |\n| $\\lvert S\\rvert$ and pf | $P=\\lvert S\\rvert\\,\\text{pf}$, $\\;Q=\\lvert S\\rvert\\sin\\theta$ |\n| $Z$ and its $V$ | $S=\\frac{\\lvert V\\rvert^2}{Z^*}$ |\n| $Z$ and its $I$ | $S=\\lvert I\\rvert^2Z$ |\n| just $R$, $L$ or $C$ | $R$: only $P$. $\\;L$: $+Q$. $\\;C$: $-Q$. |\n\n(Peak values? Put the ½ in front of every row.)\n\n#### 3. SIGN OF $Q$\n- **Lagging** = inductive = $Q>0$. The current is **behind** the voltage.\n- **Leading** = capacitive = $Q<0$. The current is **ahead**.\n- The pf angle is $\\theta=\\theta_v-\\theta_i$ (not $\\theta_i$ alone). $\\;\\text{pf}=\\cos\\theta=\\frac{P}{\\lvert S\\rvert}$.\n\n#### 4. ADD THE LOADS\n$S_T=S_1+S_2+\\cdots$: add the $P$'s, add the $Q$'s (keep the signs).\n\n**Never add $\\lvert S\\rvert$'s or pf's.** They're lengths and ratios, so they don't add. Get $\\text{pf}_T=P_T/\\lvert S_T\\rvert$ at the end. The sign of $Q_T$ tells you lead or lag.\n\n#### 5. WHAT THEY ASK FOR\n| They want | Use |\n|---|---|\n| Line current | $\\mathbf{I}=(S/\\mathbf{V})^*$ |\n| Load impedance | $Z=\\frac{\\lvert V\\rvert^2}{S^*}$ |\n| Line loss | $\\lvert I\\rvert^2R_{\\text{line}}$ |\n| Source voltage | $\\mathbf{V}_s=\\mathbf{V}_L+Z_{\\text{line}}\\mathbf{I}$ |\n| Source power | $S_s=S_T+\\lvert I\\rvert^2Z_{\\text{line}}$ |",
         "core": true
       },
       {
@@ -302,7 +288,7 @@ export const SHEET_SIDE2: SheetSection[] = [
           "Q_C=P(\\tan\\theta_{\\text{old}}-\\tan\\theta_{\\text{new}})",
           "C=\\frac{Q_C}{\\omega V_{\\text{rms}}^2}"
         ],
-        "n": "$C$ goes in **parallel**. $P$ stays the same, $|I|$ and the line loss drop. For pf $=1$, $Q_C$ = all of $Q$.",
+        "n": "Put a $C$ in **parallel** with the load. It supplies $-Q$, cancelling part of the load's $+Q$. $P$ doesn't change, but $\\lvert I\\rvert$ and the line loss drop. For pf $=1$: $Q_C$ = all of $Q$.",
         "refs": [],
         "core": true
       },
@@ -311,31 +297,36 @@ export const SHEET_SIDE2: SheetSection[] = [
         "k": "Max power",
         "f": [
           "Z_L=Z_{Th}^*",
-          "P_{\\max}=\\frac{|V_{Th,\\text{rms}}|^2}{4R_{Th}}=\\frac{|V_{Th,\\text{pk}}|^2}{8R_{Th}}"
+          "P_{\\max}=\\frac{|V_{Th}|^2}{4R_{Th}}\\ (\\text{rms})"
         ],
-        "n": "Same real part, flip the sign of the $j$ part.",
+        "n": "Same real part, flip the sign of the $j$ part, so the $j$ parts cancel. Find $Z_{Th}$ and $\\mathbf{V}_{Th}$ first, like §10. Peak $V_{Th}$: use $8R_{Th}$.",
         "refs": [],
+        "core": true
+      },
+      {
+        "kind": "md",
+        "md": "**Traps**\n- Forgot the conjugate: it's $\\mathbf{V}\\mathbf{I}^*$, not $\\mathbf{V}\\mathbf{I}$.\n- Peak values but no ½.\n- Using $\\theta_i$ as the pf angle instead of $\\theta_v-\\theta_i$.\n- Check your answer: total $S$ delivered = total $S$ absorbed.",
         "core": true
       },
       {
         "kind": "ex",
         "tag": "12a",
-        "title": "Peak v and i, one has a sine",
-        "md": "- $v=100\\cos(\\omega t+20^\\circ)$, $i=4\\sin(\\omega t+50^\\circ)$. Find $S$.\n1. **Make $+\\cos$:** $i=4\\cos(\\omega t-40^\\circ)$, so $\\mathbf{I}^*=4\\angle 40^\\circ$.\n2. **Peak, keep the ½:** $S=\\frac{1}{2}(100\\angle 20^\\circ)(4\\angle 40^\\circ)=200\\angle 60^\\circ$.\n- $\\boxed{S=100+j173.2\\,\\mathrm{VA}}$: absorbs $100\\,\\mathrm{W}$ and $173.2\\,\\mathrm{VAR}$.",
+        "title": "Peak v and i, one is a sine (steps 1–3)",
+        "md": "- $v=100\\cos(\\omega t+20^\\circ)$, $i=4\\sin(\\omega t+50^\\circ)$. Find $S$.\n1. **Peak** (no rms anywhere), so keep the ½.\n2. **Make $+\\cos$:** $i=4\\cos(\\omega t-40^\\circ)$, so $\\mathbf{I}^*=4\\angle 40^\\circ$.\n3. $S=\\frac{1}{2}(100\\angle 20^\\circ)(4\\angle 40^\\circ)=200\\angle 60^\\circ$.\n- $\\boxed{S=100+j173.2\\,\\mathrm{VA}}$. $Q>0$, so it's lagging (inductive).",
         "core": true
       },
       {
         "kind": "ex",
         "tag": "12b",
-        "title": "One load: S, I, Z (rms)",
-        "md": "- $8\\,\\mathrm{kW}$ at pf $0.8$ lagging on $240\\angle 0^\\circ\\,\\mathrm{V}$ rms.\n1. $Q=+8\\tan 36.87^\\circ=6$, so $S=8+j6\\,\\mathrm{kVA}$.\n2. $\\mathbf{I}=(S/240)^*=33.33-j25\\,\\mathrm{A}$.\n3. $Z=\\frac{240^2}{8000-j6000}=\\boxed{4.608+j3.456\\,\\Omega}$",
+        "title": "One load: S, then I and Z (rms)",
+        "md": "- $8\\,\\mathrm{kW}$ at pf $0.8$ lagging on $240\\angle 0^\\circ\\,\\mathrm{V}$ rms.\n1. **$S$ from $P$ and pf:** $\\theta=\\cos^{-1}0.8=36.87^\\circ$. Lagging, so $Q=+8\\tan 36.87^\\circ=6$. $\\;S=8+j6\\,\\mathrm{kVA}$.\n2. **Current:** $\\mathbf{I}=(S/240)^*=33.33-j25\\,\\mathrm{A}$.\n3. **Impedance:** $Z=\\frac{240^2}{8000-j6000}=\\boxed{4.608+j3.456\\,\\Omega}$",
         "core": true
       },
       {
         "kind": "ex",
         "tag": "12c",
         "title": "Two loads, line loss, pf fix",
-        "md": "- $250\\,\\mathrm{V}$ rms, $60\\,\\mathrm{Hz}$, $R_{\\text{line}}=0.05\\,\\Omega$. Load 1: $8\\,\\mathrm{kW}$ at $0.8$ **lead**. Load 2: $20\\,\\mathrm{kVA}$ at $0.6$ **lag**.\n1. **Each $S$:** $S_1=8-j6$, $S_2=12+j16$. Total $S=20+j10\\,\\mathrm{kVA}$, pf $=0.894$ lag.\n2. **Current:** $\\mathbf{I}=(S/250)^*=80-j40$, $|I|=89.44\\,\\mathrm{A}$. **Loss:** $89.44^2(0.05)=400\\,\\mathrm{W}$.\n3. **pf $=1$:** cancel all $10\\,\\mathrm{kVAR}$: $C=\\frac{10\\,000}{2\\pi(60)(250^2)}=\\boxed{424.4\\,\\mu\\mathrm{F}}$.\n4. **After:** $|I|=80\\,\\mathrm{A}$, loss $=320\\,\\mathrm{W}$.",
+        "md": "- $250\\,\\mathrm{V}$ rms, $60\\,\\mathrm{Hz}$, $R_{\\text{line}}=0.05\\,\\Omega$. Load 1: $8\\,\\mathrm{kW}$ at $0.8$ **lead**. Load 2: $20\\,\\mathrm{kVA}$ at $0.6$ **lag**.\n1. **Each $S$:** load 1 is leading, so $S_1=8-j6$. Load 2 gives $\\lvert S\\rvert$, so $P=20(0.6)=12$, $Q=+20(0.8)=16$.\n2. **Add:** $S=20+j10\\,\\mathrm{kVA}$, pf $=20/22.36=0.894$ lag.\n3. **Current:** $\\mathbf{I}=(S/250)^*=80-j40$, $\\lvert I\\rvert=89.44\\,\\mathrm{A}$. **Loss:** $89.44^2(0.05)=400\\,\\mathrm{W}$, so the source gives $S_s=20.4+j10\\,\\mathrm{kVA}$.\n4. **pf $=1$:** cancel all $10\\,\\mathrm{kVAR}$: $C=\\frac{10\\,000}{2\\pi(60)(250^2)}=\\boxed{424.4\\,\\mu\\mathrm{F}}$.\n5. **After:** $\\lvert I\\rvert=80\\,\\mathrm{A}$, loss $=320\\,\\mathrm{W}$.",
         "core": true
       },
       {
@@ -349,16 +340,19 @@ export const SHEET_SIDE2: SheetSection[] = [
         "kind": "ex",
         "tag": "12e",
         "title": "Max power: rms or peak?",
-        "md": "- $Z_{Th}=6+j8\\,\\Omega$, $|\\mathbf{V}_{Th}|=120\\,\\mathrm{V}$. Load: $\\boxed{Z_L=6-j8\\,\\Omega}$.\n- If $120$ is **rms**: $\\frac{120^2}{4(6)}=600\\,\\mathrm{W}$. If it's **peak**: $\\frac{120^2}{8(6)}=300\\,\\mathrm{W}$.",
+        "md": "- $Z_{Th}=6+j8\\,\\Omega$, $\\lvert\\mathbf{V}_{Th}\\rvert=120\\,\\mathrm{V}$. Load: $\\boxed{Z_L=6-j8\\,\\Omega}$.\n- If $120$ is **rms**: $\\frac{120^2}{4(6)}=600\\,\\mathrm{W}$. If it's **peak**: $\\frac{120^2}{8(6)}=300\\,\\mathrm{W}$.",
         "core": true
       },
       {
         "kind": "ex",
         "tag": "12f",
         "title": "Max power: Thévenin first (P10.44)",
-        "md": "```schematic\nV1 0,2 -> 0,0 \"$90\\cos\\omega t$\"\nL1 0,2 -> 3,2 \"$j60\\,\\mathrm{k\\Omega}$\"\nR1 3,2 -> 3,0 \"$60\\,\\mathrm{k\\Omega}$\"\nC1 3,2 -> 6,2 \"$-j40\\,\\mathrm{k\\Omega}$\"\nwire 6,0 -> 0,0\nterminal 6,2 \"$a$\" right\nterminal 6,0 \"$b$\" right\n```\n1. **$Z_{Th}$** (source = wire): $(j60\\mathrm{k}\\parallel 60\\mathrm{k})-j40\\mathrm{k}=30-j10\\,\\mathrm{k\\Omega}$.\n2. **$\\mathbf{V}_{Th}$** (divider): $90\\cdot\\frac{60\\mathrm{k}}{60\\mathrm{k}+j60\\mathrm{k}}=63.64\\angle -45^\\circ$ **peak**.\n3. **Load:** $Z_L=30+j10\\,\\mathrm{k\\Omega}$. **Peak** so $8R$: $P_{\\max}=\\frac{63.64^2}{8(30\\mathrm{k})}=\\boxed{16.88\\,\\mathrm{mW}}$.",
+        "md": "```schematic\nV1 0,2 -> 0,0 \"$90\\,\\mathrm{cos}\\,\\omega t$\"\nL1 0,2 -> 3,2 \"$j60\\,\\mathrm{k\\Omega}$\"\nR1 3,2 -> 3,0 \"$60\\,\\mathrm{k\\Omega}$\"\nC1 3,2 -> 6,2 \"$-j40\\,\\mathrm{k\\Omega}$\"\nwire 6,0 -> 0,0\nterminal 6,2 \"$a$\" right\nterminal 6,0 \"$b$\" right\n```\n1. **$Z_{Th}$** (source = wire): $(j60\\mathrm{k}\\parallel 60\\mathrm{k})-j40\\mathrm{k}=30-j10\\,\\mathrm{k\\Omega}$.\n2. **$\\mathbf{V}_{Th}$** (divider): $90\\cdot\\frac{60\\mathrm{k}}{60\\mathrm{k}+j60\\mathrm{k}}=63.64\\angle -45^\\circ$ **peak**.\n3. **Load:** $Z_L=30+j10\\,\\mathrm{k\\Omega}$. **Peak** so $8R$: $P_{\\max}=\\frac{63.64^2}{8(30\\mathrm{k})}=\\boxed{16.88\\,\\mathrm{mW}}$.",
         "core": true
       }
     ]
   }
 ];
+
+export const SHEET_COLUMNS1: string[][] = [["s2", "s3", "s5", "s6", "6a"], ["s4", "4a", "4b", "7c", "7d"], ["s7", "7a", "7b"]];
+export const SHEET_COLUMNS2: string[][] = [["s8", "s9", "s10", "10a", "10c"], ["s12", "12b"], ["10b", "10d", "12a", "12c", "12d", "12e", "12f", "s11"]];

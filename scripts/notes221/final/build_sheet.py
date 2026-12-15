@@ -199,7 +199,7 @@ near(0.25 * 300, 75.0)
 # SHEET CONTENT (sheet_content.py)
 # ==============================================================================
 
-from sheet_content import SIDE1_SECTIONS, SIDE2_SECTIONS  # noqa: E402
+from sheet_content import SIDE1_COLUMNS, SIDE1_SECTIONS, SIDE2_COLUMNS, SIDE2_SECTIONS  # noqa: E402
 
 # 12d (pf 0.95)
 near(8000 * (0.75 - math.tan(math.acos(0.95))) / (2 * math.pi * 60 * 240 ** 2) * 1e6, 155.2, rel=1e-3)
@@ -230,7 +230,15 @@ def validate_text(label, text):
     return n_sch
 
 
+def check_columns():
+    for secs, cols in ((SIDE1_SECTIONS, SIDE1_COLUMNS), (SIDE2_SECTIONS, SIDE2_COLUMNS)):
+        ids = [x['id'] for x in secs] + [it['tag'] for x in secs for it in x['items'] if it['kind'] == 'ex']
+        flat = [c for col in cols for c in col]
+        assert sorted(flat) == sorted(ids), f'column layout mismatch: missing {set(ids)-set(flat)}, unknown {set(flat)-set(ids)}'
+
+
 def main():
+    check_columns()
     n_sch = n_ex = 0
     for side in (SIDE1_SECTIONS, SIDE2_SECTIONS):
         for sec in side:
@@ -272,6 +280,8 @@ def main():
         f'export const SHEET_SIDE1: SheetSection[] = {json.dumps(SIDE1_SECTIONS, ensure_ascii=False, indent=2)};\n\n'
         '/** Page 2: AC (§8–§12). */\n'
         f'export const SHEET_SIDE2: SheetSection[] = {json.dumps(SIDE2_SECTIONS, ensure_ascii=False, indent=2)};\n'
+        f'\nexport const SHEET_COLUMNS1: string[][] = {json.dumps(SIDE1_COLUMNS, ensure_ascii=False)};\n'
+        f'export const SHEET_COLUMNS2: string[][] = {json.dumps(SIDE2_COLUMNS, ensure_ascii=False)};\n'
     )
     with open(OUT_TS, 'w', encoding='utf-8') as f:
         f.write(ts)

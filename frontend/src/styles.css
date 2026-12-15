@@ -4583,7 +4583,26 @@ a.note-link {
 }
 
 .paper-cols.side2-cols {
-  font-size: 7.4pt;
+  font-size: 7.2pt;
+}
+
+/* Fixed layout: each column lists its own cards, so no card is split between columns. */
+.paper-cols.is-fixed {
+  column-count: auto;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.paper-cols.is-fixed .paper-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.paper-cols.is-fixed .paper-col + .paper-col {
+  border-left: 0.5px solid #cccccc;
+  padding-left: 8px;
+  margin-left: -4px;
 }
 
 .paper-cols .paper-section {

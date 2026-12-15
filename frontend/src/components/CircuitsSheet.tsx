@@ -90,13 +90,15 @@ function SheetItemView({ item }: { item: Exclude<SheetItem, SheetExItem> }) {
 export function SectionsContent({
   sections,
   wrapCard,
+  columns,
 }: {
   sections: SheetSection[];
   wrapCard?: (id: string, node: React.ReactNode) => React.ReactNode;
+  /** Fixed layout: card ids per column ("s7" = recipe card, "7a" = example). Unlisted cards go in the last column. */
+  columns?: string[][];
 }) {
-  return (
-    <>
-      {sections.flatMap((sec) => {
+  const keyed: [string, React.ReactNode][] = [];
+  const allCards = sections.flatMap((sec) => {
         const rules = sec.items.filter((it): it is Exclude<SheetItem, SheetExItem> => it.kind !== "ex");
         const examples = sec.items.filter((it): it is SheetExItem => it.kind === "ex");
         const recipe = (
@@ -110,6 +112,7 @@ export function SectionsContent({
           </section>
         );
         const cards = [wrapCard ? wrapCard(`s-${sec.id}`, recipe) : recipe];
+        keyed.push([sec.id, cards[0]]);
         for (const ex of examples) {
           const card = (
             <article key={ex.tag} id={`cs-ex-${ex.tag}`} className="paper-ex">
@@ -122,10 +125,24 @@ export function SectionsContent({
               </div>
             </article>
           );
-          cards.push(wrapCard ? wrapCard(`ex-${ex.tag}`, card) : card);
+          const node = wrapCard ? wrapCard(`ex-${ex.tag}`, card) : card;
+          cards.push(node);
+          keyed.push([ex.tag, node]);
         }
         return cards;
-      })}
+      });
+  if (!columns) return <>{allCards}</>;
+  const byId = new Map(keyed);
+  const placed = new Set(columns.flat());
+  const leftover = keyed.filter(([id]) => !placed.has(id)).map(([, n]) => n);
+  return (
+    <>
+      {columns.map((ids, i) => (
+        <div key={i} className="paper-col">
+          {ids.map((id) => byId.get(id)).filter(Boolean)}
+          {i === columns.length - 1 && leftover}
+        </div>
+      ))}
     </>
   );
 }
