@@ -1,9 +1,10 @@
 import "katex/dist/katex.min.css";
-import { BookOpen, Menu, Moon, Search, Sun } from "lucide-react";
+import { BookOpen, Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from "lucide-react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import type { Block } from "./api";
 import { Blocks } from "./components/Blocks";
+import { CircuitsPaperPage } from "./components/CircuitsPaperPage";
 import { FormulaSheetButton, FormulaSheetPanel, formulaSheetFor } from "./components/FormulaSheet";
 import { useStored, useTheme } from "./theme";
 import "./styles.css";
@@ -30,6 +31,15 @@ function Reader() {
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [showNav, setShowNav] = useState(false);
+  const [navHidden, setNavHidden] = useState(() => {
+    try { return localStorage.getItem("reader-nav-hidden") === "1"; } catch { return false; }
+  });
+
+  function toggleNavHidden() {
+    const next = !navHidden;
+    setNavHidden(next);
+    try { localStorage.setItem("reader-nav-hidden", next ? "1" : "0"); } catch { /* storage blocked */ }
+  }
   const [sheetOpen, setSheetOpen] = useStored("ol-laplace-formula-sheet-open", false);
   const { dark, setPref } = useTheme();
   const course = catalog?.courses.find((item) => location.path.split("/")[2] === item.id);
@@ -89,11 +99,12 @@ function Reader() {
     <div className="reader">
       <header className="reader-top">
         <button className="icon-btn reader-menu" type="button" aria-label="Browse notes" aria-expanded={showNav} onClick={() => setShowNav(!showNav)}><Menu size={20} /></button>
+        <button className="icon-btn reader-collapse" type="button" aria-label={navHidden ? "Show notes list" : "Hide notes list"} title={navHidden ? "Show notes list" : "Hide notes list"} aria-pressed={navHidden} onClick={toggleNavHidden}>{navHidden ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}</button>
         <a className="reader-brand" href="/" onClick={(event) => navigate(event, "/")}><BookOpen size={20} /> Open Lecture <span>Notes</span></a>
         {hasFormulaSheet && <FormulaSheetButton open={sheetOpen} onToggle={() => setSheetOpen(!sheetOpen)} />}
         <button className="icon-btn" type="button" aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => setPref(dark ? "light" : "dark")}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button>
       </header>
-      <div className="reader-layout">
+      <div className={`reader-layout${navHidden ? " is-collapsed" : ""}`}>
         <nav className={`reader-nav${showNav ? " is-open" : ""}`} aria-label="Notes">
           <label className="reader-search">
             <Search size={17} />
@@ -155,4 +166,5 @@ function Reader() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<Reader />);
+const isPaperSheet = new URLSearchParams(window.location.search).get("sheet") === "circuits";
+createRoot(document.getElementById("root")!).render(isPaperSheet ? <CircuitsPaperPage /> : <Reader />);

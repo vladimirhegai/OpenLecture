@@ -4058,66 +4058,127 @@ a.note-link {
   height: auto;
 }
 
-/* ELEC 221 circuits sheet: bigger panel, two sides as tabs, sections in columns when wide. */
+/* ============================================================================
+   ELEC 221 Circuits Sheet — Always White Paper, Monochrome, Ultra-Compact
+   ============================================================================ */
+
 .formula-sheet-panel.is-circuits {
-  width: min(600px, calc(100vw - 24px));
-  max-height: min(78dvh, 760px);
-  height: min(78dvh, 760px);
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(82dvh, 800px);
+  height: min(82dvh, 800px);
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: #cccccc !important;
 }
 
-.circuits-sheet {
+.formula-sheet-panel.is-circuits .formula-sheet-header {
+  background: #f7f7f7;
+  color: #111111;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.formula-sheet-panel.is-circuits .formula-sheet-move,
+.formula-sheet-panel.is-circuits .icon-btn {
+  color: #111111;
+}
+
+.circuits-sheet.paper-theme {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  container-type: inline-size;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.circuits-sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px 0;
+  background: #ffffff;
 }
 
 .circuits-sheet-tabs {
   display: flex;
+  flex: 1 1 220px;
   gap: 4px;
-  padding: 8px 10px 0;
 }
 
 .circuits-sheet-tab {
   flex: 1;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm, 6px);
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 14px;
+  padding: 4px 8px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .circuits-sheet-tab[aria-selected="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-text);
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.circuits-sheet-tools {
+  display: flex;
+  gap: 4px;
+}
+
+.circuits-sheet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.circuits-sheet-pill:hover {
+  background: #f0f0f0;
+  border-color: #777777;
+}
+
+.circuits-sheet-pill.is-active {
+  background: #222222;
+  border-color: #222222;
+  color: #ffffff;
 }
 
 .circuits-sheet-jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--line);
+  gap: 3px;
+  padding: 5px 8px;
+  border-bottom: 1px solid #d4d4d4;
+  background: #fafafa;
 }
 
 .circuits-sheet-jump button {
-  padding: 2px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 13px;
+  padding: 1px 6px;
+  border: 1px solid #cccccc;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .circuits-sheet-jump button:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
+  border-color: #111111;
+  background: #eeeeee;
 }
 
 .circuits-sheet-body {
@@ -4126,67 +4187,587 @@ a.note-link {
   overflow: auto;
   overscroll-behavior: contain;
   overflow-x: hidden;
-  padding: 0 10px 12px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
-  align-items: start;
-  column-gap: 12px;
+  padding: 6px 10px 14px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 12px;
+  line-height: 1.32;
 }
 
-.circuits-sheet-section {
+/* Shared paper card typography (used in both floating panel and full Letter paper tab) */
+.paper-section {
   min-width: 0;
-  margin: 8px 0 0;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md, 8px);
+  margin: 0 0 6px;
+  padding: 0 0 4px;
+  border-bottom: 0.75px solid #999999;
   scroll-margin-top: 6px;
 }
 
-.circuits-sheet-section h3 {
-  margin: 0 0 4px;
-  color: var(--accent-text);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.paper-section h3 {
+  margin: 0 0 3px;
+  padding: 1px 4px;
+  background: #efefef;
+  border-left: 2px solid #111111;
+  color: #111111;
+  font-size: 0.9em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-.circuits-sheet-section dl {
-  margin: 0;
+.paper-items {
+  display: flex;
+  flex-direction: column;
 }
 
-.circuits-sheet-row {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 8px;
-  padding: 7px 0;
-  font-size: 17px;
-}
-
-.circuits-sheet-row + .circuits-sheet-row {
-  border-top: 1px dashed var(--line);
-}
-
-.circuits-sheet-row dt {
-  color: var(--ink-2);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  padding-top: 2px;
-}
-
-.circuits-sheet-row dd {
+.paper-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 16px;
-  margin: 0;
+  gap: 2px 6px;
+  padding: 2.5px 0;
+}
+
+.paper-row + .paper-row,
+.paper-row + .paper-md,
+.paper-md + .paper-row {
+  border-top: 0.5px solid #dddddd;
+}
+
+.paper-k {
+  color: #111111;
+  font-weight: 700;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.paper-v {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  flex: 1 1 140px;
   min-width: 0;
 }
 
-.circuits-sheet-note {
-  flex-basis: 100%;
-  color: var(--ink-2);
-  font-size: 13.5px;
-  line-height: 1.35;
+.paper-formulas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 1.06em;
+}
+
+.paper-note {
+  color: #333333;
+  font-size: 0.92em;
+}
+
+.paper-refs {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.paper-ref {
+  padding: 0 3px;
+  border: 0.5px solid #888888;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.82em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paper-md {
+  padding: 2px 0;
+  min-width: 0;
+}
+
+.paper-md p {
+  margin: 2px 0;
+}
+
+.paper-md ul,
+.paper-md ol {
+  margin: 2px 0;
+  padding-left: 13px;
+}
+
+.paper-md li {
+  margin: 1px 0;
+}
+
+.paper-table-wrap {
+  overflow-x: auto;
+}
+
+.paper-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2px 0;
+  font-size: 0.92em;
+}
+
+.paper-md th,
+.paper-md td {
+  padding: 1.5px 3px;
+  border: 0.5px solid #bbbbbb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper-md th {
+  background: #f0f0f0;
+  font-weight: 700;
+  color: #111111;
+}
+
+.paper-group {
+  margin: 0 0 4px;
+}
+
+.paper-group-title {
+  margin: 0 0 3px;
+  padding: 1px 4px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.paper-ex {
+  margin: 0 0 5px;
+  padding: 3px 5px;
+  border: 0.6px solid #aaaaaa;
+  border-radius: 2px;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.paper-ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 2px;
+  padding-bottom: 2px;
+  border-bottom: 0.5px solid #cccccc;
+}
+
+.paper-ex-id {
+  padding: 0 3px;
+  border: 0.75px solid #111111;
+  font-weight: 800;
+  font-size: 0.9em;
+  color: #111111;
+}
+
+.paper-ex-title {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #111111;
+  flex: 1 1 100px;
+}
+
+.paper-ex-refs {
+  font-size: 0.82em;
+  color: #444444;
+}
+
+.paper-core-mark {
+  font-size: 0.85em;
+  color: #111111;
+}
+
+.paper-ex-body {
+  font-size: 0.98em;
+  line-height: 1.28;
+}
+
+.paper-ex-body p {
+  margin: 1.5px 0;
+}
+
+.paper-ex-body ul {
+  margin: 1.5px 0;
+  padding-left: 11px;
+}
+
+.paper-ex-body li {
+  margin: 1px 0;
+}
+
+.compact-circuit {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2px auto;
+}
+
+/* ============================================================================
+   Full-Tab US Letter Paper Sheet View (/?sheet=circuits)
+   ============================================================================ */
+
+.paper-desk {
+  min-height: 100vh;
+  background: #e2e2e2;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.paper-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #cccccc;
+  color: #111111;
+  font-size: 13px;
+}
+
+.paper-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.paper-meta {
+  font-size: 12px;
+  color: #555555;
+}
+
+.paper-toolbar-mid {
+  display: flex;
+  gap: 8px;
+}
+
+.paper-fill {
+  padding: 2px 8px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background: #f5f5f5;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.paper-fill.is-over {
+  background: #fee2e2;
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.paper-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.paper-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paper-zoom-val {
+  min-width: 40px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.paper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paper-btn:hover {
+  background: #f0f0f0;
+}
+
+.paper-btn.is-active,
+.paper-btn.is-primary {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.paper-stage {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 24px 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.paper-zoom-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform-origin: top center;
+}
+
+/* Exact US Letter paper: 8.5in x 11in (816px x 1056px at 96dpi) with 0.25in visible printer margin */
+.paper-sheet {
+  width: 8.5in;
+  height: 11in;
+  padding: 0.25in;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.paper-printable {
+  width: 100%;
+  height: 100%;
+  border: 0.75px dashed #cccccc;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.paper-page-hdr {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.2pt;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #111111;
+  padding-bottom: 1.5px;
+  margin-bottom: 3px;
+  color: #111111;
+  flex: 0 0 auto;
+}
+
+.paper-cols {
+  flex: 1 1 auto;
+  min-height: 0;
+  column-fill: auto;
+}
+
+.paper-cols.side1-cols,
+.paper-cols.side2-cols {
+  column-count: 3;
+  column-gap: 8px;
+  column-rule: 0.5px solid #cccccc;
+  font-size: 6.9pt;
+  line-height: 1.22;
+}
+
+.paper-cols.side2-cols {
+  font-size: 7.4pt;
+}
+
+.paper-cols .paper-section {
+  margin: 0 0 5px;
+  padding: 0 0 3.5px;
+}
+
+.paper-cols .paper-section h3 {
+  margin: 0 0 2.5px;
+  padding: 1px 4px;
+  font-size: 6.8pt;
+}
+
+.paper-cols .paper-row {
+  padding: 1.8px 0;
+  gap: 2px 5px;
+}
+
+.paper-cols .paper-md table {
+  font-size: 6.5pt;
+  margin: 2px 0;
+}
+
+.paper-cols .paper-md th,
+.paper-cols .paper-md td {
+  padding: 1.2px 2.5px;
+}
+
+.paper-cols .paper-group-title {
+  margin: 0 0 2.5px;
+  padding: 1px 4px;
+  font-size: 6.2pt;
+}
+
+.paper-cols .paper-ex {
+  margin: 0 0 2.5px;
+  padding: 2px 3.5px;
+}
+
+.paper-cols .paper-ex-head {
+  margin-bottom: 1px;
+  padding-bottom: 1px;
+  gap: 3px;
+}
+
+.paper-cols .paper-ex-body {
+  font-size: 0.96em;
+  line-height: 1.22;
+}
+
+.paper-cols .paper-ex-body ul,
+.paper-cols .paper-ex-body ol {
+  margin: 0.8px 0;
+  padding-left: 11px;
+}
+
+.paper-cols .paper-ex-body li {
+  margin: 0.4px 0;
+}
+
+.paper-cols .katex {
+  font-size: 1.02em;
+}
+
+.paper-cols .compact-circuit {
+  max-height: 46px;
+  width: auto;
+  margin: 1.5px auto;
+}
+
+.paper-draggable {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Recipe cards may continue in the next column (examples stay whole). */
+.paper-draggable.is-flow {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.paper-draggable.is-flow h3,
+.paper-draggable.is-flow h4 {
+  break-after: avoid;
+}
+
+.paper-draggable.is-flow table,
+.paper-draggable.is-flow .paper-row,
+.paper-draggable.is-flow li {
+  break-inside: avoid;
+}
+
+.paper-draggable.is-movable {
+  cursor: grab;
+  outline: 0.75px dashed #888888;
+  outline-offset: 1px;
+}
+
+.paper-draggable.is-movable:active {
+  cursor: grabbing;
+  outline-color: #111111;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+  html,
+  body,
+  .paper-desk {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .paper-toolbar {
+    display: none !important;
+  }
+  .paper-stage {
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .paper-zoom-wrap {
+    zoom: 1 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+  .paper-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .paper-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .paper-printable {
+    border-color: transparent !important;
+  }
+  .paper-draggable.is-movable {
+    outline: none !important;
+  }
+}
+
+/* Row labels and notes are Markdown (inline math); keep them inline. */
+.paper-k p,
+.paper-note p {
+  display: inline;
+  margin: 0;
+}
+
+.paper-md h4 {
+  margin: 4px 0 1.5px;
+  padding: 2px 0 0;
+  border-top: 0.5px solid #d4d4d4;
+  color: #111111;
+  font-size: 0.92em;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.paper-md h4:first-child {
+  margin-top: 1px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.paper-cols .paper-md h4 {
+  margin: 1.5px 0 0.5px;
+  padding: 1px 0 0;
+  font-size: 6.3pt;
+}
+
+.paper-cols .paper-md p {
+  margin: 1px 0;
+}
+
+.paper-cols .paper-md ul,
+.paper-cols .paper-md ol {
+  margin: 1px 0;
+}
+
+.paper-cols .paper-md li {
+  margin: 0.4px 0;
 }

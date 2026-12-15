@@ -5,11 +5,12 @@ import { createServer } from "vite";
 const [, , notes, output] = process.argv;
 const server = await createServer({ server: { middlewareMode: true, watch: null }, appType: "custom" });
 try {
-  const [{ normalizeMath }, { drawingOnly }, { parseCircuitSteps }, { parseLogicSteps }] = await Promise.all([
+  const [{ normalizeMath }, { drawingOnly }, { parseCircuitSteps }, { parseLogicSteps }, { SHEET_SIDE1, SHEET_SIDE2 }] = await Promise.all([
     server.ssrLoadModule("/src/components/Markdown.tsx"),
     server.ssrLoadModule("/src/components/Elevation.tsx"),
     server.ssrLoadModule("/src/components/mathtools/CircuitSteps.tsx"),
     server.ssrLoadModule("/src/components/mathtools/LogicSteps.tsx"),
+    server.ssrLoadModule("/src/components/circuitsSheetData.ts"),
   ]);
   const sources = { schematic: new Set(), digital: new Set() };
 
@@ -38,6 +39,8 @@ try {
   for (const name of await readdir(notes)) {
     if (name.endsWith(".json") && name !== "catalog.json") scan(JSON.parse(await readFile(join(notes, name), "utf8")));
   }
+  scan(SHEET_SIDE1);
+  scan(SHEET_SIDE2);
   await writeFile(output, JSON.stringify(Object.fromEntries(Object.entries(sources).map(([kind, values]) => [kind, [...values]]))));
 } finally {
   await server.close();

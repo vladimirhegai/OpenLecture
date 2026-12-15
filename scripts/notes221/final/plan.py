@@ -26,7 +26,8 @@ D = {k: (C271, v) for k, v in {
     "PP": "1bef1529-04bb-4189-8068-64613b3390eb"}.items()}
 M = {k: (C231, v) for k, v in {
     "F1": "a9a21190-4695-425a-8795-f06f4b4abda3", "F2": "b4142ffa-7c87-411b-9ee6-c177cee2f986",
-    "F3": "2e8653e4-3d9e-4517-8551-b43916e58311", "F4": "9bf29baf-3b13-47ba-8c36-13dca5f91c15"}.items()}
+    "F3": "2e8653e4-3d9e-4517-8551-b43916e58311", "F4": "9bf29baf-3b13-47ba-8c36-13dca5f91c15",
+    "FP": "e0c26c03-972f-4006-a6ae-eec1c0166d0f"}.items()}
 E = {k: (C221, v) for k, v in {
     "F1": "2279f3d6-eebb-4547-92b9-0d50c816ad5d", "F2": "9cd472ac-3b7f-48c8-88ea-8fe060e2beb0",
     "F3": "c1d30126-bab4-421d-aeee-a32a3a5c65f7", "SG": "fe21b4d2-da53-4e4c-a807-ae6c2b92bf28",
@@ -76,14 +77,14 @@ Each block finishes something, so the day never ends half-done.
 
 **After the exam · Math (about 4 h)**
 
-- {L(M['F2'], 'Math Final 2 · Euler, Runge–Kutta + light review')} (about 1.5 h). Short and mostly memorizing.
-- {L(M['F3'], 'Math Final 3 · Tutorial + practice-sheet problems')}: the ★ problems only (about 2.5 h). The rest only if you still have energy.
+- {L(M['FP'], 'Math Final Practice')}, Parts 1–4 (about 3 h 20): Laplace, Linear, ODEs without Laplace, Euler. Short explanation, then the prof's problems with step-by-step solutions. Runge–Kutta isn't on the exam.
+- Then Drill Round 1 if you still have energy. Final 1–4 are backup only (more problems of one kind), not required.
 
 ### Sun Dec 13 · Math exam 2–5 pm
 
 **Morning (until 12:30)**
 
-- {L(M['F4'], 'Math Final 4 · Exam-day drill')} plus its last-hour memorize table. Stop at 12:30.
+- {L(M['FP'], 'Math Final Practice')}: Drill Rounds 2–5 (about 35 min each), then its "Before the exam" list. Stop at 12:30.
 
 **After the exam · Circuits warm-up (about 2.5 h, keep it easy)**
 
@@ -194,9 +195,9 @@ math_plan = [
     h(MARK + " (Math Methods exam Sun Dec 13, 2–5 pm)"),
     tbl(["When", "Note", "Focus"], [
         ["Fri Dec 11 evening", "Final 1 · Laplace + Linear Speedrun", "fast early, slow on the later parts"],
-        ["Sat Dec 12 after Digital", "Final 2 · Euler, Runge–Kutta + Light Review", "short, mostly memorizing"],
-        ["Sat Dec 12 after Digital", "Final 3 · Tutorial + Practice-Sheet Problems", "★ problems only; rest if energy"],
-        ["Sun Dec 13 morning", "Final 4 · Exam-Day Drill", "drill + memorize table; stop by 12:30"],
+        ["Sat Dec 12 after Digital", "**Final Practice**, Parts 1–4", "learn each topic by doing; Round 1 if energy"],
+        ["Sun Dec 13 morning", "**Final Practice**, Drill Rounds 2–5 + Before the exam", "mixed rounds; stop by 12:30"],
+        ["Only if wanted", "Final 1–4", "extra problems of one kind (Runge–Kutta is not on the exam)"],
     ]),
     p(SEE),
 ]

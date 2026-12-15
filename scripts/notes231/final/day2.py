@@ -85,6 +85,8 @@ E(q(4, r"Lecture setup: write $y''+7y'+12y=6$ as two first-order ODEs and give r
 
 # ---------------------------------------------------------------- 3
 A(h("3. Second-order Runge–Kutta (RK2)"))
+A(note("**Not on the exam:** the prof said Runge–Kutta (this section, plus the RK2 rows of section 4) won't be tested. Skip it. "
+       "Euler is still on the exam.", "warning"))
 A(p("Euler uses one slope (left end of the step). RK2 takes **two** slope samples and averages them. Much more accurate, same table idea."))
 A(note("**Memorize · RK2 family:**  \n"
        "$k_1=\\Delta t\\,f(t_n,\\,y_n)$  \n"

@@ -12,10 +12,12 @@ const FORMULA_SHEET_NOTES = new Set([
   "b4142ffa-7c87-411b-9ee6-c177cee2f986", // Final 2 · Euler, Runge–Kutta + Light Review
   "2e8653e4-3d9e-4517-8551-b43916e58311", // Final 3 · Tutorial + Practice-Sheet Problems
   "9bf29baf-3b13-47ba-8c36-13dca5f91c15", // Final 4 · Exam-Day Drill
+  "e0c26c03-972f-4006-a6ae-eec1c0166d0f", // Final Practice
 ]);
 
 // ELEC 221 notes get the circuits practice sheet instead of the Laplace table.
 const CIRCUIT_SHEET_NOTES = new Set([
+  "78ed8524-4fdd-4e81-ba65-a9c4a5f0482a", // ELEC 221 Final · The Complete Guide
   "2279f3d6-eebb-4547-92b9-0d50c816ad5d", // Final · 1. RL/RC Review and Series RLC Circuits
   "9cd472ac-3b7f-48c8-88ea-8fe060e2beb0", // Final · 2. Phasors and AC Circuit Analysis
   "c1d30126-bab4-421d-aeee-a32a3a5c65f7", // Final · 3. AC Power

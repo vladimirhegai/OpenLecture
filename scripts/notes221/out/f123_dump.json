@@ -1,0 +1,1586 @@
+{
+ "F1": [
+  {
+   "citations": [],
+   "id": "5b37eab0-92fc-4156-85a1-574514f87015",
+   "text": "Every switching question uses the same three snapshots (before, just after, and long after the switch), joined by the right time function. First drill this on RL/RC circuits, then reuse the exact same snapshots for series RLC.",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "2928f1c3-3f65-4b72-98b9-6ad71e53e89f",
+   "text": "**The 6 steps (same order every time):**\n\n1. **Before** ($t=0^-$): $L =$ wire, $C =$ open. Find $i_L(0^-)$ and $v_C(0^-)$.\n2. **Shape** ($t>0$): First order $\\to \\tau$. Second order $\\to \\alpha, \\omega_0$, damping.\n3. **Final** ($t\\to\\infty$): $L =$ wire, $C =$ open. Find $x_f$.\n4. **Start** ($t=0^+$): Replace $L \\to i_L(0^-)$, $C \\to v_C(0^-)$. Find $x(0^+)$ (and $dx/dt(0^+)$ for RLC).\n5. **Constants**: Match the formula at $t=0^+$.\n6. **Answer**: Write $x(t)$, then derive any other $v$ or $i$.",
+   "tone": "reminder",
+   "type": "callout"
+  },
+  {
+   "citations": [],
+   "id": "921f093f-b54d-45fe-afa3-56459533f889",
+   "level": 2,
+   "text": "RL and RC switching",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Property",
+    "Inductor ($L$)",
+    "Capacitor ($C$)"
+   ],
+   "id": "9e514fb9-49e5-4320-a4ae-8cf222b9c969",
+   "rows": [
+    [
+     "Never jumps",
+     "$i_L$",
+     "$v_C$"
+    ],
+    [
+     "DC steady state ($0^-,\\ \\infty$)",
+     "Wire (short)",
+     "Gap (open)"
+    ],
+    [
+     "At $t=0^+$ acts like",
+     "Current source $i_L(0^-)$",
+     "Voltage source $v_C(0^-)$"
+    ],
+    [
+     "$v\\text{–}i$ relation",
+     "$v = L\\,\\dfrac{di}{dt}$",
+     "$i = C\\,\\dfrac{dv}{dt}$"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [],
+   "display": true,
+   "id": "5b6af4d6-7465-4a7b-a5f3-546eb48ed726",
+   "latex": "x(t) = x_f + \\bigl[x(t_0) - x_f\\bigr]e^{-(t - t_0)/\\tau}, \\qquad \\tau = \\frac{L}{R_{\\mathrm{Th}}}\\ \\text{(RL)} \\quad \\text{or} \\quad \\tau = R_{\\mathrm{Th}}C\\ \\text{(RC)}",
+   "type": "equation"
+  },
+  {
+   "citations": [],
+   "id": "0878676f-cb2c-49fd-8b44-c24970fcbaeb",
+   "items": [
+    "**No dependent sources:** turn off $V$ (wire) and $I$ (gap), combine resistors seen from $L$ or $C$ after the switch.",
+    "**Dependent source present:** turn off independent sources, put a test voltage $V_T$ where $L$ or $C$ was, and find $R_{\\mathrm{Th}} = V_T/i_T$ (see Step 4 below)."
+   ],
+   "ordered": false,
+   "type": "list"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "f455e3dd-dab8-4708-8ce8-c2803944152b",
+     "source_id": "0ff60899-d5f4-40f2-a254-cd9df23a5b8b",
+     "version": 1
+    }
+   ],
+   "id": "4e6d9692-ab58-4c68-a8d7-481d1fb3bf07",
+   "text": "```circuitsteps\ntitle \"★ Week 9 Tutorial Q1 — Step-by-step snapshots (RL + dependent source)\"\n== Original circuit\nI1 0,0 -> 0,3 \"$20\\,\\mathrm{mA}$\"\nR1 0,3 -> 3,3 \"$10\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\"\nL1 6,3 -> 6,0 \"$4\\,\\mathrm{mH}$\" v=\"$v_o$\"\nS1 6,3 -> 9,3 \"$t=0$\" action=close i=\"$i_\\Delta$\"\nR4 9,3 -> 9,0 \"$8\\,\\Omega$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$9i_\\Delta$\"\nwire 12,3 -> 15,3\nI2 15,3 -> 15,0 \"$50\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\nlabel 3,3 \"$a$\" above\nlabel 6,3 \"$b$\" below\nlabel 9,3 \"$c$\" above\nground 0,0\n--\nSwitch has been open a long time, closes at $t=0$. Find $v_o(t)$ for $t \\ge 0^+$.\n\n== 1. Before ($t=0^-$): switch open, $L$ = wire\nI1 0,0 -> 0,3 \"$20\\,\\mathrm{mA}$\"\nR1 0,3 -> 3,3 \"$10\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\" i=\"$i_1$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\" i=\"$i_L$\"\nwire 6,3 -> 6,0\nwire 6,0 -> 0,0\n#= path 3,3 -> 6,3 -> 6,0 \"\" color=pink\n#= text 7.2,1.5 \"$15\\,\\mathrm{mA}$\" color=blue\nlabel 3,3 \"$a$\" above\nlabel 6,3 \"$b$\" below\nground 0,0\n#+ $i_L(0^-) = 15\\,\\mathrm{mA}$\n--\n**Method: Nodal Analysis (KCL)** at **Node $a$** ($20\\,\\mathrm{mA}$ enters; $i_1, i_L$ leave):\n$$\n\\text{Node } a:\\quad 20\\,\\mathrm{mA} - \\frac{V_a}{15} - \\frac{V_a}{5} = 0 \\implies V_a = 75\\,\\mathrm{mV} \\implies i_L(0^-) = \\frac{V_a}{5} = 15\\,\\mathrm{mA}\n$$\n\n== 2. Start ($t=0^+$): switch closes, $L$ = $15\\,\\mathrm{mA}$ source\nI1 0,0 -> 0,3 \"$20\\,\\mathrm{mA}$\"\nR1 0,3 -> 3,3 \"$10\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\" i=\"$i_1$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\" i=\"$i_2$\"\nI3 6,3 -> 6,0 \"$15\\,\\mathrm{mA}$\" v=\"$v_o(0^+)$\"\nwire 6,3 -> 9,3\nR4 9,3 -> 9,0 \"$8\\,\\Omega$\" i=\"$i_3$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$9i_\\Delta$\"\nwire 12,3 -> 15,3\nI2 15,3 -> 15,0 \"$50\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= path 6,3 -> 9,3 \"$i_\\Delta$\" color=pink\n#= text 3,3.8 \"$V_A=15\\,\\mathrm{mV}$\" color=blue\n#= text 7.5,3.8 \"$v_o=-80\\,\\mathrm{mV}$\" color=green\nlabel 3,3 \"$a$\" above\nlabel 6,3 \"$b$\" below\nlabel 9,3 \"$c$\" above\nground 0,0\n#+ $v_o(0^+) = -80\\,\\mathrm{mV}$\n--\n**Method: Nodal Analysis (KCL)** at **Nodes $a$, $b$, $c$** ($L \\to 15\\,\\mathrm{mA}$ source; arrows show entering $+$ / leaving $-$):\n$$\n\\begin{aligned}\n\\text{Node } a:\\quad & 20\\,\\mathrm{mA} - \\frac{V_A}{15} - \\frac{V_A-v_o}{5} = 0 \\\\\n\\text{Node } b\\;(v_o):\\quad & \\frac{V_A-v_o}{5} - 15\\,\\mathrm{mA} - i_\\Delta = 0 \\\\\n\\text{Node } c\\;(v_o):\\quad & i_\\Delta + 9i_\\Delta - \\frac{v_o}{8} - 50\\,\\mathrm{mA} = 0\n\\end{aligned}\n$$\nSolving gives $V_A = 15\\,\\mathrm{mV}$, $i_\\Delta = 4\\,\\mathrm{mA}$, and $v_o(0^+) = -80\\,\\mathrm{mV}$.\n\n== 3. Final ($t\\to\\infty$): $L$ = wire again\nI1 0,0 -> 0,3 \"$20\\,\\mathrm{mA}$\"\nR1 0,3 -> 3,3 \"$10\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\"\nwire 6,3 -> 6,0\nwire 6,3 -> 9,3\nR4 9,3 -> 9,0 \"$8\\,\\Omega$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$9i_\\Delta$\"\nwire 12,3 -> 15,3\nI2 15,3 -> 15,0 \"$50\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= text 6,3.7 \"$v_o(\\infty)=0$\" color=green\nground 0,0\n#+ $v_o(\\infty) = 0\\,\\mathrm{V}$\n--\nLong after $t=0$, $L$ is a short circuit directly across $v_o$, so $v_o(\\infty) = 0\\,\\mathrm{V}$.\n\n== 4. Shape ($R_{\\mathrm{Th}}$): turn off $I_1, I_2$, apply test voltage $V_T$\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\" i_rev=\"$i_{20}$\"\nV1 6,3 -> 6,0 \"$V_T$\" i_rev=\"$i_T$\"\nwire 6,3 -> 9,3\nR4 9,3 -> 9,0 \"$8\\,\\Omega$\" i=\"$i_8$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$9i_\\Delta$\"\nwire 12,0 -> 3,0\n#= path 6,3 -> 9,3 \"$i_\\Delta$\" color=pink\n#= region 1.95,-0.6 6.9,3.7 \"20 Ω\" color=accent\nlabel 6,3 \"$b\\,(V_T)$\" above\nlabel 9,3 \"$c\\,(V_T)$\" above\nground 3,0\n#+ $R_{\\mathrm{Th}} = 16\\,\\Omega$\n#+ $\\tau = 0.25\\,\\mathrm{ms}$\n--\n**Method: Thévenin Test Source + KCL** at **Nodes $c$ and $b$** (both at $V_T$; arrows show entering $+$ / leaving $-$):\n$$\n\\begin{aligned}\n\\text{Node } c\\;(V_T):\\quad & i_\\Delta + 9i_\\Delta - \\frac{V_T}{8} = 0 \\implies i_\\Delta = \\frac{V_T}{80} \\\\\n\\text{Node } b\\;(V_T):\\quad & i_T - \\frac{V_T}{20} - i_\\Delta = 0 \\implies i_T - \\frac{V_T}{20} - \\frac{V_T}{80} = 0 \\implies R_{\\mathrm{Th}} = \\frac{V_T}{i_T} = 16\\,\\Omega\n\\end{aligned}\n$$\nThen $\\tau = L/R_{\\mathrm{Th}} = 4\\,\\mathrm{mH}/16\\,\\Omega = 0.25\\,\\mathrm{ms}$ ($1/\\tau = 4000\\,\\mathrm{s^{-1}}$). *(Erratum: tutorial sheet writes $\\tau=R/L$ as a typo, then computes $L/R$.)*\n\n== 5. Constants & Answer\nI1 0,0 -> 0,3 \"$20\\,\\mathrm{mA}$\"\nR1 0,3 -> 3,3 \"$10\\,\\Omega$\"\nR2 3,3 -> 3,0 \"$15\\,\\Omega$\"\nR3 3,3 -> 6,3 \"$5\\,\\Omega$\"\nL1 6,3 -> 6,0 \"$4\\,\\mathrm{mH}$\" v=\"$v_o$\"\nwire 6,3 -> 9,3\nR4 9,3 -> 9,0 \"$8\\,\\Omega$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$9i_\\Delta$\"\nwire 12,3 -> 15,3\nI2 15,3 -> 15,0 \"$50\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= text 6,3.7 \"$-80e^{-4000t}\\,\\mathrm{mV}$\" color=green\nground 0,0\n--\nPlug $v_o(\\infty)=0$, $v_o(0^+)=-80\\,\\mathrm{mV}$, and $1/\\tau=4000\\,\\mathrm{s^{-1}}$ into $x_f+[x(0^+)-x_f]e^{-t/\\tau}$:\n$$\nv_o(t) = -80e^{-4000t}\\,\\mathrm{mV}, \\qquad t \\ge 0^+\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "6e07752e-c0e8-45e9-9cdc-f47ec960e1fc",
+   "text": "```circuitsteps\ntitle \"Practice Example — Step-by-step snapshots (RC + dependent source)\"\n== Original circuit\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$5\\,\\mu\\mathrm{F}$\" v=\"$v_C$\" i=\"$i_C$\"\nS1 6,3 -> 9,3 \"$t=0$\" action=close i=\"$i_\\Delta$\"\nR3 9,3 -> 9,0 \"$3\\,\\mathrm{k\\Omega}$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$3i_\\Delta$\"\nwire 12,3 -> 15,3\nI1 15,3 -> 15,0 \"$2\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\nlabel 6,3 \"$a$\" above\nlabel 9,3 \"$b$\" above\nground 0,0\n--\nSwitch has been open a long time, closes at $t=0$. Find $v_C(t)$ and $i_C(t)$ for $t \\ge 0^+$.\n\n== 1. Before ($t=0^-$): switch open, $C$ = open circuit\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_1$\"\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nwire 3,3 -> 6,3\ngap 6,3 -> 6,0 v=\"$v_C(0^-)$\"\nwire 6,0 -> 0,0\n#= text 6.8,1.5 \"$12\\,\\mathrm{V}$\" color=blue\nlabel 3,3 \"$a$\" above\nground 0,0\n#+ $v_C(0^-) = 12\\,\\mathrm{V}$\n--\n**Method: Nodal Analysis (KCL)** at **Node $a$** (switch open, $C$ = open so $i_C(0^-)=0$; $i_1$ enters, $i_2$ leaves):\n$$\n\\text{Node } a:\\quad \\frac{24 - v_C(0^-)}{12\\,\\mathrm{k\\Omega}} - \\frac{v_C(0^-)}{12\\,\\mathrm{k\\Omega}} = 0 \\implies v_C(0^-) = 12\\,\\mathrm{V}\n$$\n\n== 2. Start ($t=0^+$): switch closes, $C$ = $12\\,\\mathrm{V}$ source\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_1$\"\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nwire 3,3 -> 6,3\nV2 6,3 -> 6,0 \"$12\\,\\mathrm{V}$\" i=\"$i_C(0^+)$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$3\\,\\mathrm{k\\Omega}$\" i=\"$i_3$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$3i_\\Delta$\"\nwire 12,3 -> 15,3\nI1 15,3 -> 15,0 \"$2\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= path 6,3 -> 9,3 \"$i_\\Delta$\" color=pink\nlabel 6,3 \"$a\\,(12\\,\\mathrm{V})$\" above\nlabel 9,3 \"$b\\,(12\\,\\mathrm{V})$\" above\nground 0,0\n#+ $v_C(0^+) = 12\\,\\mathrm{V}$\n#+ $i_C(0^+) = -1.5\\,\\mathrm{mA}$\n--\n**Method: Nodal Analysis (KCL)** at **Nodes $b$ and $a$** ($v_C$ cannot jump, so both sit at $12\\,\\mathrm{V}$):\n$$\n\\begin{aligned}\n\\text{Node } b\\;(12\\,\\mathrm{V}):\\quad & i_\\Delta + 3i_\\Delta - \\frac{12}{3\\,\\mathrm{k\\Omega}} - 2\\,\\mathrm{mA} = 0 \\implies i_\\Delta(0^+) = 1.5\\,\\mathrm{mA} \\\\\n\\text{Node } a\\;(12\\,\\mathrm{V}):\\quad & \\frac{24-12}{12\\,\\mathrm{k\\Omega}} - \\frac{12}{12\\,\\mathrm{k\\Omega}} - i_C(0^+) - i_\\Delta(0^+) = 0 \\implies i_C(0^+) = -1.5\\,\\mathrm{mA}\n\\end{aligned}\n$$\n*(Note: $i_C$ jumps from $0$ to $-1.5\\,\\mathrm{mA}$ — allowed because only $v_C$ is continuous!)*\n\n== 3. Final ($t\\to\\infty$): switch closed, $C$ = open circuit again\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_1$\"\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nwire 3,3 -> 6,3\ngap 6,3 -> 6,0 v=\"$v_C(\\infty)$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$3\\,\\mathrm{k\\Omega}$\" i=\"$i_3$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$3i_\\Delta$\"\nwire 12,3 -> 15,3\nI1 15,3 -> 15,0 \"$2\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= path 6,3 -> 9,3 \"$i_\\Delta$\" color=pink\nlabel 6,3 \"$a\\,(v_f)$\" above\nlabel 9,3 \"$b\\,(v_f)$\" above\nground 0,0\n#+ $v_C(\\infty) = 6\\,\\mathrm{V}$\n--\n**Method: Nodal Analysis (KCL)** at **Nodes $a$ and $b$** ($C$ = open, both at $v_f = v_C(\\infty)$):\n$$\n\\begin{aligned}\n\\text{Node } a\\;(v_f):\\quad & \\frac{24-v_f}{12\\,\\mathrm{k\\Omega}} - \\frac{v_f}{12\\,\\mathrm{k\\Omega}} - i_\\Delta = 0 \\implies i_\\Delta = 2\\,\\mathrm{mA} - \\frac{v_f}{6\\,\\mathrm{k\\Omega}} \\\\\n\\text{Node } b\\;(v_f):\\quad & i_\\Delta + 3i_\\Delta - \\frac{v_f}{3\\,\\mathrm{k\\Omega}} - 2\\,\\mathrm{mA} = 0\n\\end{aligned}\n$$\nSubstitute $i_\\Delta$ into Node $b$: $4\\left(2\\,\\mathrm{mA}-\\frac{v_f}{6\\,\\mathrm{k\\Omega}}\\right) - \\frac{v_f}{3\\,\\mathrm{k\\Omega}} - 2\\,\\mathrm{mA} = 0 \\implies v_C(\\infty) = 6\\,\\mathrm{V}$ ($i_\\Delta = 1\\,\\mathrm{mA}$).\n\n== 4. Shape ($R_{\\mathrm{Th}}$): turn off $24\\,\\mathrm{V}$ (short) & $2\\,\\mathrm{mA}$ (open), apply $V_T$\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\"\nwire 0,3 -> 0,0\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\nV2 6,3 -> 6,0 \"$V_T$\" i_rev=\"$i_T$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$3\\,\\mathrm{k\\Omega}$\" i=\"$i_3$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$3i_\\Delta$\"\nwire 12,0 -> 0,0\n#= path 6,3 -> 9,3 \"$i_\\Delta$\" color=pink\n#= path 6,3 -> 3,3 \"$i_L$\" color=blue\n#= region -0.6,-0.5 4.2,3.6 \"6 kΩ\" color=accent\nlabel 6,3 \"$a\\,(V_T)$\" above\nlabel 9,3 \"$b\\,(V_T)$\" above\nground 0,0\n#+ $R_{\\mathrm{Th}} = 4\\,\\mathrm{k\\Omega}$\n#+ $\\tau = 20\\,\\mathrm{ms}$\n--\n**Method: Thévenin Test Source + KCL** at **Nodes $b$ and $a$** (left $12\\,\\mathrm{k\\Omega}\\parallel 12\\,\\mathrm{k\\Omega} = 6\\,\\mathrm{k\\Omega}$; arrows show entering $+$ / leaving $-$):\n$$\n\\begin{aligned}\n\\text{Node } b\\;(V_T):\\quad & i_\\Delta + 3i_\\Delta - \\frac{V_T}{3\\,\\mathrm{k\\Omega}} = 0 \\implies i_\\Delta = \\frac{V_T}{12\\,\\mathrm{k\\Omega}} \\\\\n\\text{Node } a\\;(V_T):\\quad & i_T - \\frac{V_T}{6\\,\\mathrm{k\\Omega}} - i_\\Delta = 0 \\implies i_T - \\frac{V_T}{6\\,\\mathrm{k\\Omega}} - \\frac{V_T}{12\\,\\mathrm{k\\Omega}} = 0 \\implies R_{\\mathrm{Th}} = \\frac{V_T}{i_T} = 4\\,\\mathrm{k\\Omega}\n\\end{aligned}\n$$\nThen $\\tau = R_{\\mathrm{Th}}C = (4\\,\\mathrm{k\\Omega})(5\\,\\mu\\mathrm{F}) = 20\\,\\mathrm{ms}$ ($1/\\tau = 50\\,\\mathrm{s^{-1}}$).\n\n== 5. Constants & Answer\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$12\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$5\\,\\mu\\mathrm{F}$\" v=\"$v_C(t)$\" i=\"$i_C(t)$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 9,0 \"$3\\,\\mathrm{k\\Omega}$\"\nwire 9,3 -> 12,3\nG1 12,0 -> 12,3 \"$3i_\\Delta$\"\nwire 12,3 -> 15,3\nI1 15,3 -> 15,0 \"$2\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= text 6,3.7 \"$v_C(t)=6+6e^{-50t}\\,\\mathrm{V}$\" color=green\nground 0,0\n--\nPlug $v_C(\\infty)=6\\,\\mathrm{V}$, $v_C(0^+)=12\\,\\mathrm{V}$, and $1/\\tau=50\\,\\mathrm{s^{-1}}$ into $x_f + [x(0^+)-x_f]e^{-t/\\tau}$:\n$$\nv_C(t) = 6 + 6e^{-50t}\\,\\mathrm{V}, \\qquad i_C(t) = C\\frac{dv_C}{dt} = -1.5e^{-50t}\\,\\mathrm{mA}, \\qquad t \\ge 0^+\n$$\n*(Check: $i_C(0^+) = -1.5\\,\\mathrm{mA}$, matching Step 2!)*\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$v_0(25\\,\\mathrm{ms}) = -5.01\\,\\mathrm{V}$",
+   "citations": [
+    {
+     "chunk_id": "b637f011-c48c-45e6-8643-95babd469215",
+     "source_id": "0ff60899-d5f4-40f2-a254-cd9df23a5b8b",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "9813521b-18f3-492d-8f62-67e185faf362",
+   "origin": "source",
+   "prompt": "For $t<0$, switch 1 is at $a$ and switch 2 is open. At $t=0$, switch 1 moves to $b$. At $t=10\\,\\mathrm{ms}$, switch 2 closes for $10\\,\\mathrm{ms}$, then opens at $t=20\\,\\mathrm{ms}$. Find $v_0(25\\,\\mathrm{ms})$.\n\n```schematic\nI1 0,0 -> 0,3 \"$15\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$10\\,\\Omega$\" i=\"$i_1$\"\nS1 3,3 -> 6,3 \"$a$\" action=open\nS2 6,0 -> 6,3 \"$b$\" action=close flip\nR2 6,3 -> 9,3 \"$5\\,\\Omega$\" i=\"$i_L$\"\nL1 9,3 -> 9,0 \"$50\\,\\mathrm{mH}$\" v=\"$v_0$\" i=\"$i_L$\"\nS3 9,3 -> 12,3 \"$\\mathrm{SW2}$\" action=close\nR3 12,3 -> 12,0 \"$20\\,\\Omega$\" flip\nwire 12,0 -> 0,0\nlabel 3,3 \"$a$\" above\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"★ Week 9 Tutorial Q3 — Step-by-step sequential switching\"\n== 1. Before ($t=0^-$): SW1 at $a$, SW2 open, $L$ = wire\nI1 0,0 -> 0,3 \"$15\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$10\\,\\Omega$\" i=\"$i_1$\"\nwire 3,3 -> 6,3\nR2 6,3 -> 9,3 \"$5\\,\\Omega$\" i=\"$i_L$\"\nwire 9,3 -> 9,0\nwire 9,0 -> 0,0\n#= path 3,3 -> 9,3 -> 9,0 \"$i_L(0^-)=10\\,\\mathrm{A}$\" color=pink\nlabel 3,3 \"$a$\" above\nground 0,0\n#+ $i_L(0^-) = 10\\,\\mathrm{A}$\n--\n**Before ($t=0^-$) — Nodal Analysis (KCL)** at **Node $a$** ($15\\,\\mathrm{A}$ enters; $i_1$ and $i_L$ leave):\n$$\n\\text{Node } a:\\quad 15\\,\\mathrm{A} - \\frac{V_a}{10} - \\frac{V_a}{5} = 0 \\implies V_a = 50\\,\\mathrm{V} \\implies i_L(0^-) = \\frac{50}{5} = 10\\,\\mathrm{A}\n$$\n\n== 2. Interval 1 ($0 \\le t \\le 10\\,\\mathrm{ms}$): SW1 moves to $b$, SW2 open\nwire 6,0 -> 6,3\nR2 6,3 -> 9,3 \"$5\\,\\Omega$\" i=\"$i_L$\"\nL1 9,3 -> 9,0 \"$50\\,\\mathrm{mH}$\" v=\"$v_0$\" i=\"$i_L$\"\nwire 9,0 -> 6,0\n#= text 7.5,3.7 \"$\\tau_1 = 10\\,\\mathrm{ms}$\" color=blue\nground 6,0\n#+ $i_L(10\\,\\mathrm{ms}) = 3.679\\,\\mathrm{A}$\n--\nLeft source is disconnected; $L$ discharges through $R_1 = 5\\,\\Omega$ ($I_f = 0$):\n$$\n\\tau_1 = \\frac{L}{R_1} = \\frac{50\\,\\mathrm{mH}}{5\\,\\Omega} = 10\\,\\mathrm{ms} \\implies i_L(t) = 10e^{-100t}\\,\\mathrm{A} \\implies i_L(10\\,\\mathrm{ms}) = 10e^{-1} = 3.679\\,\\mathrm{A}\n$$\n\n== 3. Interval 2 ($10 \\le t \\le 20\\,\\mathrm{ms}$): SW2 closes ($20\\,\\Omega$ in parallel)\nwire 6,0 -> 6,3\nR2 6,3 -> 9,3 \"$5\\,\\Omega$\"\nL1 9,3 -> 9,0 \"$50\\,\\mathrm{mH}$\" v=\"$v_0$\" i=\"$i_L$\"\nwire 9,3 -> 12,3\nR3 12,3 -> 12,0 \"$20\\,\\Omega$\" flip\nwire 12,0 -> 6,0\n#= text 9,3.7 \"$R_2 = 5\\parallel 20 = 4\\,\\Omega$\" color=blue\nground 6,0\n#+ $i_L(20\\,\\mathrm{ms}) = 1.653\\,\\mathrm{A}$\n--\n$L$ now sees $R_2 = 5\\parallel 20 = 4\\,\\Omega$, starting from $i_L(10\\,\\mathrm{ms}) = 3.679\\,\\mathrm{A}$ ($I_f = 0$):\n$$\n\\tau_2 = \\frac{50\\,\\mathrm{mH}}{4\\,\\Omega} = 12.5\\,\\mathrm{ms} \\implies i_L(20\\,\\mathrm{ms}) = 3.679\\,e^{-(20-10)/12.5} = 3.679\\,e^{-0.8} = 1.653\\,\\mathrm{A}\n$$\n\n== 4. Interval 3 ($t \\ge 20\\,\\mathrm{ms}$): SW2 opens again, find $v_0(25\\,\\mathrm{ms})$\nwire 6,0 -> 6,3\nR2 6,3 -> 9,3 \"$5\\,\\Omega$\" i=\"$i_L$\"\nL1 9,3 -> 9,0 \"$50\\,\\mathrm{mH}$\" v=\"$v_0$\" i=\"$i_L$\"\nwire 9,0 -> 6,0\n#= text 7.5,3.7 \"$v_0(25\\,\\mathrm{ms}) = -5.01\\,\\mathrm{V}$\" color=green\nground 6,0\n#+ $i_L(25\\,\\mathrm{ms}) = 1.003\\,\\mathrm{A}$\n#+ $v_0(25\\,\\mathrm{ms}) = -5.01\\,\\mathrm{V}$\n--\nBack to $R_3 = 5\\,\\Omega$ ($\\tau_3 = 10\\,\\mathrm{ms}$), starting from $i_L(20\\,\\mathrm{ms}) = 1.653\\,\\mathrm{A}$:\n$$\ni_L(25\\,\\mathrm{ms}) = 1.653\\,e^{-(25-20)/10} = 1.653\\,e^{-0.5} = 1.003\\,\\mathrm{A}\n$$\n**Answer — KVL around the loop:** $v_0 + 5i_L = 0 \\implies v_0(25\\,\\mathrm{ms}) = -5(1.003) = -5.01\\,\\mathrm{V}$. *(Erratum: tutorial sheet omits $L$ in $v_0=di_L/dt$ and rounds to $-5.003\\,\\mathrm{V}$.)*\n```",
+   "steps": [],
+   "title": "Try it · ★ Week 9 Tutorial Q3 — Sequential switching",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "74e9e178-874a-4c0f-9ed4-168247c2db21",
+   "level": 2,
+   "text": "Series RLC circuits",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "1fe34952-6c1d-418e-aca1-0abf548d1ff6",
+   "text": "After the switch, $R$, $L$, and $C$ sit in **one single loop** (same current $i$). Only $\\alpha$ and the $0^+$ derivative change from Midterm 2:",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Feature",
+    "Parallel RLC (Midterm 2)",
+    "Series RLC (new)"
+   ],
+   "id": "4d3240aa-04ec-42b1-8fde-29ff4c574865",
+   "rows": [
+    [
+     "Natural: track",
+     "$v$ (or $i_L$)",
+     "$i$"
+    ],
+    [
+     "Step: track",
+     "$i_L \\to I_f = I$",
+     "$v_C \\to V_f = V$"
+    ],
+    [
+     "$\\alpha$",
+     "$1/(2RC)$",
+     "$\\mathbf{R/(2L)}$"
+    ],
+    [
+     "$\\omega_0$",
+     "$1/\\sqrt{LC}$",
+     "$1/\\sqrt{LC}$ (same)"
+    ],
+    [
+     "2nd initial value at $0^+$",
+     "$dv/dt(0^+) = i_C(0^+)/C$",
+     "$\\mathbf{di/dt(0^+) = v_L(0^+)/L}$ (KVL) or $dv_C/dt(0^+) = i(0^+)/C$"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Condition",
+    "Damping",
+    "Natural ($x_f=0$)",
+    "Step ($x_f\\ne 0$)"
+   ],
+   "id": "2cc99661-c41f-4ff6-8a65-32d90186161c",
+   "rows": [
+    [
+     "$\\alpha > \\omega_0$",
+     "Overdamped",
+     "$A_1 e^{s_1 t} + A_2 e^{s_2 t}$",
+     "$x_f + A_1' e^{s_1 t} + A_2' e^{s_2 t}$"
+    ],
+    [
+     "$\\alpha = \\omega_0$",
+     "Critical",
+     "$D_1 t e^{-\\alpha t} + D_2 e^{-\\alpha t}$",
+     "$x_f + D_1' t e^{-\\alpha t} + D_2' e^{-\\alpha t}$"
+    ],
+    [
+     "$\\alpha < \\omega_0$",
+     "Underdamped",
+     "$e^{-\\alpha t}(B_1\\cos\\omega_d t + B_2\\sin\\omega_d t)$",
+     "$x_f + e^{-\\alpha t}(B_1'\\cos\\omega_d t + B_2'\\sin\\omega_d t)$"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "answer": "$500\\,\\Omega$: underdamped; $2000\\,\\Omega$: critical; $3500\\,\\Omega$: overdamped.",
+   "citations": [
+    {
+     "chunk_id": "505a2128-93f4-449a-a311-51fcbeafb2ff",
+     "source_id": "d28cd690-29f8-4513-9501-34d2958f3a98",
+     "version": 1
+    }
+   ],
+   "id": "624f9c12-04b3-4883-8c7f-e52b5f2df33f",
+   "prompt": "With $C = 0.1\\,\\mu\\mathrm{F}$ and $L = 100\\,\\mathrm{mH}$, classify damping for $R = 500,\\ 2000,\\ 3500\\,\\Omega$.",
+   "steps": [
+    {
+     "explanation": "**Shape:** $\\omega_0 = 1/\\sqrt{(0.1)(0.1\\mu)} = 10\\,000\\,\\mathrm{rad/s}$ and $\\alpha = R/(2L)$:",
+     "latex": "\\alpha = 2500\\ (\\text{underdamped}), \\quad 10\\,000\\ (\\text{critical}), \\quad 17\\,500\\,\\mathrm{s^{-1}}\\ (\\text{overdamped})"
+    }
+   ],
+   "title": "★ Eren Week 9, p16 — Bigger R means more damping in series RLC",
+   "type": "worked_example"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "cca6f09f-09c8-4236-9f3b-ae14aee6ed32",
+     "source_id": "d28cd690-29f8-4513-9501-34d2958f3a98",
+     "version": 1
+    }
+   ],
+   "id": "1d8e3afd-168e-4e23-bff1-ae32be8476bc",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 9, p14–15 (Example 8.11) — Series RLC natural response\"\n== 1. Before ($t=0^-$): switch open\nC1 0,3 -> 0,0 \"$0.1\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nS1 0,3 -> 3,3 \"$t=0$\" action=close\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 6,0 \"$560\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= text 0,3.7 \"$v_C(0^-)=100\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_C(0^-) = 100\\,\\mathrm{V}$\n#+ $i(0^-) = 0\\,\\mathrm{A}$\n--\nCapacitor is pre-charged to $100\\,\\mathrm{V}$; switch is open so $i(0^-) = 0$.\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$)\nC1 0,3 -> 0,0 \"$0.1\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nwire 0,3 -> 3,3\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 6,0 \"$560\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= mesh 3,1.5 \"$i$\" cw r=0.8 color=purple\nground 0,0\n#+ $\\alpha = 2800\\,\\mathrm{s^{-1}}$\n#+ $\\omega_d = 9600\\,\\mathrm{rad/s}$\n#+ $I_f = 0\\,\\mathrm{A}$\n--\nSingle series loop after $t=0$:\n$$\n\\alpha = \\frac{560}{2(0.1)} = 2800\\,\\mathrm{s^{-1}}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{(0.1)(0.1\\times 10^{-6})}} = 10\\,000\\,\\mathrm{rad/s}\n$$\nUnderdamped ($\\alpha < \\omega_0$): $\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2} = 9600\\,\\mathrm{rad/s}$. No source $\\implies I_f = 0$.\n\n== 3. Start ($t=0^+$): KVL for $di/dt(0^+)$\nV1 0,3 -> 0,0 \"$100\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\" v=\"$v_L(0^+)$\"\nR1 6,3 -> 6,0 \"$560\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= path 0,3 -> 6,3 -> 6,0 \"$i(0^+)=0$\" color=pink\n#= text 3,1.5 \"$v_L(0^+)=100\\,\\mathrm{V}$\" color=green\nground 0,0\n#+ $di/dt(0^+) = 1000\\,\\mathrm{A/s}$\n--\n**Method: KVL around the loop** ($C \\to 100\\,\\mathrm{V}$ source, $i(0^+)=0$) $\\implies v_L(0^+) = 100 - 560(0) = 100\\,\\mathrm{V}$:\n$$\n\\frac{di}{dt}(0^+) = \\frac{v_L(0^+)}{L} = \\frac{100}{0.1} = 1000\\,\\mathrm{A/s}\n$$\n\n== 4. Constants & Answer\nC1 0,3 -> 0,0 \"$0.1\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nwire 0,3 -> 3,3\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 6,0 \"$560\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$i = 104.2e^{-2800t}\\sin 9600t\\,\\mathrm{mA}$\" color=green\nground 0,0\n--\n**Method: Match initial conditions + KVL** ($v_C = Ri + L\\,di/dt$). Match $i(t) = e^{-2800t}(B_1\\cos 9600t + B_2\\sin 9600t)$: $B_1 = 0$, $9600B_2 = 1000 \\implies B_2 = 104.2\\,\\mathrm{mA}$.\n$$\ni(t) = 104.2e^{-2800t}\\sin(9600t)\\,\\mathrm{mA}, \\qquad v_C(t) = Ri + L\\frac{di}{dt} = e^{-2800t}(100\\cos 9600t + 29.17\\sin 9600t)\\,\\mathrm{V}\n$$\n*(Slide p15 writes $V_0=-100\\,\\mathrm{V}$ only because its current arrow enters the $+$ plate of $C$; same physical discharge.)*\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "816536df-9597-4acb-b03a-d2d4361c22b0",
+     "source_id": "d28cd690-29f8-4513-9501-34d2958f3a98",
+     "version": 1
+    }
+   ],
+   "id": "f856c4d4-974f-41c0-9c02-6eb2f2505207",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 9, p19–20 (Example 8.12) — Series RLC step response\"\n== 1. Before ($t=0^-$) & Shape ($t>0$)\nV1 0,3 -> 0,0 \"$48\\,\\mathrm{V}$\"\nS1 0,3 -> 3,3 \"$t=0$\" action=close\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 9,3 \"$280\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$0.4\\,\\mu\\mathrm{F}$\" v=\"$v_C$\" flip\nwire 9,0 -> 0,0\nground 0,0\n#+ $v_C(0^-)=0,\\ i(0^-)=0$\n#+ $\\alpha = 1400\\,\\mathrm{s^{-1}}$\n#+ $\\omega_d = 4800\\,\\mathrm{rad/s}$\n--\nNo initial energy stored. After $t=0$: $\\alpha = \\frac{280}{2(0.1)} = 1400\\,\\mathrm{s^{-1}}$, $\\omega_0 = \\frac{1}{\\sqrt{0.1\\cdot 0.4\\mu}} = 5000\\,\\mathrm{rad/s} \\implies$ underdamped, $\\omega_d = 4800\\,\\mathrm{rad/s}$.\n\n== 2. Final ($t\\to\\infty$): $L$ = wire, $C$ = open\nV1 0,3 -> 0,0 \"$48\\,\\mathrm{V}$\"\nwire 0,3 -> 6,3\nR1 6,3 -> 9,3 \"$280\\,\\Omega$\"\ngap 9,3 -> 9,0 v=\"$V_f$\"\nwire 9,0 -> 0,0\n#= text 4.5,1.5 \"$V_f = 48\\,\\mathrm{V}$\" color=green\nground 0,0\n#+ $V_f = 48\\,\\mathrm{V}$\n--\nAt DC steady state, $C$ blocks current ($i=0$), so the entire $48\\,\\mathrm{V}$ sits across $C$: $V_f = 48\\,\\mathrm{V}$.\n\n== 3. Start ($t=0^+$) & Constants\nV1 0,3 -> 0,0 \"$48\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 9,3 \"$280\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$0.4\\,\\mu\\mathrm{F}$\" v=\"$v_C$\" flip\nwire 9,0 -> 0,0\n#= path 0,3 -> 9,3 -> 9,0 \"$i(0^+)=0$\" color=pink\nground 0,0\n#+ $B_1' = -48\\,\\mathrm{V}$\n#+ $B_2' = -14\\,\\mathrm{V}$\n--\n$v_C(0^+)=0$ and $dv_C/dt(0^+) = i(0^+)/C = 0$. Match $v_C(t) = 48 + e^{-1400t}(B_1'\\cos 4800t + B_2'\\sin 4800t)$:\n$$\n0 = 48 + B_1' \\implies B_1' = -48\\,\\mathrm{V}, \\qquad -1400(-48) + 4800B_2' = 0 \\implies B_2' = -14\\,\\mathrm{V}\n$$\n\n== 4. Answer ($v_C$ and derived $i$)\nV1 0,3 -> 0,0 \"$48\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nL1 3,3 -> 6,3 \"$100\\,\\mathrm{mH}$\"\nR1 6,3 -> 9,3 \"$280\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$0.4\\,\\mu\\mathrm{F}$\" v=\"$v_C$\" flip\nwire 9,0 -> 0,0\n#= text 4.5,1.5 \"$i = 100e^{-1400t}\\sin 4800t\\,\\mathrm{mA}$\" color=green\nground 0,0\n--\nWrite $v_C(t)$, then differentiate for $i = C\\,dv_C/dt$ (the cosine terms cancel):\n$$\nv_C(t) = 48 - 48e^{-1400t}\\cos 4800t - 14e^{-1400t}\\sin 4800t\\,\\mathrm{V}, \\qquad i(t) = 100e^{-1400t}\\sin 4800t\\,\\mathrm{mA}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "f0adc262-e5e6-4626-900e-4d57615aa591",
+   "text": "**Non-continuous quantities & peaks:** Always find $i_L$ or $v_C$ first, then differentiate ($v_L = L\\,di/dt$, $i = C\\,dv_C/dt$). For a peak, set its derivative to $0$.",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "39752549-63a8-4476-835b-4b610298d88e",
+     "source_id": "7851672b-c8fe-4ec9-a560-4eb581322dee",
+     "version": 1
+    }
+   ],
+   "id": "36ff5c09-b35d-4107-be01-da67693b93c2",
+   "text": "```circuitsteps\ntitle \"★ Week 10 Tutorial Q1 (a–c) — Inductor voltage $v_o$ and its peak\"\n== 1. Before ($t=0^-$): switch shorts $C$, $L$ = wire\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$4800\\,\\Omega$\" i=\"$i_L$\"\nwire 6,3 -> 6,0\nwire 6,0 -> 0,0\n#= path 0,3 -> 6,3 -> 6,0 \"$i_L(0^-)=-15\\,\\mathrm{mA}$\" color=pink\nground 0,0\n#+ $i_L(0^-) = -15\\,\\mathrm{mA}$\n#+ $v_C(0^-) = 0\\,\\mathrm{V}$\n--\n**Method: Ohm's Law** ($C$ shorted, $L$ = wire): $i_L(0^-) = -72/4800 = -15\\,\\mathrm{mA}$.\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$)\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nC1 0,3 -> 3,3 \"$4\\,\\mathrm{nF}$\"\nR1 3,3 -> 6,3 \"$4800\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $\\alpha = 37\\,500\\,\\mathrm{s^{-1}}$\n#+ $\\omega_d = 50\\,000\\,\\mathrm{rad/s}$\n#+ $I_f = 0\\,\\mathrm{A}$\n--\nSwitch opens $\\implies$ series RLC: $\\alpha = \\frac{4800}{2(64\\mathrm{m})} = 37\\,500\\,\\mathrm{s^{-1}}$, $\\omega_0^2 = \\frac{1}{(64\\mathrm{m})(4\\mathrm{n})} = 3.906\\times 10^9 \\implies \\omega_d = 50\\,000\\,\\mathrm{rad/s}$. At $t\\to\\infty$, $C$ blocks DC so $I_f = 0$.\n\n== 3. Start ($t=0^+$) & Constants\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$4800\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o(0^+)=0$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_L(0^+)=0$\" color=blue\nground 0,0\n#+ $B_1 = -15\\,\\mathrm{mA}$\n#+ $B_2 = -11.25\\,\\mathrm{mA}$\n--\n**Method: KVL around the loop** ($v_C(0^+)=0$, $i_L(0^+)=-15\\,\\mathrm{mA}$): $v_L(0^+) = -72 - 4800(-0.015) = 0 \\implies di_L/dt(0^+) = 0$.\n$$\nB_1 = -15\\,\\mathrm{mA}, \\qquad -37\\,500B_1 + 50\\,000B_2 = 0 \\implies B_2 = -11.25\\,\\mathrm{mA}\n$$\n\n== 4. Derive $v_o = L\\,di_L/dt$ & Find Peak\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nC1 0,3 -> 3,3 \"$4\\,\\mathrm{nF}$\"\nR1 3,3 -> 6,3 \"$4800\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_{o,\\max}=29.93\\,\\mathrm{V}$ at $18.55\\,\\mu\\mathrm{s}$\" color=green\nground 0,0\n--\nDifferentiate $i_L(t) = -e^{-37\\,500t}(15\\cos 50\\,000t + 11.25\\sin 50\\,000t)\\,\\mathrm{mA}$ (cosines cancel):\n$$\nv_o(t) = 75e^{-37\\,500t}\\sin(50\\,000t)\\,\\mathrm{V}\n$$\nSet $dv_o/dt = 0 \\implies \\tan(\\omega_d t) = \\omega_d/\\alpha = 4/3 \\implies t = 18.55\\,\\mu\\mathrm{s}$, $v_{o,\\max} = 29.93\\,\\mathrm{V}$.\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$v_o = 601.1e^{-3750t}\\sin(62\\,387t)\\,\\mathrm{V}$; $t = 24.22\\,\\mu\\mathrm{s}$; $v_{o,\\max} = 547.9\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "39752549-63a8-4476-835b-4b610298d88e",
+     "source_id": "7851672b-c8fe-4ec9-a560-4eb581322dee",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "a13d1807-afc3-4102-9691-661edcbd36cf",
+   "origin": "source",
+   "prompt": "Repeat **★ Week 10 Tutorial Q1** with $R = 480\\,\\Omega$ ($L=64\\,\\mathrm{mH}$, $C=4\\,\\mathrm{nF}$, $v_g=-72\\,\\mathrm{V}$).",
+   "solution": "```circuitsteps\ntitle \"★ Week 10 Tutorial Q1 (part d) — Smaller R ($480\\,\\Omega$)\"\n== 1. Before ($t=0^-$): switch shorts $C$, $L$ = wire\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$480\\,\\Omega$\" i=\"$i_L$\"\nwire 6,3 -> 6,0\nwire 6,0 -> 0,0\n#= path 0,3 -> 6,3 -> 6,0 \"$i_L(0^-)=-150\\,\\mathrm{mA}$\" color=pink\nground 0,0\n#+ $i_L(0^-) = -150\\,\\mathrm{mA}$\n#+ $v_C(0^-) = 0\\,\\mathrm{V}$\n--\n**Before ($t=0^-$) — Ohm's Law** ($C$ shorted, $L$ = wire):\n$$\ni_L(0^-) = \\frac{-72\\,\\mathrm{V}}{480\\,\\Omega} = -150\\,\\mathrm{mA}, \\qquad v_C(0^-) = 0\\,\\mathrm{V}\n$$\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): switch opens → series RLC\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nC1 0,3 -> 3,3 \"$4\\,\\mathrm{nF}$\"\nR1 3,3 -> 6,3 \"$480\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $\\alpha = 3750\\,\\mathrm{s^{-1}}$\n#+ $\\omega_d = 62\\,387\\,\\mathrm{rad/s}$\n#+ $I_f = 0\\,\\mathrm{A}$\n--\n**Shape (series RLC):** $\\alpha = \\frac{R}{2L} = \\frac{480}{2(64\\mathrm{m})} = 3750\\,\\mathrm{s^{-1}}$, $\\omega_0^2 = \\frac{1}{LC} = 3.906\\times 10^9 \\implies \\alpha < \\omega_0$ (**underdamped**), $\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2} = 62\\,387\\,\\mathrm{rad/s}$.\n**Final ($t\\to\\infty$):** $C$ is an open circuit in DC, so $I_f = 0$.\n\n== 3. Start ($t=0^+$) & Constants\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$480\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o(0^+)=0$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_L(0^+)=0$\" color=blue\nground 0,0\n#+ $B_1 = -150\\,\\mathrm{mA}$\n#+ $B_2 = -9.016\\,\\mathrm{mA}$\n--\n**Start ($t=0^+$) — KVL around the loop** ($v_C(0^+)=0$, $i_L(0^+)=-150\\,\\mathrm{mA}$):\n$$\nv_L(0^+) = -72 - 480(-0.15) = 0 \\implies \\frac{di_L}{dt}(0^+) = 0\n$$\n**Constants:** $B_1 = i_L(0^+) = -150\\,\\mathrm{mA}$, and $-\\alpha B_1 + \\omega_d B_2 = 0 \\implies B_2 = \\frac{3750(-150\\,\\mathrm{mA})}{62\\,387} = -9.016\\,\\mathrm{mA}$.\n\n== 4. Derive $v_o = L\\,di_L/dt$ & Peak\nV1 0,3 -> 0,0 \"$-72\\,\\mathrm{V}$\"\nC1 0,3 -> 3,3 \"$4\\,\\mathrm{nF}$\"\nR1 3,3 -> 6,3 \"$480\\,\\Omega$\" i=\"$i_L$\"\nL1 6,3 -> 6,0 \"$64\\,\\mathrm{mH}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_{o,\\max}=547.9\\,\\mathrm{V}$ at $24.22\\,\\mu\\mathrm{s}$\" color=green\nground 0,0\n#+ $v_{o,\\max} = 547.9\\,\\mathrm{V}$\n--\nDifferentiate $i_L(t) = e^{-3750t}(-150\\cos 62\\,387t - 9.016\\sin 62\\,387t)\\,\\mathrm{mA}$ (cosine terms cancel):\n$$\nv_o(t) = L\\frac{di_L}{dt} = 601.1e^{-3750t}\\sin(62\\,387t)\\,\\mathrm{V}\n$$\nPeak at $\\frac{dv_o}{dt}=0 \\implies \\tan(\\omega_d t)=\\frac{\\omega_d}{\\alpha} \\implies t = 24.22\\,\\mu\\mathrm{s}$, $v_{o,\\max} = 547.9\\,\\mathrm{V}$.\n```",
+   "steps": [],
+   "title": "Try it · ★ Week 10 Tutorial Q1 (part d) — Smaller R",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "feeb39c9-e9f7-49ff-b37d-f1d2a2d480c9",
+   "text": "**When you see $\\to$ do (cheat card):**",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "When you see…",
+    "Do this first"
+   ],
+   "id": "d3504128-1df8-4d02-9368-fd04e63c15a1",
+   "rows": [
+    [
+     "Switch + one $L$ or $C$",
+     "6 snapshots; $\\tau = L/R_{\\mathrm{Th}}$ or $R_{\\mathrm{Th}}C$."
+    ],
+    [
+     "Dependent source in $R_{\\mathrm{Th}}$",
+     "Turn off independent sources, apply test voltage $V_T$, find $V_T/i_T$."
+    ],
+    [
+     "Several switching times",
+     "Solve interval by interval; end of one is start of next."
+    ],
+    [
+     "$R, L, C$ in one loop after switch",
+     "Series RLC: $\\alpha = R/(2L)$, $\\omega_0 = 1/\\sqrt{LC}$."
+    ],
+    [
+     "Source in series RLC loop",
+     "Step response: track $v_C$ ($V_f = V$)."
+    ],
+    [
+     "No source in series RLC loop",
+     "Natural response: track $i$ ($I_f = 0$)."
+    ],
+    [
+     "Asked for $v_L, v_R, i_C$",
+     "Find $i_L$ or $v_C$ first, then differentiate or use KVL."
+    ],
+    [
+     "\"Maximum\" / \"time to peak\"",
+     "Set derivative $= 0$, solve for $t$ (radians), plug back in."
+    ],
+    [
+     "Choose $R$ for critical damping",
+     "Set $\\alpha = \\omega_0 \\implies R = 2\\sqrt{L/C}$."
+    ],
+    [
+     "Roots $s_1, s_2$ given",
+     "$\\alpha = -(s_1+s_2)/2$, $\\omega_0^2 = s_1 s_2$."
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [],
+   "id": "d5874905-e925-4cdc-b736-00fe8f357107",
+   "level": 2,
+   "text": "Final practice",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "e0819472-b41c-48e9-9c9d-c8012912ea12",
+   "text": "**Steps:** **Before** $\\to$ **Shape** $\\to$ **Final** $\\to$ **Start** $\\to$ **Constants** $\\to$ **Answer**.",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$i(t) = 100e^{-1000t}\\sin(7000t)\\,\\mathrm{mA}$",
+   "citations": [
+    {
+     "chunk_id": "3c406f06-bc25-4bc7-9ebd-db2e4c64ca95",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "09f73b1f-1fd0-412f-82b9-9089e6d76e15",
+   "origin": "source",
+   "prompt": "Switch moves from $a$ to $b$ at $t=0$. Find $i(t)$ for $t \\ge 0$.\n\n```schematic\nV1 0,3 -> 0,0 \"$70\\,\\mathrm{V}$\"\nR1 0,3 -> 2,3 \"$50\\,\\Omega$\"\nS1 2,3 -> 4,3 \"$a$\" action=open\nC1 4,3 -> 4,0 \"$200\\,\\mathrm{nF}$\"\nS2 4,3 -> 6,3 \"$b$\" action=close\nR2 6,3 -> 8,3 \"$200\\,\\Omega$\" i=\"$i$\"\nL1 8,3 -> 8,0 \"$100\\,\\mathrm{mH}$\" flip\nwire 8,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.44 — Step-by-step series RLC natural response\"\n== 1. Before ($t=0^-$): switch at $a$, $C$ = open\nV1 0,3 -> 0,0 \"$70\\,\\mathrm{V}$\"\nR1 0,3 -> 2,3 \"$50\\,\\Omega$\"\nwire 2,3 -> 4,3\ngap 4,3 -> 4,0 v=\"$v_C(0^-)$\"\nwire 4,0 -> 0,0\n#= text 4.9,1.5 \"$70\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_C(0^-) = 70\\,\\mathrm{V}$\n#+ $i(0^-) = 0\\,\\mathrm{A}$\n--\n**Before ($t=0^-$):** Switch is at $a$, and $C$ is an open circuit in DC steady state (zero current through $50\\,\\Omega$), so $v_C(0^-) = 70\\,\\mathrm{V}$. Right loop is open, so $i(0^-) = 0$.\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): switch at $b$ → series RLC\nC1 4,3 -> 4,0 \"$200\\,\\mathrm{nF}$\" v=\"$v_C$\"\nwire 4,3 -> 6,3\nR2 6,3 -> 8,3 \"$200\\,\\Omega$\" i=\"$i$\"\nL1 8,3 -> 8,0 \"$100\\,\\mathrm{mH}$\" flip\nwire 8,0 -> 4,0\nground 4,0\n#+ $\\alpha = 1000\\,\\mathrm{s^{-1}}$\n#+ $\\omega_d = 7000\\,\\mathrm{rad/s}$\n#+ $I_f = 0\\,\\mathrm{A}$\n--\n**Shape (series RLC, no source):**\n$$\n\\alpha = \\frac{R}{2L} = \\frac{200}{2(0.1)} = 1000\\,\\mathrm{s^{-1}}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{(0.1)(200\\mathrm{n})}} = 7071\\,\\mathrm{rad/s}\n$$\nSince $\\alpha < \\omega_0$, **underdamped** with $\\omega_d = \\sqrt{\\omega_0^2-\\alpha^2} = 7000\\,\\mathrm{rad/s}$. No source $\\implies$ **Final** $I_f = 0$.\n\n== 3. Start ($t=0^+$): $C$ acts like $70\\,\\mathrm{V}$ source, $i(0^+)=0$\nV1 4,3 -> 4,0 \"$70\\,\\mathrm{V}$\"\nwire 4,3 -> 6,3\nR2 6,3 -> 8,3 \"$200\\,\\Omega$\" i=\"$i(0^+)=0$\"\nL1 8,3 -> 8,0 \"$100\\,\\mathrm{mH}$\" v=\"$v_L(0^+)$\"\nwire 8,0 -> 4,0\n#= text 6.2,1.5 \"$v_L(0^+)=70\\,\\mathrm{V}$\" color=blue\nground 4,0\n#+ $i(0^+) = 0\\,\\mathrm{A}$\n#+ $di/dt(0^+) = 700\\,\\mathrm{A/s}$\n--\n**Start ($t=0^+$) — KVL around the loop** ($v_C(0^+)=70\\,\\mathrm{V}$, $i(0^+)=0$):\n$$\nv_L(0^+) = v_C(0^+) - R\\,i(0^+) = 70 - 0 = 70\\,\\mathrm{V} \\implies \\frac{di}{dt}(0^+) = \\frac{v_L(0^+)}{L} = \\frac{70}{0.1} = 700\\,\\mathrm{A/s}\n$$\n\n== 4. Constants & Answer\nC1 4,3 -> 4,0 \"$200\\,\\mathrm{nF}$\"\nwire 4,3 -> 6,3\nR2 6,3 -> 8,3 \"$200\\,\\Omega$\" i=\"$i(t)$\"\nL1 8,3 -> 8,0 \"$100\\,\\mathrm{mH}$\" flip\nwire 8,0 -> 4,0\n#= text 6,1.5 \"$100e^{-1000t}\\sin(7000t)\\,\\mathrm{mA}$\" color=green\nground 4,0\n#+ $B_1 = 0$, $B_2 = 100\\,\\mathrm{mA}$\n--\nPlug into $i(t) = e^{-\\alpha t}(B_1\\cos\\omega_d t + B_2\\sin\\omega_d t)$:\n$$\nB_1 = i(0^+) = 0, \\qquad -\\alpha B_1 + \\omega_d B_2 = 700 \\implies B_2 = \\frac{700}{7000} = 0.1\\,\\mathrm{A} = 100\\,\\mathrm{mA}\n$$\n$$\ni(t) = 100e^{-1000t}\\sin(7000t)\\,\\mathrm{mA}, \\qquad t \\ge 0\n$$\n```",
+   "steps": [],
+   "title": "1. Textbook P8.44 (p. 313)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$v_o(t) = 100 + 5000te^{-50t} + 100e^{-50t}\\,\\mathrm{V}$",
+   "citations": [
+    {
+     "chunk_id": "83e88d25-b6cd-40da-9907-b79872b22e22",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "9214ff1d-5fa7-4878-9e8f-278b0511dd63",
+   "origin": "source",
+   "prompt": "Source drops from $200\\,\\mathrm{V}$ to $100\\,\\mathrm{V}$ at $t=0$. Find $v_o(t)$ for $t \\ge 0$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_s$\"\nR1 0,3 -> 3,3 \"$4\\,\\Omega$\"\nL1 3,3 -> 6,3 \"$40\\,\\mathrm{mH}$\"\nC1 6,3 -> 6,0 \"$10\\,\\mathrm{mF}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.53 — Critically damped series RLC step\"\n== 1. Before ($t=0^-$): $v_s = 200\\,\\mathrm{V}$, $L$ = wire, $C$ = open\nV1 0,3 -> 0,0 \"$200\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$4\\,\\Omega$\"\nwire 3,3 -> 6,3\ngap 6,3 -> 6,0 v=\"$v_o(0^-)$\"\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_o(0^-)=200\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_o(0^-) = 200\\,\\mathrm{V}$\n#+ $i(0^-) = 0\\,\\mathrm{A}$\n--\n**Before ($t=0^-$):** $C$ is an open circuit so $i(0^-)=0$ (no drop across $4\\,\\Omega$), giving $v_o(0^-)=200\\,\\mathrm{V}$.\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): $v_s$ drops to $100\\,\\mathrm{V}$\nV1 0,3 -> 0,0 \"$100\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$4\\,\\Omega$\"\nL1 3,3 -> 6,3 \"$40\\,\\mathrm{mH}$\"\nC1 6,3 -> 6,0 \"$10\\,\\mathrm{mF}$\" v=\"$v_o$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $\\alpha = \\omega_0 = 50\\,\\mathrm{s^{-1}}$\n#+ $V_f = 100\\,\\mathrm{V}$\n--\n**Shape (series RLC):**\n$$\n\\alpha = \\frac{4}{2(0.04)} = 50\\,\\mathrm{s^{-1}}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{(0.04)(0.01)}} = 50\\,\\mathrm{rad/s}\n$$\nSince $\\alpha = \\omega_0$, **critically damped**! **Final ($t\\to\\infty$):** $C$ is open again, so $V_f = 100\\,\\mathrm{V}$.\n\n== 3. Start ($t=0^+$): track $v_o$ and $dv_o/dt(0^+)$\nV1 0,3 -> 0,0 \"$100\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$4\\,\\Omega$\"\nL1 3,3 -> 6,3 \"$40\\,\\mathrm{mH}$\" i=\"$i(0^+)=0$\"\nC1 6,3 -> 6,0 \"$10\\,\\mathrm{mF}$\" v=\"$v_o(0^+)=200\\,\\mathrm{V}$\"\nwire 6,0 -> 0,0\nground 0,0\n#+ $v_o(0^+) = 200\\,\\mathrm{V}$\n#+ $dv_o/dt(0^+) = 0\\,\\mathrm{V/s}$\n--\n**Start ($t=0^+$):** Neither $v_o$ nor $i$ can jump, so $v_o(0^+) = 200\\,\\mathrm{V}$ and $i(0^+) = 0$. Since $i$ enters the $+$ plate of $C$:\n$$\n\\frac{dv_o}{dt}(0^+) = \\frac{i(0^+)}{C} = 0\n$$\n\n== 4. Constants & Answer\nV1 0,3 -> 0,0 \"$100\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$4\\,\\Omega$\"\nL1 3,3 -> 6,3 \"$40\\,\\mathrm{mH}$\"\nC1 6,3 -> 6,0 \"$10\\,\\mathrm{mF}$\" v=\"$v_o(t)$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$100 + 5000te^{-50t} + 100e^{-50t}\\,\\mathrm{V}$\" color=green\nground 0,0\n#+ $D_2' = 100$, $D_1' = 5000$\n--\nPlug into $v_o(t) = V_f + D_1'te^{-\\alpha t} + D_2'e^{-\\alpha t}$:\n$$\n200 = 100 + D_2' \\implies D_2' = 100, \\qquad 0 = D_1' - 50D_2' \\implies D_1' = 5000\n$$\n$$\nv_o(t) = 100 + 5000te^{-50t} + 100e^{-50t}\\,\\mathrm{V}, \\qquad t \\ge 0\n$$\n```",
+   "steps": [],
+   "title": "2. Textbook P8.53 (p. 314)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$i_o = 20e^{-1000t}-5e^{-4000t}\\,\\mathrm{mA}$; $v_o = 80e^{-1000t}-5e^{-4000t}\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "83e88d25-b6cd-40da-9907-b79872b22e22",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "124131d0-1b8d-4edb-9e59-c3eb9c318e6b",
+   "origin": "source",
+   "prompt": "Switch opens at $t=0$. Find (a) $i_o(t)$ and (b) $v_o(t)$ for $t \\ge 0$.\n\n```schematic\nV1 0,4 -> 0,0 \"$120\\,\\mathrm{V}$\"\nR1 0,4 -> 3,4 \"$3\\,\\mathrm{k\\Omega}$\"\nS1 3,4 -> 6,4 \"$t=0$\" action=open\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o$\"\nL1 6,2 -> 6,0 \"$1\\,\\mathrm{H}$\"\nwire 6,4 -> 9,4\nC1 9,4 -> 9,0 \"$250\\,\\mathrm{nF}$\" v=\"$v_o$\" flip\nwire 9,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.45 — Overdamped series RLC ($i_o$ and $v_o$)\"\n== 1. Before ($t=0^-$): switch closed, $L$ = wire, $C$ = open\nV1 0,4 -> 0,0 \"$120\\,\\mathrm{V}$\"\nR1 0,4 -> 3,4 \"$3\\,\\mathrm{k\\Omega}$\"\nwire 3,4 -> 6,4\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o$\"\nwire 6,2 -> 6,0\nwire 6,4 -> 9,4\ngap 9,4 -> 9,0 v=\"$v_o(0^-)$\"\nwire 9,0 -> 0,0\n#= path 0,4 -> 6,4 -> 6,0 \"$i_o=15\\,\\mathrm{mA}$\" color=pink\nground 0,0\n#+ $i_o(0^-) = 15\\,\\mathrm{mA}$\n#+ $v_o(0^-) = 75\\,\\mathrm{V}$\n--\n**Before ($t=0^-$) — Ohm's Law & Voltage Division** ($L$ = wire, $C$ = open):\n$$\ni_o(0^-) = \\frac{120\\,\\mathrm{V}}{3\\,\\mathrm{k\\Omega}+5\\,\\mathrm{k\\Omega}} = 15\\,\\mathrm{mA}, \\qquad v_o(0^-) = 5\\,\\mathrm{k\\Omega}(15\\,\\mathrm{mA}) = 75\\,\\mathrm{V}\n$$\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): switch opens → series RLC\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o$\"\nL1 6,2 -> 6,0 \"$1\\,\\mathrm{H}$\"\nwire 6,4 -> 9,4\nC1 9,4 -> 9,0 \"$250\\,\\mathrm{nF}$\" v=\"$v_o$\" flip\nwire 9,0 -> 6,0\nground 6,0\n#+ $\\alpha = 2500$, $\\omega_0 = 2000$\n#+ $s_1=-1000$, $s_2=-4000$\n--\n**Shape (series RLC, no source):** $\\alpha = \\frac{5000}{2(1)} = 2500\\,\\mathrm{s^{-1}}$, $\\omega_0 = \\frac{1}{\\sqrt{1\\cdot 250\\mathrm{n}}} = 2000\\,\\mathrm{rad/s}$.\nSince $\\alpha > \\omega_0$, **overdamped** with $s_{1,2} = -2500 \\pm \\sqrt{2500^2-2000^2} = -1000, -4000\\,\\mathrm{s^{-1}}$. **Final:** $I_f = 0$.\n\n== 3. Start ($t=0^+$) — KVL around the loop\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o(0^+)=15\\,\\mathrm{mA}$\"\nL1 6,2 -> 6,0 \"$1\\,\\mathrm{H}$\" v=\"$v_L(0^+)$\"\nwire 6,4 -> 9,4\nV1 9,4 -> 9,0 \"$75\\,\\mathrm{V}$\" flip\nwire 9,0 -> 6,0\n#= text 7.5,2 \"$v_L(0^+)=0$\" color=blue\nground 6,0\n#+ $i_o(0^+) = 15\\,\\mathrm{mA}$\n#+ $di_o/dt(0^+) = 0\\,\\mathrm{A/s}$\n--\n**Start ($t=0^+$) — KVL:** Going down through $5\\,\\mathrm{k\\Omega} + L$ equals $v_o(0^+)=75\\,\\mathrm{V}$:\n$$\n5000(0.015) + L\\frac{di_o}{dt}(0^+) = 75 \\implies L\\frac{di_o}{dt}(0^+) = 0 \\implies \\frac{di_o}{dt}(0^+) = 0\n$$\n\n== 4. Constants & Answer ($i_o$ then $v_o$)\nR2 6,4 -> 6,2 \"$5\\,\\mathrm{k\\Omega}$\" i=\"$i_o(t)$\"\nL1 6,2 -> 6,0 \"$1\\,\\mathrm{H}$\"\nwire 6,4 -> 9,4\nC1 9,4 -> 9,0 \"$250\\,\\mathrm{nF}$\" v=\"$v_o(t)$\" flip\nwire 9,0 -> 6,0\n#= text 7.5,2 \"$A_1=20, A_2=-5\\,\\mathrm{mA}$\" color=green\nground 6,0\n#+ $A_1 = 20\\,\\mathrm{mA}$, $A_2 = -5\\,\\mathrm{mA}$\n--\nSolve $A_1 + A_2 = 15\\,\\mathrm{mA}$ and $-1000A_1 - 4000A_2 = 0 \\implies A_1 = 20\\,\\mathrm{mA}$, $A_2 = -5\\,\\mathrm{mA}$:\n$$\ni_o(t) = 20e^{-1000t} - 5e^{-4000t}\\,\\mathrm{mA}\n$$\nThen by KVL, $v_o(t) = 5000i_o + L\\frac{di_o}{dt} = 80e^{-1000t} - 5e^{-4000t}\\,\\mathrm{V}$ *(check: $v_o(0)=75\\,\\mathrm{V}$)*.\n```",
+   "steps": [],
+   "title": "3. Textbook P8.45 (p. 314)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $2500\\,\\Omega$; (b) $24\\,\\mathrm{mA},\\ 120\\,\\mathrm{A/s}$; (c) $v_C=(90+300\\,000t)e^{-5000t}\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "3c406f06-bc25-4bc7-9ebd-db2e4c64ca95",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "ea09ea85-3f6c-4e54-adc3-2c284ec3d50c",
+   "origin": "source",
+   "prompt": "$R$ is adjusted for critical damping; $v_C(0)=90\\,\\mathrm{V}$, $i(0)=24\\,\\mathrm{mA}$. Find (a) $R$, (b) $i(0^+)$ and $di/dt(0^+)$, (c) $v_C(t)$.\n\n```schematic\nC1 0,3 -> 0,0 \"$160\\,\\mathrm{nF}$\" v=\"$v_C$\"\nS1 0,3 -> 3,3 \"$t=0$\" action=close\nR1 3,3 -> 6,3 \"$R$\" i=\"$i$\"\nL1 6,3 -> 6,0 \"$250\\,\\mathrm{mH}$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.42 — Choose R for critical damping\"\n== 1. Shape: set $\\alpha = \\omega_0$ to find $R$\nC1 0,3 -> 0,0 \"$160\\,\\mathrm{nF}$\" v=\"$v_C$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$R$\" i=\"$i$\"\nL1 6,3 -> 6,0 \"$250\\,\\mathrm{mH}$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$R = 2500\\,\\Omega$\" color=blue\nground 0,0\n#+ $\\omega_0 = 5000\\,\\mathrm{rad/s}$\n#+ $R = 2500\\,\\Omega$\n--\n**Shape (critical damping $\\implies \\alpha = \\omega_0$):**\n$$\n\\omega_0 = \\frac{1}{\\sqrt{(0.25)(160\\mathrm{n})}} = 5000\\,\\mathrm{rad/s}, \\qquad \\frac{R}{2L} = \\omega_0 \\implies R = 2\\omega_0 L = 2500\\,\\Omega\n$$\n\n== 2. Start ($t=0^+$): watch the sign rule on $C$!\nV1 0,3 -> 0,0 \"$90\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$2500\\,\\Omega$\" i=\"$24\\,\\mathrm{mA}$\"\nL1 6,3 -> 6,0 \"$250\\,\\mathrm{mH}$\" v=\"$v_L(0^+)$\"\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_L(0^+) = 30\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $dv_C/dt(0^+) = -150\\,000\\,\\mathrm{V/s}$\n#+ $di/dt(0^+) = 120\\,\\mathrm{A/s}$\n--\n**Start ($t=0^+$):** Given $v_C(0^+)=90\\,\\mathrm{V}$ and $i(0^+)=24\\,\\mathrm{mA}$.\n- **Sign rule on $C$:** $i$ **leaves** the $+$ terminal of $C$, so $\\frac{dv_C}{dt}(0^+) = -\\frac{i(0^+)}{C} = -\\frac{24\\,\\mathrm{mA}}{160\\,\\mathrm{nF}} = -150\\,000\\,\\mathrm{V/s}$.\n- **KVL around loop:** $v_L(0^+) = 90 - 2500(0.024) = 30\\,\\mathrm{V} \\implies \\frac{di}{dt}(0^+) = \\frac{30}{0.25} = 120\\,\\mathrm{A/s}$.\n\n== 3. Constants & Answer ($v_C(t)$)\nC1 0,3 -> 0,0 \"$160\\,\\mathrm{nF}$\" v=\"$v_C(t)$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$2500\\,\\Omega$\" i=\"$i$\"\nL1 6,3 -> 6,0 \"$250\\,\\mathrm{mH}$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$(90+300\\,000t)e^{-5000t}\\,\\mathrm{V}$\" color=green\nground 0,0\n#+ $D_2 = 90$, $D_1 = 300\\,000$\n--\nNo source $\\implies V_f = 0$. Plug into $v_C(t) = (D_1 t + D_2)e^{-5000t}$:\n$$\nD_2 = v_C(0^+) = 90, \\qquad D_1 - 5000(90) = -150\\,000 \\implies D_1 = 300\\,000\n$$\n$$\nv_C(t) = (90 + 300\\,000t)e^{-5000t}\\,\\mathrm{V}, \\qquad t \\ge 0\n$$\n```",
+   "steps": [],
+   "title": "4. Textbook P8.42 (p. 313)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$v_C=100-50e^{-8000t}\\cos 6000t-66.67e^{-8000t}\\sin 6000t\\,\\mathrm{V}$; $i=1.667e^{-8000t}\\sin 6000t\\,\\mathrm{A}$.",
+   "citations": [
+    {
+     "chunk_id": "83e88d25-b6cd-40da-9907-b79872b22e22",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "b6d4e7ae-efd2-42b6-9fb9-f5c946a4fc91",
+   "origin": "source",
+   "prompt": "Switch moves from $a$ to $b$ at $t=0$. Find (a) $v_C(t)$ and (b) $i(t)$ for $t \\ge 0$.\n\n```schematic\nV1 0,3 -> 0,0 \"$80\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$9\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$15\\,\\mathrm{k\\Omega}$\"\nS1 3,3 -> 6,3 \"$a$\" action=open\nC1 6,3 -> 6,0 \"$2\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nS2 6,3 -> 9,3 \"$b$\" action=close\nR3 9,3 -> 12,3 \"$80\\,\\Omega$\" i_rev=\"$i$\"\nL1 12,3 -> 15,3 \"$5\\,\\mathrm{mH}$\"\nV2 15,3 -> 15,0 \"$100\\,\\mathrm{V}$\" flip\nwire 15,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.49 & P8.50 — Underdamped series RLC step\"\n== 1. Before ($t=0^-$): switch at $a$, $C$ = open\nV1 0,3 -> 0,0 \"$80\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$9\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$15\\,\\mathrm{k\\Omega}$\"\nwire 3,3 -> 6,3\ngap 6,3 -> 6,0 v=\"$v_C(0^-)$\"\nwire 6,0 -> 0,0\n#= text 4.5,1.5 \"$v_C(0^-)=50\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_C(0^-) = 50\\,\\mathrm{V}$\n#+ $i(0^-) = 0\\,\\mathrm{A}$\n--\n**Before ($t=0^-$) — Voltage Division** ($C$ is open, right loop disconnected):\n$$\nv_C(0^-) = 80\\cdot\\frac{15}{9+15} = 50\\,\\mathrm{V}, \\qquad i(0^-) = 0\n$$\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): switch at $b$ → series RLC\nC1 6,3 -> 6,0 \"$2\\,\\mu\\mathrm{F}$\" v=\"$v_C$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 12,3 \"$80\\,\\Omega$\" i_rev=\"$i$\"\nL1 12,3 -> 15,3 \"$5\\,\\mathrm{mH}$\"\nV2 15,3 -> 15,0 \"$100\\,\\mathrm{V}$\" flip\nwire 15,0 -> 6,0\nground 6,0\n#+ $\\alpha = 8000$, $\\omega_d = 6000$\n#+ $V_f = 100\\,\\mathrm{V}$\n--\n**Shape (series RLC):** $\\alpha = \\frac{80}{2(5\\mathrm{m})} = 8000\\,\\mathrm{s^{-1}}$, $\\omega_0 = \\frac{1}{\\sqrt{(5\\mathrm{m})(2\\mu)}} = 10\\,000\\,\\mathrm{rad/s} \\implies$ **underdamped**, $\\omega_d = \\sqrt{10\\,000^2 - 8000^2} = 6000\\,\\mathrm{rad/s}$.\n**Final ($t\\to\\infty$):** $C$ is open, $L$ is wire $\\implies V_f = 100\\,\\mathrm{V}$.\n\n== 3. Start ($t=0^+$) & Constants\nC1 6,3 -> 6,0 \"$2\\,\\mu\\mathrm{F}$\" v=\"$v_C(0^+)=50\\,\\mathrm{V}$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 12,3 \"$80\\,\\Omega$\" i_rev=\"$i(0^+)=0$\"\nL1 12,3 -> 15,3 \"$5\\,\\mathrm{mH}$\"\nV2 15,3 -> 15,0 \"$100\\,\\mathrm{V}$\" flip\nwire 15,0 -> 6,0\nground 6,0\n#+ $B_1' = -50\\,\\mathrm{V}$\n#+ $B_2' = -66.67\\,\\mathrm{V}$\n--\n**Start ($t=0^+$):** $v_C(0^+) = 50\\,\\mathrm{V}$ and $i(0^+) = 0 \\implies \\frac{dv_C}{dt}(0^+) = \\frac{i(0^+)}{C} = 0$.\n**Constants** for $v_C = 100 + e^{-8000t}(B_1'\\cos 6000t + B_2'\\sin 6000t)$:\n$$\n50 = 100 + B_1' \\implies B_1' = -50, \\qquad 0 = -8000(-50) + 6000B_2' \\implies B_2' = -66.67\n$$\n\n== 4. Answer: $v_C(t)$ and $i(t) = C\\,dv_C/dt$\nC1 6,3 -> 6,0 \"$2\\,\\mu\\mathrm{F}$\" v=\"$v_C(t)$\"\nwire 6,3 -> 9,3\nR3 9,3 -> 12,3 \"$80\\,\\Omega$\" i_rev=\"$i(t)$\"\nL1 12,3 -> 15,3 \"$5\\,\\mathrm{mH}$\"\nV2 15,3 -> 15,0 \"$100\\,\\mathrm{V}$\" flip\nwire 15,0 -> 6,0\n#= text 10.5,1.5 \"$i(t)=1.667e^{-8000t}\\sin 6000t\\,\\mathrm{A}$\" color=green\nground 6,0\n--\n$$\nv_C(t) = 100 - 50e^{-8000t}\\cos 6000t - 66.67e^{-8000t}\\sin 6000t\\,\\mathrm{V}\n$$\nSince $i$ enters the $+$ plate of $C$, differentiate ($i = C\\frac{dv_C}{dt}$, cosine terms cancel):\n$$\ni(t) = 1.667e^{-8000t}\\sin(6000t)\\,\\mathrm{A}, \\qquad t \\ge 0\n$$\n```",
+   "steps": [],
+   "title": "5. Textbook P8.49 & P8.50 (p. 314)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$v_o = 30+90e^{-1250t}\\,\\mathrm{V}$; $v_1 = 30-30e^{-1250t}\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "0ce921de-18d1-4974-a08c-25a48355fa41",
+     "source_id": "0ff60899-d5f4-40f2-a254-cd9df23a5b8b",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "ab201a92-3c4a-40e8-aa5f-128e334adbab",
+   "origin": "source",
+   "prompt": "Switch moves from $x$ to $y$ at $t=0$; $60\\,\\mathrm{nF}$ is initially uncharged. Find (a) $v_o(t)$ and (b) $v_1(t)$.\n\n```schematic\nI1 0,0 -> 0,3 \"$4\\,\\mathrm{mA}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$30\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 6,3 \"$15\\,\\mathrm{k\\Omega}$\"\nS1 6,3 -> 9,3 \"$x$\" action=open\nC1 9,3 -> 9,0 \"$30\\,\\mathrm{nF}$\"\nS2 9,3 -> 12,3 \"$y$\" action=close\nC2 12,3 -> 15,3 \"$60\\,\\mathrm{nF}$\" v=\"$v_1$\" i=\"$i_0$\"\nR3 15,3 -> 15,0 \"$60\\,\\mathrm{k\\Omega}$\" v=\"$v_o$\" i=\"$i_1$\"\nR4 15,3 -> 18,3 \"$120\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nV1 18,3 -> 18,0 \"$90\\,\\mathrm{V}$\" flip\nwire 18,0 -> 0,0\nlabel 15,3 \"$a\\,(v_o)$\" above\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"★ Week 9 Tutorial Q2 — RC with capacitors in series\"\n== 1. Before ($t=0^-$): switch at $x$, $C$ = open\nI1 0,0 -> 0,3 \"$4\\,\\mathrm{mA}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$30\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 6,3 \"$15\\,\\mathrm{k\\Omega}$\"\nwire 6,3 -> 9,3\ngap 9,3 -> 9,0 v=\"$v_{30}(0^-)$\"\nwire 9,0 -> 0,0\n#= text 6,1.5 \"$v_{30}(0^-)=120\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_{30}(0^-) = 120\\,\\mathrm{V}$\n#+ $v_1(0^-) = 0\\,\\mathrm{V}$\n--\n**Before ($t=0^-$):** $30\\,\\mathrm{nF}$ is open (zero current in $15\\,\\mathrm{k\\Omega}$), so all $4\\,\\mathrm{mA}$ flows through $30\\,\\mathrm{k\\Omega}$:\n$$\nv_{30}(0^-) = (4\\,\\mathrm{mA})(30\\,\\mathrm{k\\Omega}) = 120\\,\\mathrm{V}, \\qquad v_1(0^-) = 0\\,\\mathrm{V}\n$$\n\n== 2. Shape ($t>0$): combine series $C$ and Thévenin $R$\nC1 9,3 -> 9,0 \"$30\\,\\mathrm{nF}$\"\nwire 9,3 -> 12,3\nC2 12,3 -> 15,3 \"$60\\,\\mathrm{nF}$\" v=\"$v_1$\" i=\"$i_0$\"\nR3 15,3 -> 15,0 \"$60\\,\\mathrm{k\\Omega}$\" v=\"$v_o$\" i=\"$i_1$\"\nR4 15,3 -> 18,3 \"$120\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nV1 18,3 -> 18,0 \"$90\\,\\mathrm{V}$\" flip\nwire 18,0 -> 9,0\nlabel 15,3 \"$a\\,(v_o)$\" above\nground 9,0\n#+ $C_{\\mathrm{eq}} = 20\\,\\mathrm{nF}$\n#+ $R_{\\mathrm{eq}} = 40\\,\\mathrm{k\\Omega}$\n#+ $\\tau = 0.8\\,\\mathrm{ms}$\n--\n**Shape (first-order RC):** Turn off the $90\\,\\mathrm{V}$ source (short it) to see $R_{\\mathrm{eq}} = 60\\,\\mathrm{k\\Omega}\\parallel 120\\,\\mathrm{k\\Omega} = 40\\,\\mathrm{k\\Omega}$, and combine the two series capacitors:\n$$\nC_{\\mathrm{eq}} = \\frac{30\\cdot 60}{30+60} = 20\\,\\mathrm{nF} \\implies \\tau = R_{\\mathrm{eq}}C_{\\mathrm{eq}} = 0.8\\,\\mathrm{ms} \\quad\\left(\\frac{1}{\\tau} = 1250\\,\\mathrm{s^{-1}}\\right)\n$$\n\n== 3. Start ($t=0^+$) & Final ($t\\to\\infty$): find $v_o(0^+)$ and $v_o(\\infty)$\nV2 9,3 -> 9,0 \"$120\\,\\mathrm{V}$\"\nwire 9,3 -> 15,3\nR3 15,3 -> 15,0 \"$60\\,\\mathrm{k\\Omega}$\" v=\"$v_o(0^+)$\"\nR4 15,3 -> 18,3 \"$120\\,\\mathrm{k\\Omega}$\"\nV1 18,3 -> 18,0 \"$90\\,\\mathrm{V}$\" flip\nwire 18,0 -> 9,0\nlabel 15,3 \"$a$\" above\nground 9,0\n#+ $v_o(0^+) = 120\\,\\mathrm{V}$\n#+ $v_o(\\infty) = 30\\,\\mathrm{V}$\n--\n- **Start ($t=0^+$):** $30\\,\\mathrm{nF}$ acts like $120\\,\\mathrm{V}$ and $60\\,\\mathrm{nF}$ acts like $0\\,\\mathrm{V}$ (a wire), clamping Node $a$ directly to $v_o(0^+) = 120\\,\\mathrm{V}$.\n- **Final ($t\\to\\infty$):** Capacitors are open, so $90\\,\\mathrm{V}$ divides across $120\\,\\mathrm{k\\Omega}$ and $60\\,\\mathrm{k\\Omega}$: $v_o(\\infty) = 90\\cdot\\frac{60}{180} = 30\\,\\mathrm{V}$.\n\n== 4. Answer: $v_o(t)$ and KCL at Node $a$ for $v_1(t)$\nC1 9,3 -> 9,0 \"$30\\,\\mathrm{nF}$\"\nwire 9,3 -> 12,3\nC2 12,3 -> 15,3 \"$60\\,\\mathrm{nF}$\" v=\"$v_1$\" i=\"$i_0$\"\nR3 15,3 -> 15,0 \"$60\\,\\mathrm{k\\Omega}$\" v=\"$v_o$\" i=\"$i_1$\"\nR4 15,3 -> 18,3 \"$120\\,\\mathrm{k\\Omega}$\" i=\"$i_2$\"\nV1 18,3 -> 18,0 \"$90\\,\\mathrm{V}$\" flip\nwire 18,0 -> 9,0\nlabel 15,3 \"$a\\,(v_o)$\" above\nground 9,0\n#+ $v_o = 30+90e^{-1250t}\\,\\mathrm{V}$\n#+ $v_1 = 30-30e^{-1250t}\\,\\mathrm{V}$\n--\n(a) $v_o(t) = 30 + (120 - 30)e^{-1250t} = 30 + 90e^{-1250t}\\,\\mathrm{V}$.\n(b) **KCL at Node $a$ ($v_o$)** ($i_0$ enters; $i_1, i_2$ leave):\n$$\n\\text{Node } a:\\quad i_0 - \\frac{v_o}{60\\,\\mathrm{k\\Omega}} - \\frac{v_o - 90}{120\\,\\mathrm{k\\Omega}} = 0 \\implies i_0 = 2.25e^{-1250t}\\,\\mathrm{mA}\n$$\nIntegrate $v_1(t) = \\frac{1}{60\\,\\mathrm{nF}}\\int_0^t i_0\\,dt = 30 - 30e^{-1250t}\\,\\mathrm{V}$.\n```",
+   "steps": [],
+   "title": "6. ★ Week 9 Tutorial Q2 — RC with capacitors in series",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$i_L = 20 + 80e^{-800t}\\cos 600t + 127.5e^{-800t}\\sin 600t\\,\\mathrm{mA}$",
+   "citations": [
+    {
+     "chunk_id": "68b93377-b7af-46aa-8018-75908ef788d1",
+     "source_id": "7851672b-c8fe-4ec9-a560-4eb581322dee",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "bfc3ac73-b6a1-42c7-aa13-82806cf45628",
+   "origin": "source",
+   "prompt": "At $t=0$, SW1 closes and SW2 opens. Find $i_L(t)$ for $t \\ge 0$.\n\n```schematic\nV1 0,3 -> 0,0 \"$150\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$7.5\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$3750\\,\\Omega$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$250\\,\\mathrm{nF}$\"\nS1 6,3 -> 9,3 \"$\\mathrm{SW1}$\" action=close\nL1 9,3 -> 9,0 \"$4\\,\\mathrm{H}$\" i=\"$i_L$\"\nS2 9,3 -> 12,3 \"$\\mathrm{SW2}$\" action=open\nR3 12,3 -> 12,0 \"$500\\,\\Omega$\"\nwire 12,3 -> 15,3\nI1 15,0 -> 15,3 \"$100\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"★ Week 10 Tutorial Q2 — Parallel RLC with 2 switches\"\n== 1. Before ($t=0^-$): SW1 open, SW2 closed ($C$ = open, $L$ = wire)\nV1 0,3 -> 0,0 \"$150\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$7.5\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$3750\\,\\Omega$\"\nwire 3,3 -> 6,3\ngap 6,3 -> 6,0 v=\"$v_C(0^-)$\"\nwire 9,3 -> 9,0\nwire 9,3 -> 15,3\nR3 12,3 -> 12,0 \"$500\\,\\Omega$\"\nI1 15,0 -> 15,3 \"$100\\,\\mathrm{mA}$\" flip\nwire 15,0 -> 0,0\n#= path 15,0 -> 15,3 -> 9,3 -> 9,0 \"$i_L=100\\,\\mathrm{mA}$\" color=pink\nground 0,0\n#+ $v_C(0^-) = 50\\,\\mathrm{V}$\n#+ $i_L(0^-) = 100\\,\\mathrm{mA}$\n--\n**Before ($t=0^-$):** Circuit splits into two halves (SW1 open):\n- Left (**Voltage Division**): $v_C(0^-) = 150\\cdot\\frac{3750}{7500+3750} = 50\\,\\mathrm{V}$.\n- Right ($L$ is a short across $500\\,\\Omega$): all $100\\,\\mathrm{mA}$ goes through $L \\implies i_L(0^-) = 100\\,\\mathrm{mA}$.\n\n== 2. Shape ($t>0$) & Final ($t\\to\\infty$): SW1 closes, SW2 opens → parallel RLC\nV1 0,3 -> 0,0 \"$150\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$7.5\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$3750\\,\\Omega$\"\nwire 3,3 -> 9,3\nC1 6,3 -> 6,0 \"$250\\,\\mathrm{nF}$\"\nL1 9,3 -> 9,0 \"$4\\,\\mathrm{H}$\" i=\"$i_L$\"\nwire 9,0 -> 0,0\nground 0,0\n#+ $R_{\\mathrm{eq}} = 2500\\,\\Omega$\n#+ $\\alpha = 800$, $\\omega_d = 600$\n#+ $I_f = 20\\,\\mathrm{mA}$\n--\n**Shape (parallel RLC!):** Turn off $150\\,\\mathrm{V}$ $\\implies R_{\\mathrm{eq}} = 7.5\\,\\mathrm{k\\Omega}\\parallel 3750\\,\\Omega = 2500\\,\\Omega$:\n$$\n\\alpha = \\frac{1}{2R_{\\mathrm{eq}}C} = \\frac{1}{2(2500)(250\\mathrm{n})} = 800\\,\\mathrm{s^{-1}}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{4\\cdot 250\\mathrm{n}}} = 1000\\,\\mathrm{rad/s} \\implies \\omega_d = 600\\,\\mathrm{rad/s}\n$$\n**Final ($t\\to\\infty$):** $L$ shorts $R_2$ and $C$, so $I_f = \\frac{150\\,\\mathrm{V}}{7.5\\,\\mathrm{k\\Omega}} = 20\\,\\mathrm{mA}$.\n\n== 3. Start ($t=0^+$) & Constants\nV1 0,3 -> 0,0 \"$150\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$7.5\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$3750\\,\\Omega$\"\nwire 3,3 -> 9,3\nV2 6,3 -> 6,0 \"$50\\,\\mathrm{V}$\"\nL1 9,3 -> 9,0 \"$4\\,\\mathrm{H}$\" i=\"$i_L(0^+)=100\\,\\mathrm{mA}$\"\nwire 9,0 -> 0,0\nground 0,0\n#+ $di_L/dt(0^+) = 12.5\\,\\mathrm{A/s}$\n#+ $B_1' = 80\\,\\mathrm{mA}$\n#+ $B_2' = 127.5\\,\\mathrm{mA}$\n--\n**Start ($t=0^+$):** $C$ holds $v_L(0^+) = v_C(0^+) = 50\\,\\mathrm{V}$, so $\\frac{di_L}{dt}(0^+) = \\frac{50}{4} = 12.5\\,\\mathrm{A/s}$.\n**Constants** for $i_L = 20 + e^{-800t}(B_1'\\cos 600t + B_2'\\sin 600t)\\,\\mathrm{mA}$:\n$$\n100 = 20 + B_1' \\implies B_1' = 80\\,\\mathrm{mA}, \\qquad -800(0.08) + 600B_2' = 12.5 \\implies B_2' = 127.5\\,\\mathrm{mA}\n$$\n\n== 4. Answer\nV1 0,3 -> 0,0 \"$150\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$7.5\\,\\mathrm{k\\Omega}$\"\nR2 3,3 -> 3,0 \"$3750\\,\\Omega$\"\nwire 3,3 -> 9,3\nC1 6,3 -> 6,0 \"$250\\,\\mathrm{nF}$\"\nL1 9,3 -> 9,0 \"$4\\,\\mathrm{H}$\" i=\"$i_L(t)$\"\nwire 9,0 -> 0,0\n#= text 4.5,3.7 \"$20+80e^{-800t}\\cos 600t+127.5e^{-800t}\\sin 600t\\,\\mathrm{mA}$\" color=green\nground 0,0\n--\n$$\ni_L(t) = 20 + 80e^{-800t}\\cos 600t + 127.5e^{-800t}\\sin 600t\\,\\mathrm{mA}, \\qquad t \\ge 0\n$$\n```",
+   "steps": [],
+   "title": "7. ★ Week 10 Tutorial Q2 — Parallel RLC with 2 switches",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$R=10\\,\\mathrm{k\\Omega},\\ L=0.5\\,\\mathrm{H}$; $i=4(e^{-4000t}-e^{-16\\,000t})\\,\\mathrm{mA}$; peak $1.890\\,\\mathrm{mA}$ at $115.5\\,\\mu\\mathrm{s}$; $v_L=-8e^{-4000t}+32e^{-16\\,000t}\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "3c406f06-bc25-4bc7-9ebd-db2e4c64ca95",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "775b741d-87ad-4ec3-a7a9-f91a7fde101f",
+   "origin": "source",
+   "prompt": "Initial capacitor energy is $9\\,\\mu\\mathrm{J}$, $i(0)=0$, roots are $-4000$ and $-16\\,000\\,\\mathrm{s^{-1}}$. Find (a) $R, L$, (b) $i(0^+), di/dt(0^+)$, (c) $i(t)$, (d) $t_{\\mathrm{peak}}$, (e) $i_{\\max}$, (f) $v_L(t)$.\n\n```schematic\nC1 0,3 -> 0,0 \"$31.25\\,\\mathrm{nF}$\"\nS1 0,3 -> 3,3 \"$t=0$\" action=close\nR1 3,3 -> 6,3 \"$R$\" i=\"$i(t)$\"\nL1 6,3 -> 6,0 \"$L$\" v=\"$v_L(t)$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "```circuitsteps\ntitle \"Textbook P8.41 — Reverse problem from roots\"\n== 1. Shape (reverse): get $L$ and $R$ from roots $-4000, -16\\,000$\nC1 0,3 -> 0,0 \"$31.25\\,\\mathrm{nF}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$R = 10\\,\\mathrm{k\\Omega}$\" i=\"$i(t)$\"\nL1 6,3 -> 6,0 \"$L = 0.5\\,\\mathrm{H}$\" v=\"$v_L(t)$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $\\alpha = 10\\,000\\,\\mathrm{s^{-1}}$\n#+ $L = 0.5\\,\\mathrm{H}$, $R = 10\\,\\mathrm{k\\Omega}$\n--\nFrom $s_1 + s_2 = -2\\alpha$ and $s_1 s_2 = \\omega_0^2$:\n$$\n\\alpha = -\\frac{-4000-16\\,000}{2} = 10\\,000\\,\\mathrm{s^{-1}}, \\qquad \\omega_0^2 = (-4000)(-16\\,000) = 6.4\\times 10^7\n$$\n$$\nL = \\frac{1}{\\omega_0^2 C} = \\frac{1}{(6.4\\times 10^7)(31.25\\mathrm{n})} = 0.5\\,\\mathrm{H}, \\qquad R = 2\\alpha L = 10\\,\\mathrm{k\\Omega}\n$$\n\n== 2. Before & Start ($t=0^+$): energy $\\to V_0 \\to di/dt(0^+)$\nV1 0,3 -> 0,0 \"$24\\,\\mathrm{V}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$10\\,\\mathrm{k\\Omega}$\" i=\"$i(0^+)=0$\"\nL1 6,3 -> 6,0 \"$0.5\\,\\mathrm{H}$\" v=\"$v_L(0^+)=24\\,\\mathrm{V}$\"\nwire 6,0 -> 0,0\nground 0,0\n#+ $V_0 = 24\\,\\mathrm{V}$\n#+ $di/dt(0^+) = 48\\,\\mathrm{A/s}$\n--\nFrom initial energy $W_C = \\frac{1}{2}CV_0^2 = 9\\,\\mu\\mathrm{J} \\implies V_0 = \\sqrt{\\frac{2(9\\mu)}{31.25\\mathrm{n}}} = 24\\,\\mathrm{V}$.\n**KVL at $t=0^+$** ($i(0^+)=0$): $v_L(0^+) = V_0 = 24\\,\\mathrm{V} \\implies \\frac{di}{dt}(0^+) = \\frac{24}{0.5} = 48\\,\\mathrm{A/s}$.\n\n== 3. Constants, Peak & $v_L(t)$\nC1 0,3 -> 0,0 \"$31.25\\,\\mathrm{nF}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 6,3 \"$10\\,\\mathrm{k\\Omega}$\" i=\"$i(t)$\"\nL1 6,3 -> 6,0 \"$0.5\\,\\mathrm{H}$\" v=\"$v_L(t)$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$i_{\\max}=1.890\\,\\mathrm{mA}$ at $115.5\\,\\mu\\mathrm{s}$\" color=green\nground 0,0\n#+ $A_1 = 4\\,\\mathrm{mA}$, $A_2 = -4\\,\\mathrm{mA}$\n--\nSolve $A_1+A_2=0$ and $-4000A_1-16\\,000A_2=48 \\implies A_1=4\\,\\mathrm{mA}$, $A_2=-4\\,\\mathrm{mA}$:\n$$\ni(t) = 4\\left(e^{-4000t} - e^{-16\\,000t}\\right)\\,\\mathrm{mA}\n$$\n- **Peak ($\\frac{di}{dt}=0$):** $4000e^{-4000t}=16\\,000e^{-16\\,000t} \\implies t = \\frac{\\ln 4}{12\\,000} = 115.5\\,\\mu\\mathrm{s}$, $i_{\\max} = 1.890\\,\\mathrm{mA}$.\n- **Inductor voltage:** $v_L(t) = L\\frac{di}{dt} = -8e^{-4000t} + 32e^{-16\\,000t}\\,\\mathrm{V}$.\n```",
+   "steps": [],
+   "title": "8. Textbook P8.41 (p. 313) — Reverse problem from roots",
+   "type": "practice_problem"
+  }
+ ],
+ "F2": [
+  {
+   "citations": [],
+   "id": "2986bb36-654f-436f-a0bf-0554ecffc163",
+   "text": "With sinusoidal sources, turn every source into a phasor and every $L$ and $C$ into an impedance. Then solve using the exact Midterm 1 methods (dividers, node, mesh, Thévenin, superposition), and convert back to cosine.",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "e3ed027f-1790-45f6-91ee-a1cca7281ddf",
+   "text": "**The 5-step AC recipe (same order every time):**\n\n1. **ω** — read $\\omega$ from the source.\n2. **Phasors** — put every source in cosine form ($\\sin x = \\cos(x-90^\\circ)$), then write $V_m\\angle\\phi$.\n3. **Impedances** — $R \\to R$, $L \\to j\\omega L$, $C \\to -j/(\\omega C)$.\n4. **Solve** — use any Midterm 1 DC method with $Z$.\n5. **Back to time** — $V_m\\angle\\phi \\to V_m\\cos(\\omega t + \\phi)$.",
+   "tone": "reminder",
+   "type": "callout"
+  },
+  {
+   "citations": [],
+   "id": "8f71dc97-88fc-4cb3-80c2-f8c1c8e7ca29",
+   "level": 2,
+   "text": "Sinusoids, complex numbers, and phasors",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "display": true,
+   "id": "08499a07-a932-4bfd-b560-a1ea84e04b64",
+   "latex": "v = V_m\\cos(\\omega t + \\phi), \\quad \\sin x = \\cos(x - 90^\\circ), \\quad V_{\\mathrm{rms}} = \\frac{V_m}{\\sqrt{2}}\\ (\\text{sinusoid}), \\quad V_{\\mathrm{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T v^2\\,dt}",
+   "type": "equation"
+  },
+  {
+   "answer": "$i(t) = 20\\cos(6283t + 60^\\circ)\\,\\mathrm{A}$; $I_{\\mathrm{rms}} = 14.14\\,\\mathrm{A}$.",
+   "citations": [
+    {
+     "chunk_id": "26ca1dd2-a32b-46fa-b782-4597ec12848f",
+     "source_id": "57164c41-414d-4fff-bfcf-6d55dceb5a27",
+     "version": 1
+    }
+   ],
+   "id": "87a7a85f-e55a-4da6-91e5-599170955c6f",
+   "prompt": "Sinusoidal current with $I_m = 20\\,\\mathrm{A}$, $T = 1\\,\\mathrm{ms}$, $i(0) = 10\\,\\mathrm{A}$. Find $f$, $\\omega$, $i(t)$, and $I_{\\mathrm{rms}}$. *(Erratum on p5: $\\phi$ is in degrees/rad, not rad/s.)*",
+   "steps": [
+    {
+     "explanation": "Find $f = 1/T$ and $\\omega = 2\\pi f$:",
+     "latex": "f = 1000\\,\\mathrm{Hz}, \\qquad \\omega = 6283\\,\\mathrm{rad/s}"
+    },
+    {
+     "explanation": "$10 = 20\\cos\\phi \\implies \\phi = 60^\\circ$ (lecture/textbook choice; $-60^\\circ$ also fits):",
+     "latex": "i(t) = 20\\cos(6283t + 60^\\circ)\\,\\mathrm{A}, \\qquad I_{\\mathrm{rms}} = \\frac{20}{\\sqrt{2}} = 14.14\\,\\mathrm{A}"
+    }
+   ],
+   "title": "★ Eren Week 10, p7 — Writing a sinusoid from data",
+   "type": "worked_example"
+  },
+  {
+   "answer": "(a) $16.67\\,\\mathrm{ms}$, $60\\,\\mathrm{Hz}$, $0\\,\\mathrm{V}$, $212.1\\,\\mathrm{V}$; (b) $I_p/\\sqrt{3}$.",
+   "citations": [
+    {
+     "chunk_id": "c84432f5-e018-4fdd-80c2-370aab8e78b8",
+     "source_id": "57164c41-414d-4fff-bfcf-6d55dceb5a27",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "121b8cd5-2348-474b-b133-4bf29a0fb83f",
+   "origin": "source",
+   "prompt": "(a) For $v = 300\\cos(120\\pi t + 30^\\circ)\\,\\mathrm{V}$, find $T$, $f$, $v(2.778\\,\\mathrm{ms})$, and $V_{\\mathrm{rms}}$. (b) Find $I_{\\mathrm{rms}}$ of a symmetric triangular wave of peak $I_p$ (p9).",
+   "solution": "- (a) $f = 60\\,\\mathrm{Hz}$, $T = 16.67\\,\\mathrm{ms}$, $v(2.778\\,\\mathrm{ms}) = 300\\cos(60^\\circ+30^\\circ) = 0\\,\\mathrm{V}$, $V_{\\mathrm{rms}} = 212.1\\,\\mathrm{V}$.\n- (b) By symmetry, integrate $i(t) = \\frac{4I_p}{T}t$ over $[0, T/4]$: $I_{\\mathrm{rms}} = \\sqrt{\\frac{4}{T}\\int_0^{T/4}\\frac{16I_p^2}{T^2}t^2\\,dt} = I_p/\\sqrt{3}$.",
+   "steps": [],
+   "title": "Try it · ★ Eren Week 10, p8 & p9 — Evaluate sinusoid & triangular RMS",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Complex rule",
+    "Formula"
+   ],
+   "id": "2450b528-6d79-4c6e-acf0-5fd2d7ea5bf6",
+   "rows": [
+    [
+     "**Add/subtract in rectangular**",
+     "$c\\angle\\theta = c\\cos\\theta + j\\,c\\sin\\theta$"
+    ],
+    [
+     "**Multiply/divide in polar**",
+     "$a+jb = \\sqrt{a^2+b^2}\\angle\\tan^{-1}(b/a)$ (**add $180^\\circ$ if $a < 0$**)"
+    ],
+    [
+     "Shortcuts",
+     "$j = 1\\angle 90^\\circ$, $\\ 1/j = -j = 1\\angle -90^\\circ$, $\\ (c\\angle\\theta)^* = c\\angle -\\theta$"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "answer": "(a) $\\sqrt{2}\\angle -45^\\circ$; (b) $10\\angle -70^\\circ\\,\\mathrm{A}$; (c) $11.18\\angle -26.57^\\circ\\,\\mathrm{A}$; (d) $339.9\\angle 61.51^\\circ\\,\\mathrm{mV}$.",
+   "citations": [
+    {
+     "chunk_id": "62261c4e-f5ee-4abd-829c-e0fe38df7042",
+     "source_id": "57164c41-414d-4fff-bfcf-6d55dceb5a27",
+     "version": 1
+    }
+   ],
+   "id": "0259057a-2ac4-48df-8c39-6c8cd212fc24",
+   "prompt": "(a) $5\\angle 36.9^\\circ - 5\\angle 53.1^\\circ$ (Bakhshai p19; slide prints both as $n_2$). (b) Phasor of $10\\sin(1000t+20^\\circ)\\,\\mathrm{A}$. (c) $5\\angle 36.87^\\circ + 10\\angle -53.13^\\circ\\,\\mathrm{A}$. (d) $300\\angle 45^\\circ - 100\\sin(\\omega t + 30^\\circ)\\,\\mathrm{mV}$.",
+   "steps": [
+    {
+     "explanation": "(a) Subtract in rectangular, then polar:",
+     "latex": "(4+j3) - (3+j4) = 1 - j = \\sqrt{2}\\angle -45^\\circ"
+    },
+    {
+     "explanation": "(b) Sine $\\to$ cosine ($-90^\\circ$):",
+     "latex": "10\\cos(1000t - 70^\\circ) \\to 10\\angle -70^\\circ\\,\\mathrm{A}"
+    },
+    {
+     "explanation": "(c) & (d) Add/subtract in rectangular:",
+     "latex": "(4+j3)+(6-j8)=10-j5=11.18\\angle -26.57^\\circ\\,\\mathrm{A}, \\qquad 300\\angle 45^\\circ - 100\\angle -60^\\circ = 339.9\\angle 61.51^\\circ\\,\\mathrm{mV}"
+    }
+   ],
+   "title": "★ Bakhshai Week 9, p19 & ★ Eren Week 10, p17 — Phasor arithmetic",
+   "type": "worked_example"
+  },
+  {
+   "answer": "(a) $18.6\\cos(\\omega t-54^\\circ)\\,\\mathrm{V}$; (b) $48.81\\cos(\\omega t+126.68^\\circ)\\,\\mathrm{mA}$; (c) $72.79\\cos(\\omega t+97.08^\\circ)\\,\\mathrm{V}$; (d) $10\\cos(2513t+20^\\circ)$, $12\\cos(2513t-60^\\circ)$.",
+   "citations": [
+    {
+     "chunk_id": "12827580-5c40-4c7b-a73b-6cc3ab3a2b0d",
+     "source_id": "57164c41-414d-4fff-bfcf-6d55dceb5a27",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "09f0d141-8047-4808-93a2-303e60af7857",
+   "origin": "source",
+   "prompt": "Convert to time domain: (a) $18.6\\angle -54^\\circ\\,\\mathrm{V}$, (b) $(20\\angle 45^\\circ - 50\\angle -30^\\circ)\\,\\mathrm{mA}$, (c) $(20 + j80 - 30\\angle 15^\\circ)\\,\\mathrm{V}$, (d) $10\\angle 20^\\circ$ and $12\\angle -60^\\circ$ at $400\\,\\mathrm{Hz}$.",
+   "solution": "- (a) $18.6\\cos(\\omega t - 54^\\circ)\\,\\mathrm{V}$.\n- (b) $-29.16 + j39.14$ ($a < 0 \\Rightarrow +180^\\circ$) $= 48.81\\angle 126.68^\\circ \\implies 48.81\\cos(\\omega t + 126.68^\\circ)\\,\\mathrm{mA}$.\n- (c) $-8.978 + j72.24$ ($+180^\\circ$) $= 72.79\\angle 97.08^\\circ \\implies 72.79\\cos(\\omega t + 97.08^\\circ)\\,\\mathrm{V}$.\n- (d) $\\omega = 2\\pi(400) = 2513\\,\\mathrm{rad/s} \\implies 10\\cos(2513t+20^\\circ)$ and $12\\cos(2513t-60^\\circ)$.",
+   "steps": [],
+   "title": "Try it · ★ Eren Week 10, p18 & ★ Bakhshai W9, p22–23 — Inverse phasors (quadrant trap)",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "b77644b6-1361-48a3-9873-a3c4a2076092",
+   "level": 2,
+   "text": "Impedance and basic AC circuits",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Element",
+    "Impedance $Z = R + jX$",
+    "Lead / Lag (**ELI the ICE man**)"
+   ],
+   "id": "4939c685-6099-4ab9-b49f-e04e4e3397d6",
+   "rows": [
+    [
+     "Resistor $R$",
+     "$R$",
+     "$v$ and $i$ in phase ($0^\\circ$)"
+    ],
+    [
+     "Inductor $L$",
+     "$j\\omega L$",
+     "**ELI**: $v$ leads $i$ by $+90^\\circ$"
+    ],
+    [
+     "Capacitor $C$",
+     "$\\dfrac{1}{j\\omega C} = -\\dfrac{j}{\\omega C}$",
+     "**ICE**: $i$ leads $v$ by $90^\\circ$ ($\\angle Z = -90^\\circ$)"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "answer": "$X_L = 200\\,\\Omega$; $Z_L = j200\\,\\Omega$; $v(t) = 2\\cos(10\\,000t + 120^\\circ)\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "b69a9e4f-30c7-45b7-97f0-13ed86184cc6",
+     "source_id": "57164c41-414d-4fff-bfcf-6d55dceb5a27",
+     "version": 1
+    }
+   ],
+   "id": "ca8827e5-fafd-46c0-a12f-e8222119c0cc",
+   "prompt": "$i = 10\\cos(10\\,000t + 30^\\circ)\\,\\mathrm{mA}$ in a $20\\,\\mathrm{mH}$ inductor. Find $X_L$, $Z_L$, $\\mathbf{V}$, and $v(t)$.",
+   "steps": [
+    {
+     "explanation": "**ω & Phasors:** $\\omega = 10\\,000\\,\\mathrm{rad/s}$, $\\mathbf{I} = 0.01\\angle 30^\\circ\\,\\mathrm{A}$. **Impedances:** $X_L = 200\\,\\Omega$, $Z_L = j200\\,\\Omega$.",
+     "latex": "\\mathbf{V} = (200\\angle 90^\\circ)(0.01\\angle 30^\\circ) = 2\\angle 120^\\circ\\,\\mathrm{V} \\implies v(t) = 2\\cos(10\\,000t + 120^\\circ)\\,\\mathrm{V}"
+    }
+   ],
+   "title": "★ Eren Week 10, p24 — Single inductor",
+   "type": "worked_example"
+  },
+  {
+   "answer": "(a) $0.6\\cos(4000t+115^\\circ)\\,\\mathrm{A}$; (b) $314\\,159\\,\\mathrm{rad/s}$, $+90^\\circ$, $-15.92\\,\\Omega$, $0.2\\,\\mu\\mathrm{F}$, $-j15.92\\,\\Omega$.",
+   "citations": [
+    {
+     "chunk_id": "65089df8-77d4-4917-ad92-a1ec308c6991",
+     "source_id": "bcb6c1e5-5931-4e98-a405-9cbe0c987515",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "4bd67946-3526-46e9-81c7-5d32f50876ca",
+   "origin": "source",
+   "prompt": "(a) $v = 30\\cos(4000t+25^\\circ)\\,\\mathrm{V}$ across $5\\,\\mu\\mathrm{F}$: find $i(t)$. (b) $50\\,\\mathrm{kHz}$, $10\\angle 0^\\circ\\,\\mathrm{mV}$ across a capacitor gives $628.32\\,\\mu\\mathrm{A}$: find $\\omega$, $\\theta_i$, $X_C$, $C$, $Z_C$.",
+   "solution": "- (a) $Z_C = -j/(4000\\cdot 5\\mu) = -j50\\,\\Omega \\implies \\mathbf{I} = \\frac{30\\angle 25^\\circ}{50\\angle -90^\\circ} = 0.6\\angle 115^\\circ\\,\\mathrm{A} \\implies i = 0.6\\cos(4000t+115^\\circ)\\,\\mathrm{A}$.\n- (b) $\\omega = 2\\pi(50\\mathrm{k}) = 314\\,159\\,\\mathrm{rad/s}$; ICE $\\implies \\theta_i = +90^\\circ$; $X_C = -10\\mathrm{m}/628.32\\mu = -15.92\\,\\Omega$; $C = 1/(\\omega\\cdot 15.92) = 0.2\\,\\mu\\mathrm{F}$; $Z_C = -j15.92\\,\\Omega$.",
+   "steps": [],
+   "title": "Try it · ★ Eren Week 10, p25 (P9.13) & ★ Week 11 Tutorial Q1",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "26ed4da2-1c16-4f6b-9c07-b317234e94d8",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "1138da7b-beb9-4270-af7b-3e4b492a171c",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p5 (Example 9.5) — Series RLC in AC steady state\"\n== 1. Time-domain circuit ($\\omega = 5000\\,\\mathrm{rad/s}$)\nV1 0,3 -> 0,0 \"$v_s$\"\nR1 0,3 -> 3,3 \"$90\\,\\Omega$\" i=\"$i$\"\nL1 3,3 -> 6,3 \"$32\\,\\mathrm{mH}$\"\nC1 6,3 -> 6,0 \"$5\\,\\mu\\mathrm{F}$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $\\omega = 5000\\,\\mathrm{rad/s}$\n#+ $\\mathbf{V}_s = 750\\angle 30^\\circ\\,\\mathrm{V}$\n--\nSource: $v_s = 750\\cos(5000t + 30^\\circ)\\,\\mathrm{V}$. Read $\\omega = 5000\\,\\mathrm{rad/s}$ and $\\mathbf{V}_s = 750\\angle 30^\\circ\\,\\mathrm{V}$.\n\n== 2. Replace elements with impedances\nV1 0,3 -> 0,0 \"$750\\angle 30^\\circ\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$90\\,\\Omega$\" i=\"$\\mathbf{I}$\"\nL1 3,3 -> 6,3 \"$j160\\,\\Omega$\"\nC1 6,3 -> 6,0 \"$-j40\\,\\Omega$\" flip\nwire 6,0 -> 0,0\nground 0,0\n#+ $Z_L = j160\\,\\Omega$\n#+ $Z_C = -j40\\,\\Omega$\n--\n$Z_L = j(5000)(32\\mathrm{m}) = j160\\,\\Omega$; $Z_C = \\frac{-j}{(5000)(5\\mu)} = -j40\\,\\Omega$.\n\n== 3. Combine $Z_{\\mathrm{eq}}$, solve $\\mathbf{I}$, back to time\nV1 0,3 -> 0,0 \"$750\\angle 30^\\circ\\,\\mathrm{V}$\"\nwire 0,3 -> 6,3\nX1 6,3 -> 6,0 \"$150\\angle 53.13^\\circ\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= path 0,3 -> 6,3 -> 6,0 \"$\\mathbf{I} = 5\\angle -23.13^\\circ\\,\\mathrm{A}$\" color=green\nground 0,0\n#+ $Z_{\\mathrm{eq}} = 150\\angle 53.13^\\circ\\,\\Omega$\n--\n**Method: Series Impedance + Ohm's Law:** $Z_{\\mathrm{eq}} = 90 + j160 - j40 = 90 + j120 = 150\\angle 53.13^\\circ\\,\\Omega$. Divide in polar:\n$$\n\\mathbf{I} = \\frac{750\\angle 30^\\circ}{150\\angle 53.13^\\circ} = 5\\angle -23.13^\\circ\\,\\mathrm{A} \\implies i(t) = 5\\cos(5000t - 23.13^\\circ)\\,\\mathrm{A}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$v=40\\cos(2\\times 10^5t-36.87^\\circ)\\,\\mathrm{V}$; $i_1=4\\cos(\\dots-36.87^\\circ)$; $i_2=4\\cos(\\dots-90^\\circ)$; $i_3=8\\cos(\\dots+53.13^\\circ)\\,\\mathrm{A}$.",
+   "citations": [
+    {
+     "chunk_id": "6a4af678-fed4-472f-b8da-9763dacf617f",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "1c153757-678c-42da-aeba-2a3a8dd7b587",
+   "prompt": "$i_s = 8\\cos(200\\,000t)\\,\\mathrm{A}$ drives $10\\,\\Omega \\parallel (6\\,\\Omega + 40\\,\\mu\\mathrm{H}) \\parallel 1\\,\\mu\\mathrm{F}$. Find $v, i_1, i_2, i_3$.\n\n```schematic\nI1 0,0 -> 0,4 \"$i_s$\"\nwire 0,4 -> 3,4\nR1 3,4 -> 3,0 \"$10\\,\\Omega$\" i=\"$i_1$\" v=\"$v$\"\nwire 3,4 -> 7.5,4\nR2 7.5,4 -> 7.5,2 \"$6\\,\\Omega$\" i=\"$i_2$\"\nL1 7.5,2 -> 7.5,0 \"$40\\,\\mu\\mathrm{H}$\"\nwire 7.5,4 -> 12,4\nC1 12,4 -> 12,0 \"$1\\,\\mu\\mathrm{F}$\" i=\"$i_3$\" flip\nwire 12,0 -> 0,0\nground 0,0\n```",
+   "steps": [
+    {
+     "explanation": "**Method: Parallel Admittances ($Y=1/Z$)** — $\\omega = 2\\times 10^5$, $\\mathbf{I}_s = 8\\angle 0^\\circ\\,\\mathrm{A}$; $Z_1=10$, $Z_2=6+j8$, $Z_3=-j5\\,\\Omega$.",
+     "latex": "Y = 0.1 + (0.06-j0.08) + j0.2 = 0.16+j0.12\\,\\mathrm{S} \\implies Z = 5\\angle -36.87^\\circ\\,\\Omega"
+    },
+    {
+     "explanation": "**Solve & Back to time:** $\\mathbf{V} = 8Z = 40\\angle -36.87^\\circ\\,\\mathrm{V}$; divide by each $Z_k$:",
+     "latex": "\\mathbf{I}_1 = 4\\angle -36.87^\\circ\\,\\mathrm{A}, \\quad \\mathbf{I}_2 = 4\\angle -90^\\circ\\,\\mathrm{A}, \\quad \\mathbf{I}_3 = 8\\angle 53.13^\\circ\\,\\mathrm{A}"
+    }
+   ],
+   "title": "★ Eren Week 11, p6 — Parallel circuit with admittances ($Y = 1/Z$)",
+   "type": "worked_example"
+  },
+  {
+   "answer": "Q2: $5000\\angle 17.47^\\circ\\,\\mathrm{V}$; Q3: $Y_{ab} = 40+j30\\,\\mathrm{mS} = 50\\angle 36.87^\\circ\\,\\mathrm{mS}$.",
+   "citations": [
+    {
+     "chunk_id": "8af2fcd1-d092-4ec9-a93e-bb50666201fe",
+     "source_id": "bcb6c1e5-5931-4e98-a405-9cbe0c987515",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "d687d1e5-f6d2-41bc-9b1c-a8f554cb92fd",
+   "origin": "source",
+   "prompt": "**Q2:** $i_s = 922\\cos(20\\,000t+30^\\circ)\\,\\mathrm{A}$ drives $10\\,\\Omega \\parallel 5\\,\\mu\\mathrm{F} \\parallel (8\\,\\Omega + 300\\,\\mu\\mathrm{H})$. Find $\\mathbf{V}$ and $v(t)$.\n\n```schematic\nI1 0,0 -> 0,4 \"$i_s$\"\nwire 0,4 -> 3,4\nR1 3,4 -> 3,0 \"$10\\,\\Omega$\" v=\"$v$\"\nwire 3,4 -> 7.5,4\nC1 7.5,4 -> 7.5,0 \"$5\\,\\mu\\mathrm{F}$\"\nwire 7.5,4 -> 12,4\nR2 12,4 -> 12,2 \"$8\\,\\Omega$\" flip\nL1 12,2 -> 12,0 \"$300\\,\\mu\\mathrm{H}$\" flip\nwire 12,0 -> 0,0\nground 0,0\n```\n\n**Q3 (P9.30):** Find $Y_{ab}$ in rectangular and polar form (mS).\n\n```schematic\nterminal 0,4 \"$a$\" left\nterminal 0,0 \"$b$\" left\nC1 0,4 -> 3,4 \"$-j12.8\\,\\Omega$\"\nR0 0,0 -> 3,0 \"$13.6\\,\\Omega$\"\nR1 3,4 -> 3,2 \"$6\\,\\Omega$\"\nC2 3,2 -> 3,0 \"$-j2\\,\\Omega$\"\nwire 3,4 -> 7.5,4\nL1 7.5,4 -> 7.5,2 \"$j12\\,\\Omega$\"\nR2 7.5,2 -> 7.5,0 \"$4\\,\\Omega$\"\nwire 7.5,4 -> 12,4\nR3 12,4 -> 12,0 \"$5\\,\\Omega$\"\nwire 12,4 -> 15,4\nL2 15,4 -> 15,0 \"$j10\\,\\Omega$\" flip\nwire 15,0 -> 3,0\nlabel 3,4 \"$c$\" above\nlabel 3,0 \"$d$\" below\n```",
+   "solution": "- **Q2 — Parallel Admittances ($Y=1/Z$):** $Y = 0.1 + j0.1 + \\frac{1}{8+j6} = 0.18 + j0.04\\,\\mathrm{S} \\implies Z = 5.423\\angle -12.53^\\circ\\,\\Omega$. $\\mathbf{V} = (922\\angle 30^\\circ)(5.423\\angle -12.53^\\circ) = 5000\\angle 17.47^\\circ\\,\\mathrm{V} \\implies v(t) = 5000\\cos(20\\,000t + 17.47^\\circ)\\,\\mathrm{V}$. *(Erratum: answer key prints $-17.47^\\circ$, but its own working gives $+17.47^\\circ$.)*\n- **Q3 — Parallel Admittances + Series Z:** $Y_{cd} = \\frac{1}{6-j2} + \\frac{1}{4+j12} + \\frac{1}{5} + \\frac{1}{j10} = 0.375 - j0.125\\,\\mathrm{S} \\implies Z_{cd} = 2.4 + j0.8\\,\\Omega$. $Z_{ab} = -j12.8 + 13.6 + (2.4+j0.8) = 16 - j12\\,\\Omega \\implies Y_{ab} = 40 + j30\\,\\mathrm{mS} = 50\\angle 36.87^\\circ\\,\\mathrm{mS}$.",
+   "steps": [],
+   "title": "Try it · ★ Week 11 Tutorial Q2 & Q3 — Parallel branches and $Y_{ab}$",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $\\omega = 3\\times 10^5\\,\\mathrm{rad/s}$; (b) $Z_{ab} = 64\\,\\Omega$.",
+   "citations": [
+    {
+     "chunk_id": "1fc5a504-095b-47ba-93af-d33e3b645348",
+     "source_id": "bcb6c1e5-5931-4e98-a405-9cbe0c987515",
+     "version": 1
+    }
+   ],
+   "id": "66a68a57-9853-447f-84cf-f773085f0432",
+   "prompt": "Find (a) $\\omega$ where $Z_{ab}$ is purely resistive, and (b) $Z_{ab}$ at that $\\omega$.\n\n```schematic\nterminal 0,3 \"$a$\" left\nterminal 0,0 \"$b$\" left\nL1 0,3 -> 3,3 \"$160\\,\\mu\\mathrm{H}$\"\nR1 3,3 -> 3,0 \"$100\\,\\Omega$\"\nwire 3,3 -> 6,3\nC1 6,3 -> 6,0 \"$25\\,\\mathrm{nF}$\" flip\nwire 6,0 -> 0,0\n```",
+   "steps": [
+    {
+     "explanation": "Combine and rationalise $Z_{ab} = j\\omega L + R\\parallel(1/j\\omega C)$:",
+     "latex": "Z_{ab} = \\frac{R}{1+\\omega^2 R^2 C^2} + j\\left(\\omega L - \\frac{\\omega R^2 C}{1+\\omega^2 R^2 C^2}\\right)"
+    },
+    {
+     "explanation": "Set $\\operatorname{Im}(Z_{ab}) = 0$ and solve for $\\omega$, then plug into the real part *(erratum: sheet's $63.998\\angle -3.008^\\circ$ is rounding; exact is $64\\,\\Omega$)*:",
+     "latex": "\\omega^2 = \\frac{R^2 C - L}{L R^2 C^2} = 9\\times 10^{10} \\implies \\omega = 3\\times 10^5\\,\\mathrm{rad/s}, \\qquad Z_{ab} = \\frac{100}{1 + 0.75^2} = 64\\,\\Omega"
+    }
+   ],
+   "title": "★ Week 11 Tutorial Q4 — Purely resistive impedance (set $\\operatorname{Im} Z = 0$)",
+   "type": "worked_example"
+  },
+  {
+   "citations": [],
+   "id": "ec592530-0641-4867-b348-b73407f2b29f",
+   "level": 2,
+   "text": "Circuit analysis methods in AC",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "47fd35c7-bc5a-4586-a407-4cbd688390c3",
+   "text": "Every Midterm 1 method works identically with $Z$ in place of $R$. Click through each interactive walkthrough below:",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "00bf6a1d-398d-495b-ad39-143189ca3b4f",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "03122ae3-1902-47f3-91c4-0e2cae07ffa6",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p9 (Example 9.11) — Source transformations\"\n== 1. Original circuit (find $\\mathbf{V}_0$)\nV1 0,4 -> 0,0 \"$40\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,4 -> 3,4 \"$1\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j3\\,\\Omega$\"\nR2 6,4 -> 6,2 \"$9\\,\\Omega$\"\nC1 6,2 -> 6,0 \"$-j3\\,\\Omega$\"\nR3 6,4 -> 9,4 \"$0.2\\,\\Omega$\"\nL2 9,4 -> 12,4 \"$j0.6\\,\\Omega$\"\nR4 12,4 -> 12,2 \"$10\\,\\Omega$\" flip\nC2 12,2 -> 12,0 \"$-j19\\,\\Omega$\" flip\nwire 12,4 -> 15,4\ngap 15,4 -> 15,0 v=\"$\\mathbf{V}_0$\"\nwire 15,0 -> 0,0\n#= region -0.6,-0.3 6.45,4.5 \"transform\" color=accent\nground 0,0\n--\n**Method: Source Transformation** — convert $40\\angle 0^\\circ\\,\\mathrm{V}$ in series with $1+j3\\,\\Omega$.\n\n== 2. Transform 1: current source $\\mathbf{I}_{s1} = 4 - j12\\,\\mathrm{A}$\nI1 0,0 -> 0,4 \"$4-j12\\,\\mathrm{A}$\"\nwire 0,4 -> 3,4\nX1 3,4 -> 3,0 \"$1+j3\\,\\Omega$\"\nwire 3,4 -> 6,4\nX2 6,4 -> 6,0 \"$9-j3\\,\\Omega$\"\nR3 6,4 -> 9,4 \"$0.2\\,\\Omega$\"\nL2 9,4 -> 12,4 \"$j0.6\\,\\Omega$\"\nR4 12,4 -> 12,2 \"$10\\,\\Omega$\" flip\nC2 12,2 -> 12,0 \"$-j19\\,\\Omega$\" flip\nwire 12,4 -> 15,4\ngap 15,4 -> 15,0 v=\"$\\mathbf{V}_0$\"\nwire 15,0 -> 0,0\n#= region 2.25,-0.3 6.75,4.5 \"parallel\" color=blue\nground 0,0\n#+ $\\mathbf{I}_{s1} = 4 - j12\\,\\mathrm{A}$\n--\n**Method: Parallel Z + Source Transformation** — $\\mathbf{I}_{s1} = \\frac{40}{1+j3} = 4 - j12\\,\\mathrm{A}$; $(1+j3)\\parallel(9-j3) = 1.8 + j2.4\\,\\Omega$.\n\n== 3. Transform 2 back to a voltage source\nV1 0,4 -> 0,0 \"$36-j12\\,\\mathrm{V}$\"\nX1 0,4 -> 6,4 \"$1.8+j2.4\\,\\Omega$\"\nR3 6,4 -> 9,4 \"$0.2\\,\\Omega$\"\nL2 9,4 -> 12,4 \"$j0.6\\,\\Omega$\"\nX2 12,4 -> 12,0 \"$10-j19\\,\\Omega$\" v=\"$\\mathbf{V}_0$\" flip\nwire 12,0 -> 0,0\n#= text 6,2.0 \"$Z_{s2}=2+j3\\,\\Omega$\" color=blue\nground 0,0\n#+ $\\mathbf{V}_{s1} = 36 - j12\\,\\mathrm{V}$\n--\n$\\mathbf{V}_{s1} = (4-j12)(1.8+j2.4) = 36-j12\\,\\mathrm{V}$. Combine series: $(1.8+j2.4)+(0.2+j0.6) = 2+j3\\,\\Omega$.\n\n== 4. Voltage Division for $\\mathbf{V}_0$\nV1 0,4 -> 0,0 \"$36-j12\\,\\mathrm{V}$\"\nX1 0,4 -> 12,4 \"$2+j3\\,\\Omega$\"\nX2 12,4 -> 12,0 \"$10-j19\\,\\Omega$\" v=\"$\\mathbf{V}_0$\" flip\nwire 12,0 -> 0,0\n#= text 8.25,2.0 \"$\\mathbf{V}_0 = 40.74\\angle -27.55^\\circ\\,\\mathrm{V}$\" color=green\nground 0,0\n--\n$$\n\\mathbf{V}_0 = (36-j12)\\frac{10-j19}{(2+j3)+(10-j19)} = 36.12 - j18.84 = 40.74\\angle -27.55^\\circ\\,\\mathrm{V}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "fe3cd7ac-a892-4871-9fdd-5bd4e3ac5312",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "d1c7e672-8230-4b27-9023-3be6e34a0d62",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p11 (Example 9.12) — Thévenin with a dependent source\"\n== 1. Open circuit: find $\\mathbf{V}_{\\mathrm{Th}} = \\mathbf{V}_{oc}$\nV1 0,3 -> 0,0 \"$120\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\Omega$\" i=\"$\\mathbf{I}_1$\"\nR2 3,3 -> 3,0 \"$60\\,\\Omega$\" v=\"$\\mathbf{V}_x$\" i=\"$\\mathbf{I}_2$\"\nC1 3,3 -> 6,3 \"$-j40\\,\\Omega$\" i=\"$\\mathbf{I}_3$\"\nR3 6,3 -> 9,3 \"$120\\,\\Omega$\" i=\"$\\mathbf{I}_4$\"\nE1 9,3 -> 9,0 \"$10\\mathbf{V}_x$\" flip\nwire 6,3 -> 6,4\nterminal 6,4 \"$a$\" above\nwire 9,0 -> 0,0\nterminal 6,0 \"$b$\" below\nlabel 3,3 \"$x$\" above\n#= text 7.4,4.2 \"$\\mathbf{V}_{\\mathrm{Th}}$\" color=green\nground 0,0\n#+ $\\mathbf{V}_{\\mathrm{Th}} = 784 - j288\\,\\mathrm{V}$\n--\n**Method: Thévenin ($\\mathbf{V}_{oc}$) via Nodal Analysis (KCL)** at **Nodes $x$ and $a$** (arrows show entering $+$ / leaving $-$):\n$$\n\\begin{aligned}\n\\text{Node } x:\\quad & \\frac{120-\\mathbf{V}_x}{12} - \\frac{\\mathbf{V}_x}{60} - \\frac{\\mathbf{V}_x-\\mathbf{V}_{\\mathrm{Th}}}{-j40} = 0 \\\\\n\\text{Node } a\\;(\\mathbf{V}_{\\mathrm{Th}}):\\quad & \\frac{\\mathbf{V}_x-\\mathbf{V}_{\\mathrm{Th}}}{-j40} - \\frac{\\mathbf{V}_{\\mathrm{Th}}-10\\mathbf{V}_x}{120} = 0\n\\end{aligned}\n$$\nSolving gives $\\mathbf{V}_x = 208+j144\\,\\mathrm{V}$ and $\\mathbf{V}_{\\mathrm{Th}} = 784 - j288 = 835.2\\angle -20.17^\\circ\\,\\mathrm{V}$.\n\n== 2. Short $a$ to $b$: find $\\mathbf{I}_{sc}$\nV1 0,3 -> 0,0 \"$120\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,3 -> 3,3 \"$12\\,\\Omega$\" i=\"$\\mathbf{I}_1$\"\nR2 3,3 -> 3,0 \"$60\\,\\Omega$\" v=\"$\\mathbf{V}_{x,sc}$\" i=\"$\\mathbf{I}_2$\"\nC1 3,3 -> 6,3 \"$-j40\\,\\Omega$\" i=\"$\\mathbf{I}_3$\"\nwire 6,3 -> 6,0\nR3 6,3 -> 9,3 \"$120\\,\\Omega$\" i_rev=\"$\\mathbf{I}_4$\"\nE1 9,3 -> 9,0 \"$10\\mathbf{V}_{x,sc}$\" flip\nwire 9,0 -> 0,0\n#= path 6,3 -> 6,0 \"$\\mathbf{I}_{sc}$\" color=pink\nlabel 3,3 \"$x$\" above\nlabel 6,3 \"$a\\,(0\\,\\mathrm{V})$\" above\nground 0,0\n#+ $\\mathbf{I}_{sc} = 8.431 + j0.392\\,\\mathrm{A}$\n--\n**Method: Short-Circuit Current ($\\mathbf{I}_{sc}$) via Nodal Analysis (KCL)** at **Nodes $x$ and $a$** ($\\mathbf{V}_a = 0$):\n$$\n\\begin{aligned}\n\\text{Node } x:\\quad & \\frac{120-\\mathbf{V}_{x,sc}}{12} - \\frac{\\mathbf{V}_{x,sc}}{60} - \\frac{\\mathbf{V}_{x,sc}}{-j40} = 0 \\implies \\mathbf{V}_{x,sc} = 94.12 - j23.53\\,\\mathrm{V} \\\\\n\\text{Node } a\\;(0\\,\\mathrm{V}):\\quad & \\frac{\\mathbf{V}_{x,sc}}{-j40} + \\frac{10\\mathbf{V}_{x,sc}}{120} - \\mathbf{I}_{sc} = 0 \\implies \\mathbf{I}_{sc} = 8.431 + j0.3922\\,\\mathrm{A}\n\\end{aligned}\n$$\n\n== 3. Final Thévenin equivalent\nV1 0,3 -> 0,0 \"$835.2\\angle -20.17^\\circ\\,\\mathrm{V}$\"\nX1 0,3 -> 6,3 \"$91.2 - j38.4\\,\\Omega$\"\nterminal 6,3 \"$a$\" right\nwire 0,0 -> 6,0\nterminal 6,0 \"$b$\" right\nground 0,0\n#+ $Z_{\\mathrm{Th}} = 91.2 - j38.4\\,\\Omega$\n--\n$$\nZ_{\\mathrm{Th}} = \\frac{\\mathbf{V}_{\\mathrm{Th}}}{\\mathbf{I}_{sc}} = \\frac{784 - j288}{8.431 + j0.3922} = 91.2 - j38.4\\,\\Omega\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "111d01ad-19ad-43bd-935b-acd59287cf27",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "5b476c68-7019-4420-b48c-335cea13ee82",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p13 (Example 9.13) — Node voltage with dependent source\"\n== 1. Label nodes & substitute control current $\\mathbf{I}_x$\nI1 0,0 -> 0,3 \"$10.6\\angle 0^\\circ\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$10\\,\\Omega$\" i=\"$\\mathbf{I}_a$\"\nR2 3,3 -> 6,3 \"$1\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nL1 6,3 -> 9,3 \"$j2\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$-j5\\,\\Omega$\" i=\"$\\mathbf{I}_c$\"\nR3 9,3 -> 13.5,3 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_b$\"\nE1 13.5,3 -> 13.5,0 \"$20\\mathbf{I}_x$\" flip\nwire 13.5,0 -> 0,0\n#= text 3,3.7 \"$\\mathbf{V}_1$\" color=blue\n#= text 9,3.7 \"$\\mathbf{V}_2$\" color=blue\n#= text 13.5,3.7 \"$20\\mathbf{I}_x$\" color=purple\nlabel 3,3 \"$1$\" below\nlabel 9,3 \"$2$\" below\nground 0,0\n--\n**Method: Nodal Analysis (KCL)** *(entering $+$, leaving $-$, Start $-$ End, sum $=0$)* — right node is fixed at $20\\mathbf{I}_x$, where $\\mathbf{I}_x = \\frac{\\mathbf{V}_1 - \\mathbf{V}_2}{1+j2}$.\n\n== 2. Write KCL at nodes 1 & 2, solve $\\mathbf{V}_1, \\mathbf{V}_2$\nI1 0,0 -> 0,3 \"$10.6\\angle 0^\\circ\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$10\\,\\Omega$\" i=\"$\\mathbf{I}_a$\"\nR2 3,3 -> 6,3 \"$1\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nL1 6,3 -> 9,3 \"$j2\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$-j5\\,\\Omega$\" i=\"$\\mathbf{I}_c$\"\nR3 9,3 -> 13.5,3 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_b$\"\nE1 13.5,3 -> 13.5,0 \"$20\\mathbf{I}_x$\" flip\nwire 13.5,0 -> 0,0\n#= text 3,3.7 \"$68.4-j16.8\\,\\mathrm{V}$\" color=green\n#= text 9,3.7 \"$68-j26\\,\\mathrm{V}$\" color=green\nlabel 3,3 \"$1$\" below\nlabel 9,3 \"$2$\" below\nground 0,0\n#+ $\\mathbf{V}_1 = 68.4 - j16.8\\,\\mathrm{V}$\n#+ $\\mathbf{V}_2 = 68 - j26\\,\\mathrm{V}$\n--\n$$\n\\begin{aligned}\n\\text{Node } 1\\;(\\mathbf{V}_1):\\quad & 10.6 - \\frac{\\mathbf{V}_1}{10} - \\frac{\\mathbf{V}_1-\\mathbf{V}_2}{1+j2} = 0 \\\\\n\\text{Node } 2\\;(\\mathbf{V}_2):\\quad & \\frac{\\mathbf{V}_1-\\mathbf{V}_2}{1+j2} - \\frac{\\mathbf{V}_2}{-j5} - \\frac{\\mathbf{V}_2-20\\mathbf{I}_x}{5} = 0\n\\end{aligned}\n$$\nSolving gives $\\mathbf{V}_1 = 68.4 - j16.8\\,\\mathrm{V}$ and $\\mathbf{V}_2 = 68 - j26\\,\\mathrm{V}$ ($\\mathbf{I}_x = 3.76 + j1.68\\,\\mathrm{A}$).\n\n== 3. Compute branch currents $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$\nI1 0,0 -> 0,3 \"$10.6\\angle 0^\\circ\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$10\\,\\Omega$\" i=\"$\\mathbf{I}_a$\"\nR2 3,3 -> 6,3 \"$1\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nL1 6,3 -> 9,3 \"$j2\\,\\Omega$\"\nC1 9,3 -> 9,0 \"$-j5\\,\\Omega$\" i=\"$\\mathbf{I}_c$\"\nR3 9,3 -> 13.5,3 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_b$\"\nE1 13.5,3 -> 13.5,0 \"$20\\mathbf{I}_x$\" flip\nwire 13.5,0 -> 0,0\n#= path 3,3 -> 3,0 \"$\\mathbf{I}_a$\" color=pink\n#= path 9,3 -> 9,0 \"$\\mathbf{I}_c$\" color=pink\n#= path 9,3 -> 13.5,3 \"$\\mathbf{I}_b$\" color=pink\nground 0,0\n--\n$$\n\\mathbf{I}_a = \\frac{\\mathbf{V}_1}{10} = 6.84 - j1.68\\,\\mathrm{A}, \\qquad \\mathbf{I}_b = \\frac{\\mathbf{V}_2 - 20\\mathbf{I}_x}{5} = -1.44 - j11.92\\,\\mathrm{A}, \\qquad \\mathbf{I}_c = \\frac{\\mathbf{V}_2}{-j5} = 5.2 + j13.6\\,\\mathrm{A}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "280b8f55-5714-4d6b-a102-3245562c55f9",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "4af4c2e3-5a74-4fbd-82c9-4664da165aea",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p14 (Example 9.14) — Mesh current with dependent source\"\n== 1. Assign mesh currents $\\mathbf{I}_1, \\mathbf{I}_2$ & express $\\mathbf{I}_x$\nV1 0,4 -> 0,0 \"$150\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,4 -> 2,4 \"$1\\,\\Omega$\"\nL1 2,4 -> 4,4 \"$j2\\,\\Omega$\"\nR2 4,4 -> 4,2 \"$12\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nC1 4,2 -> 4,0 \"$-j16\\,\\Omega$\"\nR3 4,4 -> 6,4 \"$1\\,\\Omega$\"\nL2 6,4 -> 8,4 \"$j3\\,\\Omega$\"\nE1 8,4 -> 8,0 \"$39\\mathbf{I}_x$\" flip\nwire 8,0 -> 0,0\n#= mesh 2,2 \"$\\mathbf{I}_1$\" cw r=0.9 color=purple\n#= mesh 6,2 \"$\\mathbf{I}_2$\" cw r=0.9 color=purple\nground 0,0\n--\n**Method: Mesh Analysis (KVL)** — write the control variable in terms of mesh currents: $\\mathbf{I}_x = \\mathbf{I}_1 - \\mathbf{I}_2$.\n\n== 2. Solve the $2\\times 2$ KVL system\nV1 0,4 -> 0,0 \"$150\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,4 -> 2,4 \"$1\\,\\Omega$\"\nL1 2,4 -> 4,4 \"$j2\\,\\Omega$\"\nR2 4,4 -> 4,2 \"$12\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nC1 4,2 -> 4,0 \"$-j16\\,\\Omega$\"\nR3 4,4 -> 6,4 \"$1\\,\\Omega$\"\nL2 6,4 -> 8,4 \"$j3\\,\\Omega$\"\nE1 8,4 -> 8,0 \"$39\\mathbf{I}_x$\" flip\nwire 8,0 -> 0,0\n#= mesh 2,2 \"$-26-j52$\" cw r=0.9 color=green\n#= mesh 6,2 \"$-24-j58$\" cw r=0.9 color=green\nground 0,0\n#+ $\\mathbf{I}_1 = -26 - j52\\,\\mathrm{A}$\n#+ $\\mathbf{I}_2 = -24 - j58\\,\\mathrm{A}$\n#+ $\\mathbf{I}_x = -2 + j6\\,\\mathrm{A}$\n--\n$$\n(13-j14)\\mathbf{I}_1 - (12-j16)\\mathbf{I}_2 = 150, \\qquad (27+j16)\\mathbf{I}_1 + (-26-j13)\\mathbf{I}_2 = 0\n$$\n*(Erratum on Bakhshai W9 p78: first matrix prints $+j16$ where the next lines correctly use $-j16$.)*\n\n== 3. Multiply by branch impedances for $\\mathbf{V}_1, \\mathbf{V}_2, \\mathbf{V}_3$\nV1 0,4 -> 0,0 \"$150\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,4 -> 2,4 \"$1\\,\\Omega$\"\nL1 2,4 -> 4,4 \"$j2\\,\\Omega$\"\nR2 4,4 -> 4,2 \"$12\\,\\Omega$\"\nC1 4,2 -> 4,0 \"$-j16\\,\\Omega$\"\nR3 4,4 -> 6,4 \"$1\\,\\Omega$\"\nL2 6,4 -> 8,4 \"$j3\\,\\Omega$\"\nE1 8,4 -> 8,0 \"$39\\mathbf{I}_x$\" flip\nwire 8,0 -> 0,0\n#= text 2,5.1 \"$\\mathbf{V}_1=78-j104$\" color=green\n#= text 2.5,2 \"$\\mathbf{V}_2=72+j104$\" color=blue\n#= text 6,5.1 \"$\\mathbf{V}_3=150-j130$\" color=green\nground 0,0\n--\n$\\mathbf{V}_1 = (1+j2)\\mathbf{I}_1 = 78-j104\\,\\mathrm{V}$; $\\mathbf{V}_2 = (12-j16)\\mathbf{I}_x = 72+j104\\,\\mathrm{V}$; $\\mathbf{V}_3 = (1+j3)\\mathbf{I}_2 = 150-j130\\,\\mathrm{V}$.\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "b9e9dd17-f435-4cdf-b17f-0db7cf7bf7ef",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "id": "55e2c26b-a99b-4353-a5d2-65229addaf9e",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 11, p17(a) — Superposition at two different frequencies\"\n== 1. Source 1 alone ($\\omega = 1\\,\\mathrm{rad/s}$): short $v_{S2}$\nwire 0,2 -> 0,0\nV1 0,4 -> 0,2 \"$2\\angle 0^\\circ\\,\\mathrm{V}$\"\nR1 0,4 -> 3,4 \"$2\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j4\\,\\Omega$\"\nC1 6,4 -> 6,0 \"$-j2\\,\\Omega$\" v=\"$\\mathbf{V}_{C1}$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_{C1}=1.414\\cos(t-135^\\circ)\\,\\mathrm{V}$\" color=blue\nground 0,0\n#+ $v_{C1} = 1.414\\cos(t-135^\\circ)\\,\\mathrm{V}$\n--\n**Method: Superposition + Voltage Division** (at $\\omega=1$: $Z_L = j4\\,\\Omega$, $Z_C = -j2\\,\\Omega$):\n$$\n\\mathbf{V}_{C1} = 2\\frac{-j2}{2+j2} = 1.414\\angle -135^\\circ\\,\\mathrm{V} \\implies v_{C1}(t) = 1.414\\cos(t - 135^\\circ)\\,\\mathrm{V}\n$$\n\n== 2. Source 2 alone ($\\omega = 2\\,\\mathrm{rad/s}$): short $v_{S1}$\nV2 0,2 -> 0,0 \"$\\sqrt{53}\\angle 45^\\circ\\,\\mathrm{V}$\"\nwire 0,4 -> 0,2\nR1 0,4 -> 3,4 \"$2\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j8\\,\\Omega$\"\nC1 6,4 -> 6,0 \"$-j1\\,\\Omega$\" v=\"$\\mathbf{V}_{C2}$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$v_{C2}=\\cos(2t-119.05^\\circ)\\,\\mathrm{V}$\" color=green\nground 0,0\n#+ $v_{C2} = \\cos(2t-119.05^\\circ)\\,\\mathrm{V}$\n--\n**Method: Superposition + Voltage Division** (at $\\omega=2$: $Z_L = j8\\,\\Omega$, $Z_C = -j1\\,\\Omega$):\n$$\n\\mathbf{V}_{C2} = \\sqrt{53}\\angle 45^\\circ \\cdot \\frac{-j1}{2+j7} = 1\\angle -119.05^\\circ\\,\\mathrm{V} \\implies v_{C2}(t) = \\cos(2t - 119.05^\\circ)\\,\\mathrm{V}\n$$\n\n== 3. Add in the time domain (never add phasors of different $\\omega$)\nV2 0,2 -> 0,0 \"$v_{S2}$\"\nV1 0,4 -> 0,2 \"$v_{S1}$\"\nR1 0,4 -> 3,4 \"$2\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$4\\,\\mathrm{H}$\"\nC1 6,4 -> 6,0 \"$0.5\\,\\mathrm{F}$\" v=\"$v_C$\" flip\nwire 6,0 -> 0,0\nground 0,0\n--\n$$\nv_C(t) = 1.414\\cos(t - 135^\\circ) + \\cos(2t - 119.05^\\circ)\\,\\mathrm{V}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$v_C(t) = 10 + 1.414\\cos(t - 135^\\circ)\\,\\mathrm{V}$",
+   "citations": [
+    {
+     "chunk_id": "b9e9dd17-f435-4cdf-b17f-0db7cf7bf7ef",
+     "source_id": "7f0b9f4b-cf31-405c-b9f4-fad3a5843349",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "cf68db94-e6e5-4135-b234-e968b2597165",
+   "origin": "source",
+   "prompt": "In **★ Eren W11 p17(a)** above, replace $v_{S2}$ with a $10\\,\\mathrm{V}$ DC source (keeping $v_{S1} = 2\\cos t\\,\\mathrm{V}$). Find $v_C(t)$.",
+   "solution": "- **AC ($\\omega=1$):** Same as (a): $v_{C1} = 1.414\\cos(t-135^\\circ)\\,\\mathrm{V}$.\n- **DC ($\\omega=0$):** $L =$ wire, $C =$ open $\\implies v_{C2} = 10\\,\\mathrm{V}$.\n- **Add in time:** $v_C(t) = 10 + 1.414\\cos(t-135^\\circ)\\,\\mathrm{V}$.",
+   "steps": [],
+   "title": "Try it · ★ Eren Week 11, p17(b) — AC + DC superposition",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "b9d9d326-818e-496f-9d39-6feee71f41dc",
+   "text": "**When you see $\\to$ do (cheat card):**",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "When you see…",
+    "Do this first"
+   ],
+   "id": "07ec7113-fb69-49d6-8adb-190b91bd3345",
+   "rows": [
+    [
+     "Sine source",
+     "Subtract $90^\\circ$ to convert to cosine first."
+    ],
+    [
+     "Sum of same-$\\omega$ sinusoids",
+     "Add phasors in rectangular, convert back to polar."
+    ],
+    [
+     "\"Impedance/admittance at $a,b$\"",
+     "Combine $Z$ in series, $Y=1/Z$ in parallel."
+    ],
+    [
+     "\"Purely resistive\" / \"in phase\"",
+     "Rationalise $Z$, set $\\operatorname{Im} Z = 0$, solve for $\\omega$."
+    ],
+    [
+     "One source, simple network",
+     "Voltage divider or 1-node KCL with $Z$."
+    ],
+    [
+     "2+ nodes or meshes",
+     "Node or mesh analysis with $Z$ (same as Midterm 1)."
+    ],
+    [
+     "\"Thévenin / Norton\"",
+     "$\\mathbf{V}_{oc}$, then $\\mathbf{V}_{oc}/\\mathbf{I}_{sc}$ or test source (if dep. sources)."
+    ],
+    [
+     "Different frequencies $\\omega$",
+     "Superposition: solve one $\\omega$ at a time, add in the **time domain**."
+    ],
+    [
+     "DC + AC sources",
+     "DC is $\\omega=0$: $L=$ wire, $C=$ open."
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [],
+   "id": "74f3d963-e591-4558-a592-74c2881cbb23",
+   "level": 2,
+   "text": "Final practice",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "e2dd0390-0850-4911-a658-d8a9ec5e9998",
+   "text": "**Steps:** **ω** $\\to$ **Phasors** $\\to$ **Impedances** $\\to$ **Solve** $\\to$ **Back to time**.",
+   "type": "paragraph"
+  },
+  {
+   "answer": "(a) $483.9\\cos(300t-48.48^\\circ)$; (b) $120.5\\cos(377t+4.80^\\circ)$.",
+   "citations": [
+    {
+     "chunk_id": "3585875f-9e1e-443a-9a0f-3ac479ef39ce",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "fa32c885-5f09-4e37-8d9d-45bbd5ebb30f",
+   "origin": "source",
+   "prompt": "Combine into a single cosine: (a) $100\\cos(300t+45^\\circ)+500\\cos(300t-60^\\circ)$; (b) $250\\cos(377t+30^\\circ)-150\\sin(377t+140^\\circ)$.",
+   "solution": "- (a) $100\\angle 45^\\circ + 500\\angle -60^\\circ = 320.7 - j362.3 = 483.9\\angle -48.48^\\circ \\implies 483.9\\cos(300t - 48.48^\\circ)$.\n- (b) $250\\angle 30^\\circ - 150\\angle 50^\\circ = 120.1 + j10.09 = 120.5\\angle 4.80^\\circ \\implies 120.5\\cos(377t + 4.80^\\circ)$.",
+   "steps": [],
+   "title": "1. Textbook P9.11 (a),(b) (p. 362–363)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $Z = 5\\angle 72^\\circ = 1.545+j4.755\\,\\Omega$; (b) $50\\,\\mu\\mathrm{s}$.",
+   "citations": [
+    {
+     "chunk_id": "3585875f-9e1e-443a-9a0f-3ac479ef39ce",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "57e0e14a-f177-4539-b477-0b1a88d4579a",
+   "origin": "source",
+   "prompt": "$v_g = 150\\cos(8000\\pi t+20^\\circ)\\,\\mathrm{V}$, $i_g = 30\\sin(8000\\pi t+38^\\circ)\\,\\mathrm{A}$. Find (a) $Z$ and (b) phase lag in $\\mu\\mathrm{s}$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_g$\"\nwire 0,3 -> 3,3\nX1 3,3 -> 3,0 \"Circuit\" i=\"$i_g$\" flip\nwire 3,0 -> 0,0\nground 0,0\n```",
+   "solution": "- $\\mathbf{V}_g = 150\\angle 20^\\circ$, $\\mathbf{I}_g = 30\\angle -52^\\circ \\implies Z = 5\\angle 72^\\circ = 1.545+j4.755\\,\\Omega$.\n- $T = 2\\pi/(8000\\pi) = 250\\,\\mu\\mathrm{s}$; $72^\\circ/360^\\circ \\cdot 250\\,\\mu\\mathrm{s} = 50\\,\\mu\\mathrm{s}$ (current lags).",
+   "steps": [],
+   "title": "2. Textbook P9.14 (p. 363)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$i(t) = \\cos(8000t + 23.13^\\circ)\\,\\mathrm{A}$",
+   "citations": [
+    {
+     "chunk_id": "23ffdd7d-cdad-4fe0-9fae-58cbc1ba7ef4",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "546b5854-d007-4347-9982-0a360444e82b",
+   "origin": "source",
+   "prompt": "$400\\,\\Omega$, $87.5\\,\\mathrm{mH}$, $312.5\\,\\mathrm{nF}$ in series across $v_s = 500\\cos(8000t+60^\\circ)\\,\\mathrm{V}$. Find $i(t)$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_s$\"\nR1 0,3 -> 3,3 \"$400\\,\\Omega$\" i=\"$i$\"\nL1 3,3 -> 6,3 \"$87.5\\,\\mathrm{mH}$\"\nC1 6,3 -> 6,0 \"$312.5\\,\\mathrm{nF}$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "$Z = 400 + j700 - j400 = 500\\angle 36.87^\\circ\\,\\Omega \\implies \\mathbf{I} = 1\\angle 23.13^\\circ\\,\\mathrm{A} \\implies i(t) = \\cos(8000t+23.13^\\circ)\\,\\mathrm{A}$.",
+   "steps": [],
+   "title": "3. Textbook P9.20 (p. 364)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$v_o(t) = 33.94\\cos(5000t + 45^\\circ)\\,\\mathrm{V}$",
+   "citations": [
+    {
+     "chunk_id": "23ffdd7d-cdad-4fe0-9fae-58cbc1ba7ef4",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "16d62e5c-108b-452f-a3a3-3b725c08f355",
+   "origin": "source",
+   "prompt": "Find $v_o(t)$ if $i_g = 200\\cos(5000t)\\,\\mathrm{mA}$.\n\n```schematic\nI1 0,0 -> 0,4 \"$i_g$\"\nwire 0,4 -> 3,4\nR1 3,4 -> 3,2 \"$240\\,\\Omega$\" v=\"$v_o$\" i=\"$\\mathbf{I}_1$\"\nC1 3,2 -> 3,0 \"$2.5\\,\\mu\\mathrm{F}$\"\nwire 3,4 -> 6,4\nR2 6,4 -> 6,2 \"$80\\,\\Omega$\" i=\"$\\mathbf{I}_2$\" flip\nL1 6,2 -> 6,0 \"$48\\,\\mathrm{mH}$\" flip\nwire 6,0 -> 0,0\nlabel 3,4 \"$a$\" above\nground 0,0\n```",
+   "solution": "**Method: Nodal Analysis (KCL)** — $Z_1 = 240-j80\\,\\Omega$, $Z_2 = 80+j240\\,\\Omega$. KCL at **Node $a$**: $0.2 - \\frac{\\mathbf{V}_a}{Z_1} - \\frac{\\mathbf{V}_a}{Z_2} = 0 \\implies \\mathbf{V}_a = 32+j16\\,\\mathrm{V}$. Then $\\mathbf{I}_1 = \\frac{\\mathbf{V}_a}{Z_1} = 0.1+j0.1\\,\\mathrm{A} \\implies \\mathbf{V}_o = 240\\mathbf{I}_1 = 33.94\\angle 45^\\circ\\,\\mathrm{V}$.",
+   "steps": [],
+   "title": "4. Textbook P9.26 (p. 364)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$Z_{ab} = 30 - j40\\,\\Omega = 50\\angle -53.13^\\circ\\,\\Omega$",
+   "citations": [
+    {
+     "chunk_id": "e1144215-4c4b-4c36-9842-4123b6352096",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "aa3daff1-b360-46aa-a3f0-0d6239982a5a",
+   "origin": "source",
+   "prompt": "Find $Z_{ab}$ in rectangular and polar form.\n\n```schematic\nterminal 0,6 \"$a$\" left\nterminal 0,0 \"$b$\" left\nR1 0,6 -> 2,6 \"$10\\,\\Omega$\"\nC1 2,6 -> 4,6 \"$-j40\\,\\Omega$\"\nR2 4,6 -> 4,4 \"$5\\,\\Omega$\"\nC2 4,4 -> 4,2 \"$-j10\\,\\Omega$\"\nR3 4,2 -> 4,0 \"$20\\,\\Omega$\"\nwire 4,6 -> 8,6\nR4 8,6 -> 8,4 \"$10\\,\\Omega$\" flip\nL1 8,4 -> 8,2 \"$j30\\,\\Omega$\" flip\nL2 8,2 -> 8,0 \"$j20\\,\\Omega$\" flip\nwire 4,2 -> 8,2\nwire 8,0 -> 0,0\n```",
+   "solution": "$Z_{ab} = (10-j40) + (5-j10)\\parallel(10+j30) + 20\\parallel j20 = (10-j40)+(10-j10)+(10+j10) = 30-j40 = 50\\angle -53.13^\\circ\\,\\Omega$.",
+   "steps": [],
+   "title": "5. Textbook P9.29 (p. 365)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathbf{V}_{\\mathrm{Th}} = 60\\angle -36.87^\\circ\\,\\mathrm{V}$; $Z_{\\mathrm{Th}} = 8.64 + j11.52\\,\\Omega$.",
+   "citations": [
+    {
+     "chunk_id": "0f69de3f-536f-42f0-ac39-e61c4b609b51",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "c59b9012-e73f-40ee-825e-258edb9996a2",
+   "origin": "source",
+   "prompt": "Find the Thévenin equivalent at $a,b$ using source transformations.\n\n```schematic\nV1 0,3 -> 0,0 \"$75\\angle 0^\\circ\\,\\mathrm{V}$\"\nL1 0,3 -> 3,3 \"$j40\\,\\Omega$\"\nR1 3,3 -> 3,0 \"$24\\,\\Omega$\" flip\nC1 0,0 -> 3,0 \"$-j22\\,\\Omega$\"\nwire 3,3 -> 5,3\nwire 3,0 -> 5,0\nterminal 5,3 \"$a$\" right\nterminal 5,0 \"$b$\" right\n```",
+   "solution": "**Method: Source Transformation (Thévenin)** — $Z_s = j40-j22 = j18\\,\\Omega$. $\\mathbf{I}_s = 75/(j18) = -j4.167\\,\\mathrm{A}$, $Z_{\\mathrm{Th}} = 24\\parallel j18 = 8.64+j11.52\\,\\Omega$, $\\mathbf{V}_{\\mathrm{Th}} = \\mathbf{I}_s Z_{\\mathrm{Th}} = 48-j36 = 60\\angle -36.87^\\circ\\,\\mathrm{V}$.",
+   "steps": [],
+   "title": "6. Textbook P9.44 (p. 367) — Source transformations",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathbf{V}_o = 15 + j5 = 15.81\\angle 18.43^\\circ\\,\\mathrm{V}$",
+   "citations": [
+    {
+     "chunk_id": "6af08696-a6ea-4d6f-aa0f-59d0a61af16e",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "0d3ba0dc-a2e1-421f-9b59-1b62fb2c1f28",
+   "origin": "source",
+   "prompt": "Use node voltage to find $\\mathbf{V}_o$.\n\n```schematic\nV1 0,3 -> 0,0 \"$100\\angle 0^\\circ\\,\\mathrm{V}$\"\nL1 0,3 -> 3,3 \"$j40\\,\\Omega$\" i=\"$\\mathbf{I}_1$\"\nR1 3,3 -> 3,0 \"$40\\,\\Omega$\" i=\"$\\mathbf{I}_2$\"\nR2 3,3 -> 6,3 \"$60\\,\\Omega$\" i=\"$\\mathbf{I}_3$\"\nL2 6,3 -> 6,0 \"$j20\\,\\Omega$\" v=\"$\\mathbf{V}_o$\" i=\"$\\mathbf{I}_4$\"\nwire 6,0 -> 0,0\nlabel 3,3 \"$1$\" above\nlabel 6,3 \"$o$\" above\nground 0,0\n```",
+   "solution": "**Method: Nodal Analysis (KCL)** — **Node $o$ ($\\mathbf{V}_o$):** $\\frac{\\mathbf{V}_1-\\mathbf{V}_o}{60}-\\frac{\\mathbf{V}_o}{j20}=0 \\implies \\mathbf{V}_1=(1-j3)\\mathbf{V}_o$. **Node $1$ ($\\mathbf{V}_1$):** $\\frac{100-\\mathbf{V}_1}{j40}-\\frac{\\mathbf{V}_1}{40}-\\frac{\\mathbf{V}_1-\\mathbf{V}_o}{60}=0 \\implies \\mathbf{V}_o = 15+j5 = 15.81\\angle 18.43^\\circ\\,\\mathrm{V}$.",
+   "steps": [],
+   "title": "7. Textbook P9.54 (p. 368) — Node voltage",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathbf{V}_{\\mathrm{Th}} = 10\\angle 45^\\circ\\,\\mathrm{V}$; $Z_{\\mathrm{Th}} = 5 - j5\\,\\Omega$.",
+   "citations": [
+    {
+     "chunk_id": "0f69de3f-536f-42f0-ac39-e61c4b609b51",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "906e3638-92f0-481c-b882-b539191f2b8c",
+   "origin": "source",
+   "prompt": "Find the Thévenin equivalent at $a,b$.\n\n```schematic\nI1 0,0 -> 0,3 \"$2\\angle 45^\\circ\\,\\mathrm{A}$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$20\\,\\Omega$\" i=\"$\\mathbf{I}_x$\"\nL1 3,3 -> 7.5,3 \"$j10\\,\\Omega$\" i=\"$\\mathbf{I}_1$\"\nE1 7.5,3 -> 7.5,0 \"$10\\mathbf{I}_x$\"\nR2 7.5,3 -> 12,3 \"$10\\,\\Omega$\"\nC1 12,3 -> 12,0 \"$-j10\\,\\Omega$\" flip\nwire 12,3 -> 15,3\nwire 12,0 -> 15,0\nterminal 15,3 \"$a$\" right\nterminal 15,0 \"$b$\" right\nwire 12,0 -> 0,0\nlabel 3,3 \"$1$\" above\nground 0,0\n```",
+   "solution": "- **$\\mathbf{V}_{\\mathrm{Th}}$ — Nodal Analysis (KCL) + Voltage Division:** $\\mathbf{I}_x = \\mathbf{V}_1/20$, so KCL at **Node $1$ ($\\mathbf{V}_1$)** is $2\\angle 45^\\circ - \\frac{\\mathbf{V}_1}{20} - \\frac{\\mathbf{V}_1 - 10\\mathbf{I}_x}{j10} = 0 \\implies \\mathbf{V}_1 = j28.28\\,\\mathrm{V}$, dependent node $= 10\\mathbf{I}_x = j14.14\\,\\mathrm{V}$. Divider: $\\mathbf{V}_{\\mathrm{Th}} = (j14.14)\\frac{-j10}{10-j10} = 10\\angle 45^\\circ\\,\\mathrm{V}$.\n- **$Z_{\\mathrm{Th}}$ — Thévenin Test Source:** Source off $\\implies \\mathbf{I}_x = 0 \\implies$ dependent source is a short $\\implies Z_{\\mathrm{Th}} = 10\\parallel(-j10) = 5-j5\\,\\Omega$.",
+   "steps": [],
+   "title": "8. Textbook P9.49 (p. 367) — Thévenin with dependent source",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathbf{I}_a=30\\,\\mathrm{A}$; $\\mathbf{I}_b=30-j20\\,\\mathrm{A}$; $\\mathbf{I}_c=30+j10\\,\\mathrm{A}$; $\\mathbf{I}_d=-j30\\,\\mathrm{A}$.",
+   "citations": [
+    {
+     "chunk_id": "61f3ee28-d45a-477c-a533-33e52f2e4210",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "6bfb7400-d29c-40c4-84c4-51be9ff7f11e",
+   "origin": "source",
+   "prompt": "Use mesh current to find $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c, \\mathbf{I}_d$ (note $50\\angle 0^\\circ\\,\\mathrm{V}$ has $+$ at bottom).\n\n```schematic\nV1 0,2 -> 0,0 \"$100\\angle 0^\\circ\\,\\mathrm{V}$\"\nL1 0,2 -> 3,2 \"$j5\\,\\Omega$\" i=\"$\\mathbf{I}_b$\"\nR2 3,2 -> 3,0 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_d$\"\nC1 3,2 -> 6,2 \"$-j5\\,\\Omega$\" i=\"$\\mathbf{I}_c$\"\nV2 6,0 -> 6,2 \"$50\\angle 0^\\circ\\,\\mathrm{V}$\" flip\nwire 0,2 -> 0,4\nR1 0,4 -> 6,4 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_a$\"\nwire 6,4 -> 6,2\nwire 0,4 -> 0,6\nI1 6,6 -> 0,6 \"$2\\angle 0^\\circ\\,\\mathrm{A}$\"\nwire 6,6 -> 6,4\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "**Method: Mesh Analysis (KVL, known outer mesh)** — outer current source fixes $\\mathbf{I}_1 = -2\\,\\mathrm{A}$; solving the remaining 3 meshes (check: middle node $= -j150\\,\\mathrm{V}$) gives $\\mathbf{I}_a = 30\\angle 0^\\circ\\,\\mathrm{A}$, $\\mathbf{I}_b = 30-j20\\,\\mathrm{A}$, $\\mathbf{I}_c = 30+j10\\,\\mathrm{A}$, $\\mathbf{I}_d = -j30\\,\\mathrm{A}$.",
+   "steps": [],
+   "title": "9. Textbook P9.64 (p. 369) — Mesh current",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) Superposition in time; (b) $v_o = 70.71\\cos(200t+90^\\circ) + 35.36\\cos(100t+180^\\circ)\\,\\mathrm{V}$.",
+   "citations": [
+    {
+     "chunk_id": "69bc3062-e907-4d5f-b2ef-a3997bbdf401",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "22480a7d-4595-4183-a928-742159aa720b",
+   "origin": "source",
+   "prompt": "$v_a = 100\\cos(200t+135^\\circ)\\,\\mathrm{V}$, $v_b = 50\\cos(100t+45^\\circ)\\,\\mathrm{V}$. (a) Which method? (b) Find $v_o(t)$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_a$\"\nR1 0,3 -> 3,3 \"$50\\,\\Omega$\"\nL1 3,3 -> 3,0 \"$250\\,\\mathrm{mH}$\" v=\"$v_o$\"\nC1 3,3 -> 6,3 \"$200\\,\\mu\\mathrm{F}$\"\nV2 6,3 -> 6,0 \"$v_b$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "- (a) Superposition in the time domain (different $\\omega$).\n- (b) **Superposition + Voltage Division:** $v_a$ alone ($\\omega=200$): $\\mathbf{V}_{o1} = 100\\angle 135^\\circ \\cdot \\frac{-j50}{50-j50} = 70.71\\angle 90^\\circ\\,\\mathrm{V}$. $v_b$ alone ($\\omega=100$): $\\mathbf{V}_{o2} = 50\\angle 45^\\circ \\cdot \\frac{10+j20}{10-j30} = 35.36\\angle 180^\\circ\\,\\mathrm{V}$. Add in time: $v_o(t) = 70.71\\cos(200t+90^\\circ) + 35.36\\cos(100t+180^\\circ)\\,\\mathrm{V}$.",
+   "steps": [],
+   "title": "10. Textbook P9.67 (p. 370) — Superposition at different $\\omega$",
+   "type": "practice_problem"
+  }
+ ],
+ "F3": [
+  {
+   "citations": [],
+   "id": "d89fe651-28c2-474f-8b72-8df51e19b44a",
+   "text": "Every power question starts with Note 2's phasors and uses one formula: $S = \\mathbf{V}\\mathbf{I}^*$. Read $P$ (watts) and $Q$ (VAR) straight from $S = P + jQ$, or turn \\\"kW at pf lagging\\\" loads into $S$ and add them.",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "f7a17c17-5472-4e72-9bde-3b12f1801f2c",
+   "text": "**Big trap — Peak vs. RMS phasors (check first!):**\n\n- **Peak phasors** ($v(t)=V_m\\cos\\dots$): $S = \\dfrac{1}{2}\\mathbf{V}\\mathbf{I}^*$, $P_{\\max} = \\dfrac{V_{m,\\mathrm{Th}}^2}{8R_{\\mathrm{Th}}}$.\n- **RMS phasors** (says \\\"$\\mathrm{V(rms)}$\\\"): $S = \\mathbf{V}_{\\mathrm{rms}}\\mathbf{I}_{\\mathrm{rms}}^*$ (no $\\frac{1}{2}$), $P_{\\max} = \\dfrac{|V_{\\mathrm{Th,rms}}|^2}{4R_{\\mathrm{Th}}}$.",
+   "tone": "warning",
+   "type": "callout"
+  },
+  {
+   "citations": [],
+   "id": "828613e5-b3c3-4cdb-9eb0-dbc48c42f176",
+   "level": 2,
+   "text": "Average, reactive, and complex power",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "display": true,
+   "id": "fa8ee4a0-98d6-4dff-a75a-a37d6ef2ef7a",
+   "latex": "S = P + jQ = |S|\\angle\\theta = \\mathbf{V}_{\\mathrm{rms}}\\mathbf{I}_{\\mathrm{rms}}^* = \\frac{1}{2}\\mathbf{V}\\mathbf{I}^* = |\\mathbf{I}_{\\mathrm{rms}}|^2 Z = \\frac{|\\mathbf{V}_{\\mathrm{rms}}|^2}{Z^*}",
+   "type": "equation"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Quantity / Sign",
+    "Meaning (passive sign convention)"
+   ],
+   "id": "aa925392-5f6a-4bc3-82c4-35b3fa978c43",
+   "rows": [
+    [
+     "$P > 0$ / $P < 0$",
+     "Absorbs average power [W] / Delivers average power"
+    ],
+    [
+     "$Q > 0$ / $Q < 0$",
+     "Absorbs VARs (**inductive**, lagging pf) / Delivers VARs (**capacitive**, leading pf)"
+    ],
+    [
+     "$\\mathrm{pf} = \\cos\\theta$, $\\theta = \\angle Z$",
+     "**ELI the ICE man:** $\\theta = +\\cos^{-1}(\\mathrm{pf})$ lagging; $-\\cos^{-1}(\\mathrm{pf})$ leading"
+    ],
+    [
+     "Conservation check",
+     "$\\sum P = 0$ and $\\sum Q = 0$ in every circuit. *(Note: $P \\ne V_{\\mathrm{rms}}^2/R$ unless purely resistive.)*"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "answer": "$P = -100\\,\\mathrm{W}$ (delivers); $Q = +173.2\\,\\mathrm{VAR}$ (absorbs).",
+   "citations": [
+    {
+     "chunk_id": "ab5c3916-105e-48d0-8815-ffe99ad9a199",
+     "source_id": "609b55db-0a53-4eb2-b860-67a6cda3bbce",
+     "version": 1
+    }
+   ],
+   "id": "f1a6aef7-1ab5-43d3-91c6-f58f3a473079",
+   "prompt": "$v = 100\\cos(\\omega t+15^\\circ)\\,\\mathrm{V}$, $i = 4\\sin(\\omega t-15^\\circ)\\,\\mathrm{A}$. Find $P$, $Q$, and whether the network absorbs or delivers each.\n\n```schematic\nterminal 0,3 \"\" left\nterminal 0,0 \"\" left\ngap 0,3 -> 0,0 v=\"$v$\"\nwire 0,3 -> 3,3\nX1 3,3 -> 3,0 \"Network\" i=\"$i$\" flip\nwire 3,0 -> 0,0\n```",
+   "steps": [
+    {
+     "explanation": "**Phasors** (peak): $\\mathbf{V} = 100\\angle 15^\\circ\\,\\mathrm{V}$, $\\mathbf{I} = 4\\angle -105^\\circ\\,\\mathrm{A}$.",
+     "latex": "S = \\frac{1}{2}(100\\angle 15^\\circ)(4\\angle +105^\\circ) = 200\\angle 120^\\circ = -100 + j173.2\\,\\mathrm{VA}"
+    },
+    {
+     "explanation": "**Interpret:** $P = -100\\,\\mathrm{W}$ (**delivers** average power); $Q = +173.2\\,\\mathrm{VAR}$ (**absorbs** magnetizing VARs).",
+     "latex": "P = -100\\,\\mathrm{W}, \\qquad Q = +173.2\\,\\mathrm{VAR}"
+    }
+   ],
+   "title": "★ Eren Week 12, p11 & p19 — Complex power at terminals",
+   "type": "worked_example"
+  },
+  {
+   "answer": "(a) $3906\\,\\mathrm{W}$; (b) $S = 8+j6\\,\\mathrm{kVA}$, $Z = 4.608+j3.456\\,\\Omega$.",
+   "citations": [
+    {
+     "chunk_id": "8636c16c-a595-4bde-b286-17e6e9d140c3",
+     "source_id": "609b55db-0a53-4eb2-b860-67a6cda3bbce",
+     "version": 1
+    }
+   ],
+   "id": "5747b7f8-a5b1-43db-ad07-2924b3a31de0",
+   "prompt": "(a) $V_m = 625\\,\\mathrm{V}$ across $50\\,\\Omega$: find $P$ (p14). (b) Load at $240\\,\\mathrm{V}$ rms absorbs $8\\,\\mathrm{kW}$ at $0.8$ pf lagging: find $S$ and $Z$ (p17). *(Erratum on Bakhshai W11 p12: $Q=(V_{\\mathrm{eff}}^2/Z_m)\\sin\\theta_z$ has no factor of 2.)*",
+   "steps": [
+    {
+     "explanation": "(a) Peak voltage on a resistor:",
+     "latex": "P = \\frac{V_m^2}{2R} = \\frac{625^2}{2(50)} = 3906\\,\\mathrm{W}"
+    },
+    {
+     "explanation": "(b) $|S| = 8/0.8 = 10\\,\\mathrm{kVA}$, $\\theta = +36.87^\\circ$ (lagging):",
+     "latex": "S = 8 + j6\\,\\mathrm{kVA}, \\qquad \\mathbf{I} = \\left(\\frac{8000+j6000}{240}\\right)^* = 33.33-j25\\,\\mathrm{A}, \\qquad Z = \\frac{240}{\\mathbf{I}} = 4.608+j3.456\\,\\Omega"
+    }
+   ],
+   "title": "★ Eren Week 12, p14 & p17 (Example 10.5) — Resistor power & load Z from pf",
+   "type": "worked_example"
+  },
+  {
+   "answer": "(a) $0.833\\,\\mathrm{A}$, $1.18\\,\\mathrm{A}$, $144\\,\\Omega$; (b) $93.38\\,\\mathrm{kW}$ vs. $91.32\\,\\mathrm{kW}$.",
+   "citations": [
+    {
+     "chunk_id": "552f596b-7a01-40d2-80ef-f2e19a6f5e96",
+     "source_id": "358b641a-bf64-4664-a84e-b13f4e27962f",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "7e917041-0629-4b85-883d-7965736f2467",
+   "origin": "source",
+   "prompt": "**(a) p14:** Find $I_{\\mathrm{rms}}$, $I_m$, and $R$ of a $120\\,\\mathrm{V}$ (rms), $100\\,\\mathrm{W}$ lamp.\n**(b) p15–16:** An $88\\,\\mathrm{kW}$ load at $480\\,\\mathrm{V}$ (rms) is fed through a $0.08\\,\\Omega$ line. Find $P_{\\mathrm{source}}$ at $\\mathrm{pf} = 0.707$ lagging vs. $0.90$ lagging.\n\n```schematic\nV1 0,3 -> 0,0 \"$V_S$\"\nR1 0,3 -> 3,3 \"$0.08\\,\\Omega$\" i=\"$I_{\\mathrm{rms}}$\"\nX1 3,3 -> 3,0 \"Load\" v=\"$480\\,\\mathrm{V\\ rms}$\" flip\nwire 3,0 -> 0,0\nground 0,0\n```",
+   "solution": "- (a) $I_{\\mathrm{rms}} = 100/120 = 0.833\\,\\mathrm{A}$, $I_m = \\sqrt{2}(0.833) = 1.18\\,\\mathrm{A}$, $R = 120^2/100 = 144\\,\\Omega$.\n- (b) At $0.707$: $I = \\frac{88\\,000}{(0.707)(480)} = 259.3\\,\\mathrm{A} \\implies P_S = 88 + 0.08(259.3)^2/1000 = 93.38\\,\\mathrm{kW}$. At $0.90$: $I = 203.7\\,\\mathrm{A} \\implies P_S = 91.32\\,\\mathrm{kW}$.",
+   "steps": [],
+   "title": "Try it · ★ Bakhshai Week 11, p14 & p15–16 — Lamp & line loss vs. pf",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "e1881249-697e-4b4c-8f3e-bd543d92da9e",
+     "source_id": "609b55db-0a53-4eb2-b860-67a6cda3bbce",
+     "version": 1
+    }
+   ],
+   "id": "d905045b-8abd-4ef4-b1bf-efe39b384c44",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 12, p21 (Example 10.6) — Source, line, and load power balance\"\n== 1. Phasors (rms): find $\\mathbf{I}_L$ and $\\mathbf{V}_L$\nV1 0,4 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,4 -> 3,4 \"$1\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j4\\,\\Omega$\"\nR2 6,4 -> 6,2 \"$39\\,\\Omega$\" i=\"$\\mathbf{I}_L$\" flip\nL2 6,2 -> 6,0 \"$j26\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= path 0,4 -> 6,4 -> 6,0 \"$\\mathbf{I}_L = 5\\angle -36.87^\\circ\\,\\mathrm{A}$\" color=pink\nground 0,0\n#+ $\\mathbf{I}_L = 5\\angle -36.87^\\circ\\,\\mathrm{A}$\n#+ $\\mathbf{V}_L = 234.4\\angle -3.18^\\circ\\,\\mathrm{V}$\n--\n**Method: Series Z + Ohm's Law** — $Z_{\\mathrm{tot}} = 40 + j30 = 50\\angle 36.87^\\circ\\,\\Omega \\implies \\mathbf{I}_L = \\frac{250\\angle 0^\\circ}{50\\angle 36.87^\\circ} = 5\\angle -36.87^\\circ\\,\\mathrm{A}$, $\\mathbf{V}_L = \\mathbf{I}_L(39+j26) = 234.4\\angle -3.18^\\circ\\,\\mathrm{V}$.\n\n== 2. Compute $S_{\\mathrm{line}}$ and $S_{\\mathrm{load}}$ from $|\\mathbf{I}_L|^2 Z$\nV1 0,4 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,4 -> 3,4 \"$1\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j4\\,\\Omega$\"\nR2 6,4 -> 6,2 \"$39\\,\\Omega$\" flip\nL2 6,2 -> 6,0 \"$j26\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= region 0.4,3.3 5.6,4.8 \"Line: 25 + j100 VA\" color=orange\n#= region 5.2,0.1 7.6,3.8 \"Load: 975 + j650 VA\" color=blue\nground 0,0\n#+ $S_{\\mathrm{line}} = 25 + j100\\,\\mathrm{VA}$\n#+ $S_{\\mathrm{load}} = 975 + j650\\,\\mathrm{VA}$\n--\n**Method: Complex Power ($S = |\\mathbf{I}|^2 Z$)** — with $|\\mathbf{I}_L|^2 = 25$: $S_{\\mathrm{load}} = 25(39+j26) = 975\\,\\mathrm{W} + j650\\,\\mathrm{VAR}$; $S_{\\mathrm{line}} = 25(1+j4) = 25\\,\\mathrm{W} + j100\\,\\mathrm{VAR}$.\n\n== 3. Source power & conservation check\nV1 0,4 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,4 -> 3,4 \"$1\\,\\Omega$\"\nL1 3,4 -> 6,4 \"$j4\\,\\Omega$\"\nR2 6,4 -> 6,2 \"$39\\,\\Omega$\" flip\nL2 6,2 -> 6,0 \"$j26\\,\\Omega$\" flip\nwire 6,0 -> 0,0\n#= text 3,2 \"$S_{\\mathrm{source}} = 1000+j750\\,\\mathrm{VA} = S_{\\mathrm{line}}+S_{\\mathrm{load}}$\" color=green\nground 0,0\n--\n$$\nS_{\\mathrm{source}} = \\mathbf{V}_s\\mathbf{I}_L^* = (250\\angle 0^\\circ)(5\\angle +36.87^\\circ) = 1000\\,\\mathrm{W} + j750\\,\\mathrm{VAR} \\quad \\checkmark\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "id": "99b5415b-775d-4d5d-955b-a35db29f2f9b",
+   "level": 2,
+   "text": "Multiple loads and power-factor correction",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "5b9caae3-59b4-4eed-8377-3866cf4d3303",
+   "items": [
+    "**List S** for each load: \\\"$P$ at pf\\\" $\\to P \\pm jP\\tan\\theta$; \\\"$|S|$ at pf\\\" $\\to |S|\\mathrm{pf} \\pm j|S|\\sin\\theta$ ($+$ lagging, $-$ leading).",
+    "**Add** $S_{\\mathrm{tot}} = \\sum S_k$, then **Current** $\\mathbf{I} = (S_{\\mathrm{tot}}/\\mathbf{V})^*$, then **Line** loss $= |\\mathbf{I}|^2 R_{\\mathrm{line}}$.",
+    "**Correct pf to 1:** put $C = \\dfrac{Q_{\\mathrm{load}}}{\\omega V_{\\mathrm{rms}}^2}$ **in parallel** with the load. *(Illustration, ★ Bakhshai W11 p27: $(1+j)\\parallel(-j2) = 2\\,\\Omega$, pf $=1$.)*"
+   ],
+   "ordered": true,
+   "type": "list"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "9d898531-610d-472e-bc9c-897755dacf22",
+     "source_id": "609b55db-0a53-4eb2-b860-67a6cda3bbce",
+     "version": 1
+    }
+   ],
+   "id": "fcbdcd88-f492-4631-8485-8dc7a486274f",
+   "text": "```circuitsteps\ntitle \"★ Eren Week 12, p22 (Example 10.7) — Two loads + pf correction capacitor\"\n== 1. List $S_1, S_2$ and add them\nV1 0,3 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$0.05\\,\\Omega$\"\nL1 2,3 -> 4,3 \"$j0.5\\,\\Omega$\"\nX1 4,3 -> 4,0 \"Load 1\"\nwire 4,3 -> 8,3\nX2 8,3 -> 8,0 \"Load 2\" flip\nwire 8,0 -> 0,0\n#= text 6,3.7 \"$S_{\\mathrm{tot}} = 20 + j10\\,\\mathrm{kVA}$\" color=blue\nground 0,0\n#+ $S_{\\mathrm{tot}} = 20 + j10\\,\\mathrm{kVA}$\n#+ $\\mathrm{pf} = 0.894\\text{ lag}$\n--\n**Method: Power Triangle + Add Complex Powers** — Load 1 ($8\\,\\mathrm{kW}$, $0.8$ lead): $S_1 = 8-j6\\,\\mathrm{kVA}$. Load 2 ($20\\,\\mathrm{kVA}$, $0.6$ lag): $S_2 = 12+j16\\,\\mathrm{kVA}$. Sum: $S_{\\mathrm{tot}} = 20+j10\\,\\mathrm{kVA}$ ($|S|=22.36\\,\\mathrm{kVA}$, $\\mathrm{pf}=0.894$ lag).\n\n== 2. Uncorrected line current & loss\nV1 0,3 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$0.05\\,\\Omega$\"\nL1 2,3 -> 4,3 \"$j0.5\\,\\Omega$\"\nX1 4,3 -> 4,0 \"Load 1\"\nwire 4,3 -> 8,3\nX2 8,3 -> 8,0 \"Load 2\" flip\nwire 8,0 -> 0,0\n#= path 0,3 -> 4,3 \"$|\\mathbf{I}_s| = 89.44\\,\\mathrm{A}$\" color=pink\n#= text 2,1.2 \"Line loss $= 400\\,\\mathrm{W}$\" color=orange\nground 0,0\n#+ $|\\mathbf{I}_s| = 89.44\\,\\mathrm{A}$\n#+ $P_{\\mathrm{line}} = 400\\,\\mathrm{W}$\n--\n$$\n\\mathbf{I}_s = \\left(\\frac{20\\,000+j10\\,000}{250}\\right)^* = 80 - j40\\,\\mathrm{A} \\implies |\\mathbf{I}_s| = 89.44\\,\\mathrm{A}, \\quad P_{\\mathrm{line}} = 89.44^2(0.05) = 400\\,\\mathrm{W}\n$$\n\n== 3. Add parallel capacitor $C = 424.4\\,\\mu\\mathrm{F}$ ($\\mathrm{pf}\\to 1$)\nV1 0,3 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$0.05\\,\\Omega$\"\nL1 2,3 -> 4,3 \"$j0.5\\,\\Omega$\"\nX1 4,3 -> 4,0 \"Load 1\"\nwire 4,3 -> 8,3\nX2 8,3 -> 8,0 \"Load 2\" flip\nwire 8,3 -> 11,3\nC1 11,3 -> 11,0 \"$424.4\\,\\mu\\mathrm{F}$\" flip\nwire 11,0 -> 0,0\n#= path 0,3 -> 4,3 \"$|\\mathbf{I}_s| = 80\\,\\mathrm{A}$\" color=green\n#= text 2,1.2 \"Line loss $= 320\\,\\mathrm{W}$\" color=green\nground 0,0\n#+ $C = 424.4\\,\\mu\\mathrm{F}$\n--\n**Method: Parallel Capacitor PF Correction ($C = Q/(\\omega V_{\\mathrm{rms}}^2)$)** — cancel $+10\\,\\mathrm{kVAR}$ at $60\\,\\mathrm{Hz}$: $C = \\frac{10\\,000}{(2\\pi\\cdot 60)(250^2)} = 424.4\\,\\mu\\mathrm{F}$. Now $S = 20\\,\\mathrm{kVA}$, $|\\mathbf{I}_s| = 80\\,\\mathrm{A}$, and line loss drops to $80^2(0.05) = 320\\,\\mathrm{W}$.\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$3.77\\,\\mathrm{kW}$ saved ($108.68 \\to 104.91\\,\\mathrm{kW}$).",
+   "citations": [
+    {
+     "chunk_id": "59fcbb90-9633-428e-a70b-423c49907590",
+     "source_id": "358b641a-bf64-4664-a84e-b13f4e27962f",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "70b439c8-23ce-4d6e-9560-3ac80d673548",
+   "origin": "source",
+   "prompt": "$100\\,\\mathrm{kW}$ load at $480\\,\\mathrm{V}$ rms through a $0.1\\,\\Omega$ line. Find power saved when pf increases from $0.707$ to $0.94$ lagging.\n\n```schematic\nV1 0,3 -> 0,0 \"$V_S$\"\nR1 0,3 -> 3,3 \"$0.1\\,\\Omega$\" i=\"$I_{\\mathrm{rms}}$\"\nX1 3,3 -> 3,0 \"Load\" v=\"$480\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\" flip\nwire 3,0 -> 0,0\nground 0,0\n```",
+   "solution": "- Old: $I = \\frac{100\\,000}{(0.707)(480)} = 294.7\\,\\mathrm{A} \\implies P_S = 108.68\\,\\mathrm{kW}$.\n- New: $I = \\frac{100\\,000}{(0.94)(480)} = 221.6\\,\\mathrm{A} \\implies P_S = 104.91\\,\\mathrm{kW} \\implies$ saving $= 3.77\\,\\mathrm{kW}$.",
+   "steps": [],
+   "title": "Try it · ★ Bakhshai Week 11, p17 — Power savings from pf correction",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "a7fd539f-8753-4d8e-881d-7c57b8efb1c5",
+   "level": 2,
+   "text": "Maximum power transfer",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "Load case",
+    "Choose $Z_L = R_L + jX_L$",
+    "Compute $P$"
+   ],
+   "id": "4f4dc002-980d-4ccd-b764-d04506a6f250",
+   "rows": [
+    [
+     "Unrestricted $Z_L$",
+     "$Z_L = Z_{\\mathrm{Th}}^*$",
+     "$P_{\\max} = |V_{\\mathrm{Th,rms}}|^2/(4R_{\\mathrm{Th}}) = V_m^2/(8R_{\\mathrm{Th}})$"
+    ],
+    [
+     "Restricted $R_L, X_L$",
+     "Closest $X_L$ to $-X_{\\mathrm{Th}}$, then closest $R_L$ to $\\sqrt{R_{\\mathrm{Th}}^2+(X_L+X_{\\mathrm{Th}})^2}$",
+     "$P = |\\mathbf{I}_{\\mathrm{rms}}|^2 R_L$ (**not** $P_{\\max}$ formula)"
+    ],
+    [
+     "Only $R_L$ free ($X_L=0$)",
+     "$R_L = |Z_{\\mathrm{Th}}|$",
+     "$P = |\\mathbf{I}_{\\mathrm{rms}}|^2 R_L$"
+    ],
+    [
+     "Fixed angle $\\theta_L$",
+     "$|Z_L| = |Z_{\\mathrm{Th}}|$",
+     "$P = |\\mathbf{I}_{\\mathrm{rms}}|^2 R_L$"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [
+    {
+     "chunk_id": "12c684d2-b20b-4344-ab60-a33f653c5aa3",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "id": "3b0488ac-60fe-4af0-b393-4938a4be8038",
+   "text": "```circuitsteps\ntitle \"Textbook P10.44 (p. 407) — Maximum power transfer (peak phasor)\"\n== 1. Convert to impedances at $\\omega = 10\\,\\mathrm{krad/s}$\nV1 0,3 -> 0,0 \"$90\\angle 0^\\circ\\,\\mathrm{V\\ peak}$\"\nL1 0,3 -> 3,3 \"$j60\\,\\mathrm{k\\Omega}$\"\nR1 3,3 -> 3,0 \"$60\\,\\mathrm{k\\Omega}$\"\nC1 3,3 -> 6,3 \"$-j40\\,\\mathrm{k\\Omega}$\"\nX1 6,3 -> 6,0 \"$Z_L$\" flip\nwire 6,0 -> 0,0\nground 0,0\n--\nAt $\\omega = 10^4\\,\\mathrm{rad/s}$: $6\\,\\mathrm{H} \\to j60\\,\\mathrm{k\\Omega}$, $2.5\\,\\mathrm{nF} \\to -j40\\,\\mathrm{k\\Omega}$. Note $v_g = 90\\cos(10^4 t)\\,\\mathrm{V}$ is **peak**.\n\n== 2. Remove $Z_L$: find Thévenin equivalent\nV1 0,3 -> 0,0 \"$63.64\\angle -45^\\circ\\,\\mathrm{V\\ peak}$\"\nX1 0,3 -> 6,3 \"$30 - j10\\,\\mathrm{k\\Omega}$\"\nterminal 6,3 \"$a$\" right\nwire 0,0 -> 6,0\nterminal 6,0 \"$b$\" right\nground 0,0\n#+ $Z_{\\mathrm{Th}} = 30 - j10\\,\\mathrm{k\\Omega}$\n#+ $\\mathbf{V}_{\\mathrm{Th}} = 63.64\\angle -45^\\circ\\,\\mathrm{V}$\n--\n**Method: Thévenin + Voltage Division** — $Z_{\\mathrm{Th}} = (j60\\mathrm{k}\\parallel 60\\mathrm{k}) - j40\\mathrm{k} = 30-j10\\,\\mathrm{k\\Omega}$; $\\mathbf{V}_{\\mathrm{Th}} = 90\\frac{60\\mathrm{k}}{60\\mathrm{k}+j60\\mathrm{k}} = 63.64\\angle -45^\\circ\\,\\mathrm{V}$ (peak).\n\n== 3. Match $Z_L = Z_{\\mathrm{Th}}^*$ & compute $P_{\\max}$\nV1 0,3 -> 0,0 \"$63.64\\angle -45^\\circ\\,\\mathrm{V\\ peak}$\"\nX1 0,3 -> 6,3 \"$30 - j10\\,\\mathrm{k\\Omega}$\"\nX2 6,3 -> 6,0 \"$30 + j10\\,\\mathrm{k\\Omega}$\" flip\nwire 6,0 -> 0,0\n#= text 3,1.5 \"$P_{\\max} = 16.88\\,\\mathrm{mW}$\" color=green\nground 0,0\n#+ $Z_L = 30 + j10\\,\\mathrm{k\\Omega}$\n--\n**Method: Conjugate Match ($Z_L = Z_{\\mathrm{Th}}^*$)** — set $Z_L = 30+j10\\,\\mathrm{k\\Omega}$. Peak phasor $\\implies$ divide by $8R_{\\mathrm{Th}}$:\n$$\nP_{\\max} = \\frac{63.64^2}{8(30\\,000)} = 16.88\\,\\mathrm{mW}\n$$\n```",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$R = 25\\,\\Omega$; $P = 3600\\,\\mathrm{W}$.",
+   "citations": [
+    {
+     "chunk_id": "ecf1b878-3ac1-4556-b185-caf8c4c0e88d",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "dbdfa4cb-024e-4b6f-84b2-416b5ae7c443",
+   "origin": "source",
+   "prompt": "Find $R$ for maximum average power and the resulting $P$. *(Skip part c.)*\n\n```schematic\nV1 0,3 -> 0,0 \"$630\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$18\\,\\Omega$\"\nL1 2,3 -> 4,3 \"$j6\\,\\Omega$\"\nC1 4,3 -> 4,0 \"$-j24\\,\\Omega$\"\nR2 4,3 -> 6,3 \"$8\\,\\Omega$\"\nL2 6,3 -> 8,3 \"$j15\\,\\Omega$\"\nR3 8,3 -> 8,0 \"$R$\" flip\nwire 8,0 -> 0,0\nground 0,0\n```",
+   "solution": "- **Method: Thévenin + Voltage Division (rms):** $Z_{\\mathrm{Th}} = (18+j6)\\parallel(-j24)+8+j15 = 24+j7\\,\\Omega$; $\\mathbf{V}_{\\mathrm{Th}} = 630\\frac{-j24}{18-j18} = 594\\angle -45^\\circ\\,\\mathrm{V}$.\n- **Choose $R$ & Power:** $R = |Z_{\\mathrm{Th}}| = 25\\,\\Omega$; $|\\mathbf{I}| = \\frac{594}{|49+j7|} = 12\\,\\mathrm{A} \\implies P = 12^2(25) = 3600\\,\\mathrm{W}$.",
+   "steps": [],
+   "title": "Try it · Textbook P10.46 (p. 408) — Only R adjustable",
+   "type": "practice_problem"
+  },
+  {
+   "citations": [],
+   "id": "f2b4af52-7e19-4836-9b25-5fb37e708865",
+   "text": "**When you see $\\to$ do (cheat card):**",
+   "type": "paragraph"
+  },
+  {
+   "citations": [],
+   "columns": [
+    "When you see…",
+    "Do this first"
+   ],
+   "id": "ab906491-6a0f-4a66-9ec2-33cab357bd98",
+   "rows": [
+    [
+     "$v(t)$ and $i(t)$ given",
+     "Peak phasors; $S = \\frac{1}{2}\\mathbf{V}\\mathbf{I}^*$."
+    ],
+    [
+     "\"$\\mathrm{V(rms)}$\" anywhere",
+     "RMS phasors; $S = \\mathbf{V}\\mathbf{I}^*$ (no $\\frac{1}{2}$)."
+    ],
+    [
+     "\"$P$ at pf lag/lead\"",
+     "$S = P \\pm jP\\tan\\theta$ ($+$ lag, $-$ lead)."
+    ],
+    [
+     "Several loads",
+     "Turn each into $S$, then add."
+    ],
+    [
+     "Current from load",
+     "$\\mathbf{I} = (S/\\mathbf{V})^*$."
+    ],
+    [
+     "Line loss / sending voltage",
+     "$|\\mathbf{I}|^2 R_{\\mathrm{line}}$; $\\mathbf{V}_s = \\mathbf{V}_{\\mathrm{load}} + Z_{\\mathrm{line}}\\mathbf{I}$."
+    ],
+    [
+     "Correct pf to $1$",
+     "$C = Q_{\\mathrm{load}}/(\\omega V_{\\mathrm{rms}}^2)$ in parallel."
+    ],
+    [
+     "Max power (free / restricted)",
+     "Free: $Z_L=Z_{\\mathrm{Th}}^*$; Restricted: closest $X_L$, then $R_L$, then $|\\mathbf{I}|^2 R_L$."
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "citations": [],
+   "id": "990f75f3-ec61-4084-aa6a-deca1a8511cb",
+   "level": 2,
+   "text": "Final practice",
+   "type": "heading"
+  },
+  {
+   "citations": [],
+   "id": "c6c231be-ecb4-4230-be7e-30dffbac8c48",
+   "text": "**Steps:** Terminals: **Phasors** $\\to$ **S** $\\to$ **Read P & Q** $\\to$ **Interpret**. Loads: **List S** $\\to$ **Add** $\\to$ **Current** $\\to$ **Line** $\\to$ **Source**. *(Check peak vs. rms first!)*",
+   "type": "paragraph"
+  },
+  {
+   "answer": "$P=3\\,\\mathrm{W}$, $Q=4\\,\\mathrm{VAR}$, $|S|=5\\,\\mathrm{VA}$, $\\mathrm{pf}=0.6$ lagging.",
+   "citations": [
+    {
+     "chunk_id": "93a8600b-2baa-48ee-ac80-e7f0330dae4d",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "d37d8d5f-1147-40c9-a8ec-b70d3b6a8e25",
+   "origin": "source",
+   "prompt": "$1350\\,\\Omega \\parallel 405\\,\\mathrm{mH}$ across $v_g = 90\\cos(2500t)\\,\\mathrm{V}$. Find $P$, $Q$, $|S|$, and $\\mathrm{pf}$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_g$\"\nwire 0,3 -> 3,3\nR1 3,3 -> 3,0 \"$1350\\,\\Omega$\"\nwire 3,3 -> 6,3\nL1 6,3 -> 6,0 \"$405\\,\\mathrm{mH}$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "$V_{\\mathrm{rms}}=63.64\\,\\mathrm{V}$, $X_L=1012.5\\,\\Omega \\implies P = V_{\\mathrm{rms}}^2/1350 = 3\\,\\mathrm{W}$, $Q = V_{\\mathrm{rms}}^2/1012.5 = 4\\,\\mathrm{VAR}$, $|S|=5\\,\\mathrm{VA}$, $\\mathrm{pf}=0.6$ lagging.",
+   "steps": [],
+   "title": "1. Textbook P10.17 (p. 403)",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $500-j866\\,\\mathrm{VA}$ ($P$: A$\\to$B, $Q$: B$\\to$A); (b) $-866+j500\\,\\mathrm{VA}$ ($P$: B$\\to$A, $Q$: A$\\to$B).",
+   "citations": [
+    {
+     "chunk_id": "ad0af95c-6061-4ea0-97d3-a4839098d501",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "5e1ae08f-c159-4a4e-bd3b-926fcf277181",
+   "origin": "source",
+   "prompt": "Find $P$, $Q$, and flow direction (A$\\to$B or B$\\to$A) for (a) $v=100\\cos(\\omega t-45^\\circ)$, $i=20\\cos(\\omega t+15^\\circ)$; (b) $v=100\\cos(\\omega t-45^\\circ)$, $i=20\\cos(\\omega t+165^\\circ)$.\n\n```schematic\nX1 0,3 -> 0,0 \"Network A\"\nwire 0,3 -> 2,3\ngap 2,3 -> 2,0 v=\"$v$\"\nwire 2,3 -> 5,3\nX2 5,3 -> 5,0 \"Network B\" i=\"$i$\" flip\nwire 5,0 -> 0,0\n```",
+   "solution": "- (a) $S = \\frac{1}{2}(100\\angle -45^\\circ)(20\\angle -15^\\circ) = 500-j866\\,\\mathrm{VA}$ ($P$: A$\\to$B, VARs: B$\\to$A).\n- (b) $S = \\frac{1}{2}(100\\angle -45^\\circ)(20\\angle -165^\\circ) = -866+j500\\,\\mathrm{VA}$ ($P$: B$\\to$A, VARs: A$\\to$B).",
+   "steps": [],
+   "title": "2. Textbook P10.1 (a),(b) (p. 401–402) — Power flow direction",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$I_{\\mathrm{rms}} = 17.32\\,\\mathrm{A}$",
+   "citations": [
+    {
+     "chunk_id": "93a8600b-2baa-48ee-ac80-e7f0330dae4d",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "introductory",
+   "id": "b6982ad5-1797-4302-b9a4-55a60524a47c",
+   "origin": "source",
+   "prompt": "Periodic sawtooth ($T=50\\,\\mathrm{ms}$): rises $0\\to 30\\,\\mathrm{A}$ over $40\\,\\mathrm{ms}$, falls $30\\to 0\\,\\mathrm{A}$ over $10\\,\\mathrm{ms}$. Find $I_{\\mathrm{rms}}$.",
+   "solution": "$I_{\\mathrm{rms}}^2 = \\frac{1}{50}\\left(\\frac{30^2\\cdot 40}{3} + \\frac{30^2\\cdot 10}{3}\\right) = 300 \\implies I_{\\mathrm{rms}} = 17.32\\,\\mathrm{A}$.",
+   "steps": [],
+   "title": "3. Textbook P10.13 (p. 403) — Non-sinusoidal RMS",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$S_{\\mathrm{source}} = 693.6 - j231.2\\,\\mathrm{VA}$; $S_{50}=231.2\\,\\mathrm{W}$, $S_C=-j578\\,\\mathrm{VAR}$, $S_{80+j60}=462.4+j346.8\\,\\mathrm{VA}$.",
+   "citations": [
+    {
+     "chunk_id": "ff503e78-c5b8-45d5-b05f-d804e680129e",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "0ea55edd-d12b-4b21-a48d-ab4848af9d2e",
+   "origin": "source",
+   "prompt": "$\\mathbf{V}_g = 340\\angle 0^\\circ\\,\\mathrm{V}$ rms. Find $P, Q$ of source and every branch; verify balance.\n\n```schematic\nV1 0,4 -> 0,0 \"$340\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,4 -> 3,4 \"$50\\,\\Omega$\" i=\"$\\mathbf{I}$\"\nC1 3,4 -> 3,0 \"$-j100\\,\\Omega$\"\nR2 3,4 -> 6,4 \"$80\\,\\Omega$\"\nL1 6,4 -> 6,0 \"$j60\\,\\Omega$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "- **Method: Series/Parallel Z + Complex Power ($S = \\mathbf{V}\\mathbf{I}^*$):** $Z_p = (-j100)\\parallel(80+j60) = 100-j50\\,\\Omega \\implies \\mathbf{I} = \\frac{340}{150-j50} = 2.15\\angle 18.43^\\circ\\,\\mathrm{A}$.\n- $S_{\\mathrm{source}} = 340\\mathbf{I}^* = 693.6\\,\\mathrm{W} - j231.2\\,\\mathrm{VAR}$ (delivers $P$, absorbs $231.2\\,\\mathrm{VAR}$).\n- Branches: $S_{50\\Omega}=231.2\\,\\mathrm{W}$; $S_C=-j578\\,\\mathrm{VAR}$; $S_{80+j60}=462.4+j346.8\\,\\mathrm{VA}$. Sums balance ($\\checkmark$).",
+   "steps": [],
+   "title": "4. Textbook P10.20 (p. 404) — Power balance check",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathrm{pf}_2 = 0.2727$ leading",
+   "citations": [
+    {
+     "chunk_id": "ff503e78-c5b8-45d5-b05f-d804e680129e",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "e789e583-3531-409e-9086-07a762bc004c",
+   "origin": "source",
+   "prompt": "Two parallel loads draw $52.8\\,\\mathrm{kW}$ total at $0.8$ pf leading. Load 1 draws $40\\,\\mathrm{kVA}$ at $0.96$ pf lagging. Find $\\mathrm{pf}_2$.",
+   "solution": "$S_{\\mathrm{tot}} = 52.8-j39.6\\,\\mathrm{kVA}$; $S_1 = 38.4+j11.2\\,\\mathrm{kVA} \\implies S_2 = 14.4-j50.8\\,\\mathrm{kVA} \\implies \\mathrm{pf}_2 = 14.4/52.8 = 0.2727$ leading.",
+   "steps": [],
+   "title": "5. Textbook P10.21 (p. 404) — Unknown parallel load",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "$\\mathbf{V}_s = 251.6\\angle 15.91^\\circ\\,\\mathrm{V\\ rms}$",
+   "citations": [
+    {
+     "chunk_id": "ff503e78-c5b8-45d5-b05f-d804e680129e",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "81a6010a-de45-403e-93aa-eff2849d973a",
+   "origin": "source",
+   "prompt": "Find $\\mathbf{V}_s$ (polar) if $L_1 = 15\\,\\mathrm{kVA}$ at $0.6$ lag and $L_2 = 6\\,\\mathrm{kVA}$ at $0.8$ lead.\n\n```schematic\nV1 0,3 -> 0,0 \"$\\mathbf{V}_s$\"\nL1 0,3 -> 3,3 \"$j1\\,\\Omega$\" i=\"$\\mathbf{I}$\"\nX1 3,3 -> 3,0 \"$L_1$\" v=\"$200\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nwire 3,3 -> 7,3\nX2 7,3 -> 7,0 \"$L_2$\" flip\nwire 7,0 -> 0,0\nground 0,0\n```",
+   "solution": "$S = (9+j12)+(4.8-j3.6) = 13.8+j8.4\\,\\mathrm{kVA} \\implies \\mathbf{I} = 69-j42\\,\\mathrm{A} \\implies \\mathbf{V}_s = 200+j1(69-j42) = 242+j69 = 251.6\\angle 15.91^\\circ\\,\\mathrm{V}$ rms.",
+   "steps": [],
+   "title": "6. Textbook P10.23 (p. 404) — Sending-end voltage",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $129.1\\,\\mathrm{V}$; (b) $240\\,\\mathrm{W}$; (c) $1188\\,\\mu\\mathrm{F}$; (d) $126.5\\,\\mathrm{V}$; (e) $221.2\\,\\mathrm{W}$.",
+   "citations": [
+    {
+     "chunk_id": "7e01cc01-5e39-4485-acf4-fd81d4cd1533",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "4f86c868-70d5-4b57-98e4-00e3670ae6ba",
+   "origin": "source",
+   "prompt": "$25\\,\\mathrm{kVA}$ at $0.96$ lag, $125\\,\\mathrm{V}$ rms, $60\\,\\mathrm{Hz}$, feeder $6+j48\\,\\mathrm{m\\Omega}$. Find (a) $|\\mathbf{V}_s|$, (b) loss, (c) $C$ for pf $=1$, (d) new $|\\mathbf{V}_s|$, (e) new loss.\n\n```schematic\nV1 0,3 -> 0,0 \"$\\mathbf{V}_s$\"\nR1 0,3 -> 2,3 \"$6\\,\\mathrm{m\\Omega}$\" i=\"$\\mathbf{I}$\"\nL1 2,3 -> 4,3 \"$j48\\,\\mathrm{m\\Omega}$\"\nX1 4,3 -> 4,0 \"Load\" v=\"$125\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\" flip\nwire 4,0 -> 0,0\nground 0,0\n```",
+   "solution": "- $S = 24+j7\\,\\mathrm{kVA} \\implies \\mathbf{I} = 192-j56\\,\\mathrm{A}$ ($|\\mathbf{I}|=200\\,\\mathrm{A}$). (a) $|\\mathbf{V}_s|=129.1\\,\\mathrm{V}$; (b) loss $= 240\\,\\mathrm{W}$.\n- (c) $C = \\frac{7000}{(2\\pi\\cdot 60)(125^2)} = 1188\\,\\mu\\mathrm{F}$. With pf $=1$: $I=192\\,\\mathrm{A}$, (d) $|\\mathbf{V}_s|=126.5\\,\\mathrm{V}$, (e) loss $= 221.2\\,\\mathrm{W}$.",
+   "steps": [],
+   "title": "7. Textbook P10.32 (p. 405–406) — Feeder & pf correction",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $312.5\\,\\mathrm{W}$; (b) $10\\%$.",
+   "citations": [
+    {
+     "chunk_id": "12c684d2-b20b-4344-ab60-a33f653c5aa3",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "140faf1e-9df4-47a4-83b2-2521edc609c6",
+   "origin": "source",
+   "prompt": "Find (a) $P_{\\max}$ to $Z_L$ and (b) % of total developed power delivered to $Z_L$. (Note $\\mathbf{V}_\\sigma$ has $+$ at bottom.)\n\n```schematic\nV1 0,3 -> 0,0 \"$250\\angle 0^\\circ\\,\\mathrm{V\\ rms}$\"\nR1 0,3 -> 2,3 \"$5\\,\\Omega$\" i=\"$\\mathbf{I}_1$\"\nC1 2,3 -> 4,3 \"$-j10\\,\\Omega$\"\nG1 4,0 -> 4,3 \"$\\mathbf{V}_\\sigma / 5$\"\nR2 4,3 -> 7,3 \"$10\\,\\Omega$\" i=\"$\\mathbf{I}_2$\"\nL1 7,0 -> 7,3 \"$j5\\,\\Omega$\" v=\"$\\mathbf{V}_\\sigma$\" i_rev=\"$\\mathbf{I}_3$\"\nwire 7,3 -> 10,3\nX1 10,3 -> 10,0 \"$Z_L$\" flip\nwire 10,0 -> 0,0\nlabel 4,3 \"$1$\" above\nlabel 7,3 \"$2$\" above\nground 0,0\n```",
+   "solution": "- **Method: Thévenin via Nodal Analysis (KCL) + Short-Circuit Current ($\\mathbf{I}_{sc}$):** With $\\mathbf{V}_\\sigma=-\\mathbf{V}_2$, **Node $1$ ($\\mathbf{V}_1$):** $\\frac{250-\\mathbf{V}_1}{5-j10}+\\frac{\\mathbf{V}_\\sigma}{5}-\\frac{\\mathbf{V}_1-\\mathbf{V}_2}{10}=0$; **Node $2$ ($\\mathbf{V}_2$):** $\\frac{\\mathbf{V}_1-\\mathbf{V}_2}{10}-\\frac{\\mathbf{V}_2}{j5}=0$, giving $\\mathbf{V}_{\\mathrm{Th}} = \\mathbf{V}_2 = j50\\,\\mathrm{V}$ rms. Shorting $Z_L$ sets $\\mathbf{V}_\\sigma=0 \\implies \\mathbf{I}_{sc} = 250/(15-j10) = 11.54+j7.69\\,\\mathrm{A} \\implies Z_{\\mathrm{Th}} = 2+j3\\,\\Omega$.\n- (a) $Z_L = 2-j3\\,\\Omega \\implies P_{\\max} = 50^2/(4\\cdot 2) = 312.5\\,\\mathrm{W}$.\n- (b) $250\\,\\mathrm{V}$ source develops $3125\\,\\mathrm{W}$ (dependent source absorbs $1031\\,\\mathrm{W}$) $\\implies 312.5/3125 = 10\\%$.",
+   "steps": [],
+   "title": "8. Textbook P10.45 (p. 407) — Max power with dependent source",
+   "type": "practice_problem"
+  },
+  {
+   "answer": "(a) $9\\,\\mathrm{W}$; (b) $20\\,\\Omega, 8\\,\\mathrm{mH}$; (c) $17.31\\,\\mathrm{W}$; (d) $18.75\\,\\mathrm{W}$; (e) $30\\,\\Omega, 9\\,\\mathrm{mH}$; (f) yes.",
+   "citations": [
+    {
+     "chunk_id": "ecf1b878-3ac1-4556-b185-caf8c4c0e88d",
+     "source_id": "36da61a3-f7f4-45f0-bf0d-37ed16959f48",
+     "version": 1
+    }
+   ],
+   "difficulty": "intermediate",
+   "id": "ea228122-936b-4835-932f-e56f24ad6750",
+   "origin": "source",
+   "prompt": "$V_{\\mathrm{rms}} = 150\\,\\mathrm{V}$, $T = 200\\pi\\,\\mu\\mathrm{s}$, $0\\le R_o\\le 20\\,\\Omega$, $1\\le L_o\\le 8\\,\\mathrm{mH}$. Find (a) $P$ at $10\\,\\Omega, 6\\,\\mathrm{mH}$; (b)–(c) best restricted $R_o, L_o, P$; (d)–(f) unrestricted $P_{\\max}, R_o, L_o$.\n\n```schematic\nV1 0,3 -> 0,0 \"$v_g$\"\nR1 0,3 -> 3,3 \"$300\\,\\Omega$\"\nC1 3,3 -> 3,0 \"$1\\,\\mu\\mathrm{F}$\"\nR2 3,3 -> 6,3 \"$R_o$\"\nL1 6,3 -> 6,0 \"$L_o$\" flip\nwire 6,0 -> 0,0\nground 0,0\n```",
+   "solution": "- **Method: Thévenin + Voltage Division:** $\\omega=10^4\\,\\mathrm{rad/s} \\implies Z_{\\mathrm{Th}} = 300\\parallel(-j100) = 30-j90\\,\\Omega$, $\\mathbf{V}_{\\mathrm{Th}} = 47.43\\angle -71.57^\\circ\\,\\mathrm{V}$ rms.\n- (a) $Z_L=10+j60 \\implies P = 9\\,\\mathrm{W}$.\n- (b)–(c) Closest $X_L$ to $+90$ is $80\\,\\Omega$ ($L_o=8\\,\\mathrm{mH}$); closest $R_o$ to $\\sqrt{30^2+(-10)^2}=31.6\\,\\Omega$ is $R_o=20\\,\\Omega \\implies P = 17.31\\,\\mathrm{W}$ (greater than a).\n- (d)–(f) Unrestricted: $R_o=30\\,\\Omega, L_o=9\\,\\mathrm{mH}, P_{\\max}=18.75\\,\\mathrm{W}$ (larger than c).",
+   "steps": [],
+   "title": "9. Textbook P10.49 (p. 408) — Restricted load max power",
+   "type": "practice_problem"
+  }
+ ]
+}
