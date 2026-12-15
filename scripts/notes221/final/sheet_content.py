@@ -510,14 +510,14 @@ terminal 6,0 "$b$" right
 # Fixed column layout (card ids: section id = its recipe card, tag = an example). Each card stays whole in one column.
 # Order on the page doesn't follow the section numbers; it's packed so nothing splits between columns.
 SIDE1_COLUMNS = [
-    ['s2', 's3', 's5', 's6', '6a'],
-    ['s4', '4a', '4b', '7c', '7d'],
-    ['s7', '7a', '7b'],
+    ['s2', 's3', 's4', '7b'],
+    ['s6', 's7', '7d'],
+    ['s5', '6a', '4a', '4b', '7a', '7c'],
 ]
 SIDE2_COLUMNS = [
-    ['s8', 's9', 's10', '10a', '10c'],
+    ['s8', 's9', 's10', '12d', '12f'],
+    ['10a', '10b', '10c', '10d', 's11', '12a', '12c', '12e'],
     ['s12', '12b'],
-    ['10b', '10d', '12a', '12c', '12d', '12e', '12f', 's11'],
 ]
 
 # Pages 3-4 (worked textbook examples, in sheet_worked_dc.py / sheet_worked_ac.py).

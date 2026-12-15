@@ -4579,12 +4579,35 @@ a.note-link {
   column-count: 3;
   column-gap: 8px;
   column-rule: 0.5px solid #cccccc;
-  font-size: 6.9pt;
+  font-size: 7.1pt;
   line-height: 1.22;
 }
 
 .paper-cols.side2-cols {
-  font-size: 7.2pt;
+  font-size: 7.4pt;
+}
+
+/* Pages 1-2: tighter gaps between cards so the text can be a size bigger. */
+.paper-cols.side1-cols .paper-section,
+.paper-cols.side2-cols .paper-section {
+  margin: 0 0 2.5px;
+  padding: 0 0 1.5px;
+}
+
+.paper-cols.side1-cols .paper-ex,
+.paper-cols.side2-cols .paper-ex {
+  margin: 0 0 2px;
+  padding: 1.5px 3px;
+}
+
+.paper-cols.side1-cols .paper-md p,
+.paper-cols.side2-cols .paper-md p {
+  margin: 1px 0;
+}
+
+.paper-cols.side1-cols .paper-md h4,
+.paper-cols.side2-cols .paper-md h4 {
+  margin: 2px 0 0.5px;
 }
 
 /* Pages 3-4: worked examples, a bit roomier, with slightly bigger circuits. */

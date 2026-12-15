@@ -354,8 +354,8 @@ export const SHEET_SIDE2: SheetSection[] = [
   }
 ];
 
-export const SHEET_COLUMNS1: string[][] = [["s2", "s3", "s5", "s6", "6a"], ["s4", "4a", "4b", "7c", "7d"], ["s7", "7a", "7b"]];
-export const SHEET_COLUMNS2: string[][] = [["s8", "s9", "s10", "10a", "10c"], ["s12", "12b"], ["10b", "10d", "12a", "12c", "12d", "12e", "12f", "s11"]];
+export const SHEET_COLUMNS1: string[][] = [["s2", "s3", "s4", "7b"], ["s6", "s7", "7d"], ["s5", "6a", "4a", "4b", "7a", "7c"]];
+export const SHEET_COLUMNS2: string[][] = [["s8", "s9", "s10", "12d", "12f"], ["10a", "10b", "10c", "10d", "s11", "12a", "12c", "12e"], ["s12", "12b"]];
 
 /** Pages 3-4: worked textbook examples. */
 export const SHEET_SIDE3: SheetSection[] = [
