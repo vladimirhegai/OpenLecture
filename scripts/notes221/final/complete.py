@@ -98,29 +98,29 @@ def _add(blk, k):
     A(blk)
 
 
-def H2(text):
+def _real_H2(text):
     _add({'type': 'heading', 'level': 2, 'text': text}, 'h2-' + text[:40])
 
 
-def H3(text):
+def _real_H3(text):
     _add({'type': 'heading', 'level': 3, 'text': text}, 'h3-' + text[:40])
 
 
-def P(text):
+def _real_P(text):
     _add({'type': 'paragraph', 'text': display_math(md(text))}, 'p-' + text[:40])
 
 
-def CO(tone, text):
+def _real_CO(tone, text):
     assert tone in ('info', 'warning', 'tip', 'reminder')
     _add({'type': 'callout', 'tone': tone, 'text': display_math(md(text))}, 'co-' + text[:40])
 
 
-def T(cols, rows):
+def _real_T(cols, rows):
     assert all(len(r) == len(cols) for r in rows)
     _add({'type': 'table', 'columns': cols, 'rows': rows}, 't-' + cols[0] + rows[0][0][:30])
 
 
-def WORKED(title, source, prompt, solution, answer, part='Part 1'):
+def _real_WORKED(title, source, prompt, solution, answer, part='Part 1'):
     global EX_NUM
     EX_NUM += 1
     full_title = f'Worked {EX_NUM} · ★ {title} ({source})'
@@ -137,7 +137,7 @@ def WORKED(title, source, prompt, solution, answer, part='Part 1'):
     }, 'wxs-' + title[:30])
 
 
-def PRAC(title, source, prompt, solution, answer, part='Part 1', star=True):
+def _real_PRAC(title, source, prompt, solution, answer, part='Part 1', star=True):
     global Q_NUM
     Q_NUM += 1
     tag = '★ ' if star else ''
@@ -155,6 +155,88 @@ def PRAC(title, source, prompt, solution, answer, part='Part 1', star=True):
         'text': display_math(md(solution) + '\n\n> **Final answer:** ' + md(answer)),
         'collapsed': True,
     }, 'qs-' + title[:30])
+
+
+
+# ------------------------------------------------------------------------------
+# Selection: each section's problems are held until the section ends, then only
+# the kept ones are written, in the order given in selection.py (easy -> hard),
+# and numbered then. Sections not listed in ORDER keep their problems as written.
+# ------------------------------------------------------------------------------
+from selection import ORDER, DROP  # noqa: E402
+
+PENDING = []
+CUR_SEC = ['']
+SEEN = set()
+
+
+def _sec_key():
+    for k in ORDER:
+        if CUR_SEC[0].startswith(k):
+            return k
+    return None
+
+
+def flush():
+    items = PENDING[:]
+    PENDING.clear()
+    key = _sec_key()
+    probs = [it for it in items if it[0] == 'prob']
+    for it in probs:
+        SEEN.add(it[1])
+    keep = [it for it in probs if it[1] not in DROP]
+    if key is None:
+        for it in items:
+            if it[0] == 'blk' or it[1] not in DROP:
+                it[2]()
+        return
+    pidx = [i for i, it in enumerate(items) if it[0] == 'prob']
+    lead = items[:pidx[0]] if pidx else items
+    trail = items[pidx[-1] + 1:] if pidx else []
+    middle = [it for it in items[pidx[0]:pidx[-1] + 1] if it[0] == 'blk'] if pidx else []
+    assert not middle, f'{key}: prose between problems can\'t be reordered'
+    by_title = {it[1]: it for it in keep}
+    want = ORDER[key]
+    missing = [t for t in want if t not in by_title]
+    assert not missing, f'{key}: unknown titles {missing}'
+    extra = [t for t in by_title if t not in want]
+    assert not extra, f'{key}: kept but not ordered {extra}'
+    for it in lead:
+        it[2]()
+    for t in want:
+        by_title[t][2]()
+    for it in trail:
+        it[2]()
+
+
+def H2(text):
+    flush(); CUR_SEC[0] = ''
+    _real_H2(text)
+
+
+def H3(text):
+    flush(); CUR_SEC[0] = text
+    _real_H3(text)
+
+
+def P(text):
+    PENDING.append(('blk', None, lambda: _real_P(text)))
+
+
+def CO(tone, text):
+    PENDING.append(('blk', None, lambda: _real_CO(tone, text)))
+
+
+def T(cols, rows):
+    PENDING.append(('blk', None, lambda: _real_T(cols, rows)))
+
+
+def WORKED(title, source, prompt, solution, answer, part='Part 1'):
+    PENDING.append(('prob', title, lambda: _real_WORKED(title, source, prompt, solution, answer, part)))
+
+
+def PRAC(title, source, prompt, solution, answer, part='Part 1', star=True):
+    PENDING.append(('prob', title, lambda: _real_PRAC(title, source, prompt, solution, answer, part, star)))
 
 
 def par(*rs):
@@ -295,7 +377,7 @@ This is the whole final in one note. Keep the **Formula sheet** (top toolbar) op
 Each topic goes the same way:
 1. **The rule:** a short summary of the method.
 2. **Worked example:** one problem solved step by step.
-3. **Practice:** real problems from tutorials, lectures, past midterms and the textbook. Try each one before you open the solution.
+3. **Practice:** real problems, textbook first, then lectures, tutorials and past midterms. Each section starts easy and gets harder one step at a time. Try each one before you open the solution.
 ''')
 
 CO('tip', r'''
@@ -305,9 +387,9 @@ CO('tip', r'''
 ''')
 
 T(['Part', 'What it covers', 'Time'], [
-    ['**Part 1**', 'DC edge cases, Δ–Y, Thévenin, max power, RL/RC', '~2.5 h'],
-    ['**Part 2**', 'RLC (every case in full), phasors, AC analysis, phasor diagrams, AC power', '~7 h (the hard part)'],
-    ['**Part 3**', 'R_Th drill (what the L or C sees), mixed practice, Midterms 1 and 2 (Fall 2026), a 2-hour mock final', '~4 h'],
+    ['**Part 1**', 'Mesh edge cases (supermesh), simple Thévenin to learn the sheet, RL/RC', '~1.5 h'],
+    ['**Part 2**', 'Warm-up: the $R$ the $L$ or $C$ sees. Then RLC, phasors, AC analysis, AC power', '~5 h (the main part)'],
+    ['**Part 3**', 'A few mixed problems, then a 2-hour mock final', '~3 h'],
 ])
 
 
@@ -1301,6 +1383,9 @@ def publish():
 
 
 if __name__ == '__main__':
+    flush()
+    unknown = DROP - SEEN
+    assert not unknown, f'DROP has titles that don\'t exist: {unknown}'
     validate_and_save()
     if '--publish' in sys.argv:
         publish()

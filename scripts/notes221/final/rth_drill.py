@@ -16,7 +16,7 @@ def build_rth(H3, P, CO, PRAC, sch, near, par):
     ix = 1 / (1 - 0.5); near(ix, 2.0); near(6 * ix + 1 * 2, 14.0); near(14 * 10e-6, 140e-6)   # R-7
     z = 10 * (-10j) / (10 - 10j) + 5j; near(z.real, 5.0); near(abs(z.imag), 0.0)              # R-8
 
-    H3('3.1 · Finding the R that the L or C sees')
+    H3('2.0 · Warm-up: the R that the L or C sees')
 
     P(r'''
 Every RL, RC and RLC problem needs one resistance: the $R$ that the $L$ or $C$ "sees". It sets $\tau = L/R$, $\tau = RC$, or $\alpha$. Looking at the circuit "from the capacitor's side" feels weird, so here's a way to make it mechanical.
@@ -82,7 +82,7 @@ terminal 5,0 "$b$" right
 > **Answer:** $R_{Th} = 400\,\Omega$, $\tau = 400(8\,\mu\mathrm{F}) = 3.2\,\mathrm{ms}$.
 ''',
         r'$R_{Th}=400\,\Omega$, $\tau=3.2\,\mathrm{ms}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-2 ----
@@ -133,7 +133,7 @@ terminal 5,0 "$b$" right
 **Takeaway:** a resistor in series with a current source never shows up in $R_{Th}$ (or in KCL). That's the same trap as Midterm 1 Q2.
 ''',
         r'$R_{Th}=5\,\Omega$, $\tau=100\,\mu\mathrm{s}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-3 ----
@@ -180,7 +180,7 @@ wire 6.5,0 -> 0,0
 **Takeaway:** when the element floats, the bottom wire is just a stop on the walk from $a$ to $b$. Add the resistance down to it and back up.
 ''',
         r'$R_{Th}=18\,\Omega$, $\tau=2\,\mathrm{ms}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-4 ----
@@ -226,7 +226,7 @@ wire 4.5,0 -> 0,0
 > **Answer:** $R_{Th} = 5\,\Omega$, $\tau = \frac{0.01}{5} = 2\,\mathrm{ms}$.
 ''',
         r'$R_{Th}=5\,\Omega$, $\tau=2\,\mathrm{ms}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-5 ----
@@ -270,7 +270,7 @@ terminal 2,0 "$b$" right
 > **Answer:** $R = 125\,\Omega$, $\alpha = 100\,\mathrm{s^{-1}}$.
 ''',
         r'$R=125\,\Omega$, $\alpha=100\,\mathrm{s^{-1}}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-6 ----
@@ -315,7 +315,7 @@ terminal 4.5,0 "$b$" right
 **Takeaway:** using $R = 120 + 120$ here is the classic mistake. The two resistors are in parallel from the $L$–$C$ string's point of view.
 ''',
         r'$R=60\,\Omega$, $\alpha=600\,\mathrm{s^{-1}}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-7 ----
@@ -351,7 +351,7 @@ $$
 **Takeaway:** $14\,\Omega$ is bigger than $6 + 2 = 8$. The dependent source pushes back, so you can never just "turn it off".
 ''',
         r'$R_{Th}=14\,\Omega$, $\tau=140\,\mu\mathrm{s}$',
-        part='Part 3',
+        part='Part 2',
     )
 
     # ---- R-8 ----
@@ -386,5 +386,5 @@ $$
 > **Answer:** $Z_{Th} = 5\,\Omega$ (the $j$ parts cancel).
 ''',
         r'$Z_{Th}=5\,\Omega$',
-        part='Part 3',
+        part='Part 2',
     )

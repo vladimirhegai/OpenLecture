@@ -58,17 +58,12 @@ Every AC power question is one of four jobs. The questions below go through them
 ''')
 
     P(r'''
-**The toolkit** (all rms below; for peak values put a $\frac{1}{2}$ in front)
-
-$$
-S = P + jQ = \mathbf{V}\mathbf{I}^* = |I|^2 Z = \frac{|V|^2}{Z^*}
-$$
-
-- $P$ in watts: real power. A resistor only takes $P$.
-- $Q$ in VAR: reactive power. An inductor takes $Q > 0$, a capacitor takes $Q < 0$.
-- **Power factor:** $\text{pf} = \cos(\theta_v - \theta_i) = P/|S|$. **Lagging** = inductive = $Q > 0$. **Leading** = capacitive = $Q < 0$.
-- From $P$ and pf: $Q = \pm P\tan(\cos^{-1}\text{pf})$. From $|S|$ and pf: $P = |S|\cdot\text{pf}$.
-- **Current from $S$:** $\mathbf{I} = (S/\mathbf{V})^*$. Don't forget the star.
+**Use Formula Sheet §12 the whole way.** Every solution below starts with a **Sheet §12** line that says which step and which table row it uses, so you practise reading the sheet the way you will in the exam:
+1. **Peak or rms?** (the ½)
+2. **Get each load's $S$** (pick the row for what you're given)
+3. **Sign of $Q$** (lagging $+$, leading $-$)
+4. **Add the loads**
+5. **What they ask for** (current, $Z$, line loss, source voltage), then the **PF correction** and **Max power** rows.
 ''')
 
     # ---- Job 1 ----
@@ -79,6 +74,8 @@ $$
         'Eren W12, warm-up',
         r'''A source $v = 170\cos(377t)\,\mathrm{V}$ is connected across a $50\,\Omega$ resistor. Find the average power the resistor absorbs.''',
         r'''
+**Sheet §12:** Step 1 (peak, so ½) → Step 2, row "$Z$ and its $V$" (a resistor: only $P$).
+
 **Method:** $170$ is a **peak** value (it's the number in front of $\cos$), so use the peak formula with the $\frac{1}{2}$.
 
 **Working.**
@@ -100,6 +97,8 @@ $$
         'Eren W12 p21 (Example 10.6)',
         r'''A $5\,\mathrm{A}$ rms current flows through a load $Z = 39 + j26\,\Omega$. Find the complex power $S$ the load absorbs.''',
         r'''
+**Sheet §12:** Step 1 (rms) → Step 2, row "$Z$ and its $I$".
+
 **Method:** you know $|I|$ and $Z$, so use $S = |I_{\text{rms}}|^2 Z$. Only the size of $\mathbf{I}$ matters, not its angle.
 
 **Working.**
@@ -150,6 +149,8 @@ wire 3.5,0 -> 0,0
 ground 0,0
 '''),
         r'''
+**Sheet §12:** Step 1 (peak, so ½) → Step 2, row "$\mathbf{V}$ and $\mathbf{I}$" → Step 3 (sign of $Q$).
+
 **Method:** peak values (numbers in front of $\cos$/$\sin$), so $S = \frac{1}{2}\mathbf{V}\mathbf{I}^*$. Turn the $\sin$ into a $\cos$ first.
 
 **Working.**
@@ -177,6 +178,8 @@ $$
         'Eren W12 p17 (Example 10.5)',
         r'''A load absorbs $8\,\mathrm{kW}$ at a power factor of $0.8$ **lagging**. Find $S$.''',
         r'''
+**Sheet §12:** Step 2, row "$P$ and pf" → Step 3 (lagging, so $+Q$).
+
 **Method:** lagging means inductive, so $Q > 0$. Get $Q$ from $Q = P\tan(\cos^{-1}\text{pf})$.
 
 **Working.**
@@ -196,6 +199,8 @@ $$
         'Eren W12 p17 (Example 10.5)',
         r'''A load takes $S = 8 + j6\,\mathrm{kVA}$ from a $240\angle 0^\circ\,\mathrm{V}$ rms supply. Find the current phasor $\mathbf{I}$.''',
         r'''
+**Sheet §12:** Step 5, row "Line current".
+
 **Method:** $S = \mathbf{V}\mathbf{I}^*$, so $\mathbf{I}^* = S/\mathbf{V}$ and $\mathbf{I} = (S/\mathbf{V})^*$.
 
 **Working.**
@@ -217,6 +222,8 @@ $$
         'Eren W12 p17 (Example 10.5)',
         r'''A load takes $S = 8 + j6\,\mathrm{kVA}$ from a $240\,\mathrm{V}$ rms supply. Find its impedance $Z$.''',
         r'''
+**Sheet §12:** Step 5, row "Load impedance".
+
 **Method:** you know $|V|$ and $S$, so flip $S = \frac{|V|^2}{Z^*}$ around: $Z^* = \frac{|V|^2}{S}$, which is the same as $Z = \frac{|V|^2}{S^*}$.
 
 **Working.**
@@ -238,6 +245,8 @@ $$
         'Eren W12 p22 (Example 10.7)',
         r'''Two loads are in parallel. Load 1 absorbs $8\,\mathrm{kW}$ at pf $0.8$ **leading**. Load 2 absorbs $20\,\mathrm{kVA}$ at pf $0.6$ **lagging**. Find the total $S$ and the total power factor.''',
         r'''
+**Sheet §12:** Step 2 (rows "$P$ and pf" and "$|S|$ and pf") → Step 3 (signs) → Step 4 (add, then pf).
+
 **Method:** write each load as $P + jQ$, then add. Powers always add, whether the loads are in series or in parallel.
 
 **Working.**
@@ -290,6 +299,8 @@ ground 0,0
         'Eren W12 p22 (Example 10.7)',
         r'''Two parallel loads take a total of $S = 20 + j10\,\mathrm{kVA}$ at $250\angle 0^\circ\,\mathrm{V}$ rms. The line feeding them has $R_{\text{line}} = 0.05\,\Omega$. Find the power lost in the line.''',
         r'''
+**Sheet §12:** Step 5, rows "Line current" then "Line loss".
+
 **Method:** line loss $= |I|^2 R_{\text{line}}$. So find the line current from $S$ first.
 
 **Working.**
@@ -317,6 +328,8 @@ wire 3.5,0 -> 0,0
 ground 0,0
 '''),
         r'''
+**Sheet §12:** Step 5, rows "Line current" then "Source voltage".
+
 **Method:** KVL around the loop: $\mathbf{V}_s = \mathbf{V}_L + Z_{\text{line}}\mathbf{I}$. The current comes from the load's $S$.
 
 **Working.**
@@ -350,6 +363,8 @@ For pf $=1$, $\theta_{\text{new}} = 0$, so $Q_C$ is just the whole old $Q$.
         'Eren W12 p22 (Example 10.7)',
         r'''A $250\,\mathrm{V}$ rms, $60\,\mathrm{Hz}$ supply feeds loads that take $S = 20 + j10\,\mathrm{kVA}$. What capacitor, in parallel with the loads, brings the power factor to $1$?''',
         r'''
+**Sheet §12:** PF correction row ($Q_C$ = all of $Q$).
+
 **Method:** pf $=1$ means $Q = 0$, so the capacitor has to cancel all $10\,\mathrm{kVAR}$.
 
 **Working.**
@@ -390,6 +405,8 @@ $$
         'Textbook-style variation of Example 10.7',
         r'''A load takes $8\,\mathrm{kW}$ at pf $0.8$ lagging from a $240\,\mathrm{V}$ rms, $60\,\mathrm{Hz}$ supply. What parallel capacitor raises the pf to $0.95$ lagging?''',
         r'''
+**Sheet §12:** PF correction row (cancel only part of $Q$).
+
 **Method:** $P$ stays $8\,\mathrm{kW}$. Find the old and new angles, then $Q_C = P(\tan\theta_{\text{old}} - \tan\theta_{\text{new}})$.
 
 **Working.**
@@ -458,6 +475,8 @@ terminal 6,0 "$b$" right
 ground 0,0
 '''),
         r'''
+**Sheet §12:** Max power row + §10 Thévenin case A; Step 1 says peak, so $8R_{Th}$.
+
 **Method:** only an independent source, so Thévenin case A (source off for $Z_{Th}$, divider for $\mathbf{V}_{Th}$). The source is **peak**, so use $8R_{Th}$.
 
 **Working.**
@@ -489,6 +508,8 @@ $$
 
 ''' + sch(get_sch('F3', 28)),
         r'''
+**Sheet §12:** Max power row + §10 Thévenin case B; Step 1 says rms, so $4R_{Th}$.
+
 **Method:** independent **and** dependent sources, so Thévenin case B: $\mathbf{V}_{oc}$, then $\mathbf{I}_{sc}$, then $Z_{Th} = \mathbf{V}_{oc}/\mathbf{I}_{sc}$. Never turn the dependent source off.
 
 **Working.**

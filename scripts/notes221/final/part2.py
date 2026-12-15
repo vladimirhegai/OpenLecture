@@ -178,6 +178,9 @@ def build_part2(H2, H3, P, CO, T, WORKED, PRAC, sch, near):
 
     H2('Part 2 · RLC, Phasors, AC Analysis and AC Power')
 
+    from rth_drill import build_rth
+    build_rth(H3, P, CO, PRAC, sch, near, par)
+
     # ---- 2.1 RLC -------------------------------------------------------------
     H3('2.1 · Second-order RLC circuits (2 h)')
 
@@ -1256,7 +1259,7 @@ In an inductor, voltage leads current by $90^\circ$. In a capacitor, current lea
     )
 
     # ---- 2.3 AC CIRCUIT ANALYSIS + 9.12 PHASOR DIAGRAMS ----------------------
-    H3('2.3 · AC circuit analysis and phasor diagrams (2 h)')
+    H3('2.3 · AC circuit analysis (1.5 h)')
 
     P(r'''
 **Follow Formula Sheet §10 (4 steps):**
@@ -1652,7 +1655,7 @@ wire 6,0 -> 0,0
 ground 0,0
 #+ $v_C'(\text{AC}) = 1.414\cos(t - 135^\circ)\,\mathrm{V}$
 --
-- **Turn $10\,\mathrm{V}$ DC off (wire):** same as Q34 Step 1 $\implies v_C'(\text{AC}) = 1.414\cos(t - 135^\circ)\,\mathrm{V}$.
+- **Turn $10\,\mathrm{V}$ DC off (wire):** same as Step 1 of the two-frequency question just before $\implies v_C'(\text{AC}) = 1.414\cos(t - 135^\circ)\,\mathrm{V}$.
 
 == 2. DC Source Alone (ω = 0) & Add in TIME
 V2 0,3 -> 0,0 "$10\,\mathrm{V}$"

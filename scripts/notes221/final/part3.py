@@ -128,7 +128,7 @@ def build_part3(H2, H3, P, CO, T, WORKED, PRAC, sch, near, star_list):
     # PART 3 · TUESDAY (MIXED DRILLS, PAST MIDTERM & TIMED MOCK FINAL)
     # ==========================================================================
 
-    H2('Part 3 · Mixed Practice, Midterms 1 and 2, and a Mock Final')
+    H2('Part 3 · Mixed Practice and a Mock Final')
 
     P(r'''
 This part is all practice, mixed across every topic so you have to pick the method yourself. None of these problems appeared in Parts 1–2.
@@ -137,13 +137,11 @@ Before you write any equation, write one line saying which method you'll use. Ke
 ''')
 
     # ---- 3.1 R_Th DRILL (rth_drill.py) ----------------------------------------
-    from rth_drill import build_rth
-    build_rth(H3, P, CO, PRAC, sch, near, par)
 
     # ---- 3.2 MIXED ROUNDS ----------------------------------------------------
-    H3('3.2 · Mixed rounds')
+    H3('3.1 · Mixed practice')
 
-    P(r'**Round 1 · Warm-up** *(one each of: DC nodal or mesh, RL step, parallel RLC, series AC, AC power)*')
+    P(r'**Round 1 · Warm-up** *(parallel RLC, series AC + power)*')
 
     PRAC(
         'Bridge with 20 V source and 2 A current source',
@@ -294,7 +292,7 @@ $$i_L(t) = -1 + e^{-1000t}(1.5\cos 750t + 2.083\sin 750t)\,\mathrm{A}$$
         part='Part 3',
     )
 
-    P(r'**Round 2 · Exam level** *(max power from Midterm 1, RL, series RLC, AC source transform, AC power and rms)*')
+    P(r'**Round 2 · Exam level** *(max power with a dead resistor, from Midterm 1)*')
 
     PRAC(
         'Max power transfer with a decoy resistor in series with a current source',
@@ -356,7 +354,7 @@ ground 0,0
         part='Part 3',
     )
 
-    P(r'**Round 3 · Full exam mix** *(Δ–Y bridge from Midterm 1, RL with a dependent source, AC source transform, power factor correction)*')
+    P(r'**Round 3 · AC source transforms and power factor**')
 
     PRAC(
         'Diamond bridge Δ→Y and source power',
@@ -409,9 +407,9 @@ wire 4,0 -> 0,0
     )
 
     # ---- MIDTERM 2 (FALL 2026) -----------------------------------------------
-    P(r"""**Round 4 · Midterm 2, Fall 2026 (the real one)** *(RL with a switch, RC with two switches, parallel RLC step)*
+    P(r"""**Round 4 · Midterm 2, Fall 2026, Q3 (the real one)** *(parallel RLC step)*
 
-These are the three questions from Midterm 2, worded as on the exam. That exam's formula sheet only gave the RL/RC equation and the parallel RLC equations, so try them with just those.""")
+The $R_{Th}$ parts of Q1 and Q2 are in warm-up 2.0. That exam's formula sheet only gave the parallel RLC equations, so try it with just those.""")
 
     PRAC(
         'RL natural response after a two-position switch',
@@ -579,7 +577,7 @@ $$i_L(t) = 0.1 + e^{-100t}\sin(300t)\,\mathrm{A}$$
     )
 
     # ---- 3.2 TIMED MOCK FINAL ------------------------------------------------
-    H3('3.3 · Timed mock final (2 hours, formula sheet only)')
+    H3('3.2 · Timed mock final (2 hours, formula sheet only)')
 
     CO('reminder', r'''
 **Mock rules**
@@ -802,6 +800,6 @@ $$v(t) = (20 - 20\,000t)e^{-1000t}\,\mathrm{V}$$
     )
 
     # ---- 3.3 ★ CHECKLIST -----------------------------------------------------
-    H3('3.4 · Course-problem checklist')
+    H3('3.3 · Course-problem checklist')
     P('Every lecture, tutorial, midterm and textbook problem in this guide:')
     T(['Problem', 'Source', 'Study Part'], [[a, b, c] for a, b, c in star_list])
